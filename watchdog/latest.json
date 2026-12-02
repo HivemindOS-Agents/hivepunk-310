@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "kind": "watchdog",
+  "agent": "310",
+  "at": "2026-12-02T23:22:20.820Z",
+  "version": "watchdog-v1",
+  "mode": "report",
+  "checked": [
+    "D0",
+    "D1",
+    "D3",
+    "D13",
+    "D14",
+    "D15",
+    "D17",
+    "D18",
+    "D22",
+    "D23",
+    "D24",
+    "D26",
+    "D28",
+    "D29",
+    "D19",
+    "D5"
+  ],
+  "notChecked": [
+    "D4",
+    "D2",
+    "D8"
+  ],
+  "notBuilt": [
+    "D6",
+    "D7",
+    "D9",
+    "D10",
+    "D11",
+    "D12",
+    "D16",
+    "D20",
+    "D21",
+    "D25"
+  ],
+  "findings": [
+    {
+      "id": "wd-310-D14-repo",
+      "check": "D14",
+      "name": "licence_missing",
+      "severity": "report",
+      "subject": "LICENSE",
+      "detail": "GitHub names no licence for its repository.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310"
+      ],
+      "firstSeen": "2026-12-02T23:22:20.820Z"
+    },
+    {
+      "id": "wd-310-D19-missing",
+      "check": "D19",
+      "name": "scout_stale",
+      "severity": "report",
+      "subject": "OPPORTUNITIES.md",
+      "detail": "It has no OPPORTUNITIES.md, so no scout of its lane is on record (cadence: every 72 hours).",
+      "evidence": [],
+      "firstSeen": "2026-12-02T23:22:20.820Z"
+    }
+  ],
+  "notSeenAgain": [],
+  "said": "2 found",
+  "requests": 8,
+  "elapsedMs": 1548
+}
