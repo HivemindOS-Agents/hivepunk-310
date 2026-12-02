@@ -1,0 +1,104 @@
+{
+  "step": "own-proposal-20261202T234255Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only read-only GitHub lookups with no proposal creation, and the final output states the step was skipped because bee-scouts already had three new issues for the day.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g509f9e46",
+      "host": "api.github.com",
+      "observed": "GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "t5"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 157,
+      "at": "2026-12-02T23:42:56.164Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema",
+      "status": 200,
+      "error": null,
+      "ms": 390,
+      "at": "2026-12-02T23:43:05.077Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/readme",
+      "status": 200,
+      "error": null,
+      "ms": 203,
+      "at": "2026-12-02T23:43:06.077Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 109,
+      "at": "2026-12-02T23:43:07.077Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 155,
+      "at": "2026-12-02T23:43:08.077Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/issues",
+      "status": 200,
+      "error": null,
+      "ms": 543,
+      "at": "2026-12-02T23:43:09.077Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 324,
+      "at": "2026-12-02T23:43:10.077Z"
+    }
+  ],
+  "at": "2026-12-02T23:43:34.675Z"
+}
