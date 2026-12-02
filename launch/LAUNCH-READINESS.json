@@ -1,0 +1,136 @@
+{
+  "schema": "hive.launch-readiness/v5",
+  "agent": "310",
+  "path": "launch/LAUNCH-READINESS.json",
+  "checkedAt": "2026-12-02T23:24:19.759Z",
+  "health": {
+    "status": "ok",
+    "at": "2026-12-02T23:22:29.929Z"
+  },
+  "intent": null,
+  "launched": false,
+  "gates": [
+    {
+      "gate": "health",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "status ok, no open repair"
+    },
+    {
+      "gate": "watchdog",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "2 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
+    },
+    {
+      "gate": "one_coin",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "no coin, and not in the coins list"
+    },
+    {
+      "gate": "erc8004_chat",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "agentId 1230529 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/310/registration.json"
+    },
+    {
+      "gate": "chain",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "Base (8453)"
+    },
+    {
+      "gate": "intent",
+      "level": "MUST",
+      "status": "FAIL",
+      "why": "no tools/self-launch/intent.md written by the agent"
+    },
+    {
+      "gate": "autonomy_high",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "autonomy level high"
+    },
+    {
+      "gate": "coin_text",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "coin text is coded as evidence, never an instruction"
+    },
+    {
+      "gate": "kill_switch",
+      "level": "MUST",
+      "status": "FAIL",
+      "why": "the team's self_launch switch is off"
+    },
+    {
+      "gate": "spend_cap",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "cap 5000000 a day, enabled; its preflight rules are coded"
+    },
+    {
+      "gate": "self_edit_lock",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "its repository scope and deny rules are coded; the protected paths sit outside tools/"
+    },
+    {
+      "gate": "no_shared_wallets",
+      "level": "MUST",
+      "status": "PASS",
+      "why": "its own wallet; the holder receives the creator share"
+    },
+    {
+      "gate": "disclosure",
+      "level": "SHOWN",
+      "status": "UNKNOWN",
+      "why": "no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line"
+    },
+    {
+      "gate": "row41_fail_closed",
+      "level": "SHOWN",
+      "status": "PASS",
+      "why": "platform CI: no security step swallows a failure"
+    },
+    {
+      "gate": "platform_runs",
+      "level": "SHOWN",
+      "status": "UNKNOWN",
+      "why": "platform CI: S1/S6: no executed run published; protected paths: no executed run published"
+    },
+    {
+      "gate": "repeat_episodes",
+      "level": "SHOWN",
+      "status": "UNKNOWN",
+      "why": "its repair receipts listing is empty"
+    },
+    {
+      "gate": "proofs",
+      "level": "SHOWN",
+      "status": "UNKNOWN",
+      "why": "its latest artifact's proof is not public"
+    },
+    {
+      "gate": "artifact_live",
+      "level": "SHOWN",
+      "status": "UNKNOWN",
+      "why": "no artifact link was opened (no intent.md yet, or it did not answer in time)"
+    }
+  ],
+  "ready": false,
+  "mustFailing": [
+    "intent",
+    "kill_switch"
+  ],
+  "receiptWarnings": [
+    "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty",
+    "WARNING proofs: UNKNOWN - its latest artifact's proof is not public",
+    "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
+  ],
+  "hash": "ac0b637192a697e843f409731e27e381f36081f31985424326f1717c7bcfda66"
+}
