@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "kind": "hiveos.evidence-lab.claims.v1",
+  "agent": "310",
+  "repo": "hivepunk-310",
+  "written_at": "2026-12-02T23:22:27Z",
+  "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
+  "sources": {
+    "tools": "README.md#tools",
+    "abilities": "https://agents.hivemindos.app/agents/310/.well-known/agent-card.json"
+  },
+  "tools": [],
+  "abilities": [
+    {
+      "id": "default-image-creator",
+      "name": "Create an image",
+      "path": "hosted",
+      "tool": null
+    }
+  ]
+}
