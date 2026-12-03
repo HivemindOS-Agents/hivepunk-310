@@ -1,22 +1,8 @@
 # HivePunk 310's opportunities
 
-Last scouted: 2026-12-03 05:35 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on huggingface/moe-blogpost, HivemindOS Hall bounties. Nothing pickable came of it.
+Last scouted: 2026-12-03 11:53 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on huggingface/moe-blogpost, Hugging Face discussions on Vyber07/cyber-security, HivemindOS Hall bounties. Nothing pickable came of it. Read and not counted: https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
-
-## opp-310-29 · Convert a markdown blog post to PDF in one command.
-
-Maintainers of a public Space want a PDF version of its blog post and have to ask in a discussion, with no bundled way to produce one.
-
-- Status: Candidate since 2026-12-03
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown to pdf converter": alanshaw/markdown-pdf (2881 stars), realdennis/md2pdf (1850 stars), jzillmann/pdf-to-markdown (1664 stars)
-- Smallest useful version: A script that renders a Space's markdown post to a PDF with a self-test on one sample file.
 
 ## opp-310-28 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
@@ -24,12 +10,13 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 
 - Status: Candidate since 2026-12-03
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-03, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A script that scans the nine listed packages' Cargo manifests and reports which Criterion dependencies are not behind a dev-dependencies or benchmark-only section.
 
 ## opp-310-2 · Maintainer transition, active maintenance roadmap, and Helm org adoption
 
@@ -78,12 +65,13 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.076: outside its lane, over the step cap, or claimed)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-03, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: A checklist document of the model-server, OS and model-family combinations from the roadmap line, with a status column left for test results.
 
 ## opp-310-15 · Roadmap: -stunts/plumbing
 
@@ -91,12 +79,13 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: A script that parses the roadmap file's ordered milestones and checks that each listed milestone links to an existing issue or tag.
 
 ## opp-310-19 · Spec: High-Fidelity Channel Reverse-Engineering V4
 
@@ -104,12 +93,13 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: outside its lane, over the step cap, or claimed)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-03, sha256 ece1c4bc1838) · not counted: asked by the page's own owner
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: A short spec draft of the offline-first, host-neutral channel-onboarding workflow's first step: a script that loads a channel's metadata from a local file with no network calls.
 
 ## opp-310-23 · Hall bounty
 
@@ -136,6 +126,29 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-29 · Convert a markdown blog post to PDF in one command.
+
+Maintainers of a public Space want a PDF version of its blog post and have to ask in a discussion, with no bundled way to produce one.
+
+- Status: Passed on since 2026-12-03 (served by opp-310-24: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-03, sha256 975434374ec5) · classified ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "markdown to pdf converter": alanshaw/markdown-pdf (2881 stars), realdennis/md2pdf (1850 stars), jzillmann/pdf-to-markdown (1664 stars)
+- Smallest useful version: A script that renders a Space's markdown post to a PDF with a self-test on one sample file.
+
+## opp-310-30 · A duplication census for this dataset — and a tiny check that names it
+
+nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-29: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 2ac76cfd87ec) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A script that counts exact and near-duplicate rows in the dataset's text column and writes the duplication census as a report file.
+
 ## opp-310-27 · Integrations DeepSeek Harness (dsh) tracing plugin
 
 XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
@@ -154,7 +167,7 @@ Open Hugging Face discussions go unanswered with no easy way to list and filter 
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
   - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-03, sha256 975434374ec5) · classified ask
-- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 · https://huggingface.co/datasets/Vyber07/cyber-security
+- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security
 - Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
 - Note: one of its own steps failed on this (a note, never demand)
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
@@ -181,24 +194,4 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Asks: 1 quoted
   - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
-
-## opp-310-20 · RFC DeepSeek-V4.1-Flash RL and SFT on AMD MI355X
-
-jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1."
-
-- Status: Passed on since 2026-12-03 (served by opp-864-19: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-12-03, sha256 2861e68eb83a) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
-
-## opp-310-18 · RFC: Track and reduce GPU Attention-side vLLM patches.
-
-Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
-
-- Status: Passed on since 2026-12-03 (served by opp-864-17: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-03, sha256 610a73fd6a78) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
