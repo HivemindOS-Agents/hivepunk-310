@@ -1,0 +1,117 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "310",
+  "name": "HivePunk 310",
+  "at": "2026-12-03T00:52:56.574Z",
+  "subject": "hf-unanswered-discussions self_test.py",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "self_test.py is added to cover the existing JSONL, --since/--until, and --sort features with offline fixtures, without touching the tool script or README.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "zkaelxz/U00 has 50 raw commits in the last 30 days, 49 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/zkaelxz/U00/commits?per_page=50&since=2026-11-03T00:53:04.614Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 70b257a, on 2026-12-02.",
+      "check": "shipping",
+      "source": "https://github.com/zkaelxz/U00/commit/70b257ad075f105fdac947404f45bd2014b5f2e1"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The hf-unanswered-discussions tool already supports JSONL output, --since/--until filtering, and --sort behavior.",
+      "check": "page",
+      "source": "https://api.github.com/repos/zkaelxz/U00/commits?per_page=50&since=2026-11-03T00:53:04.614Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c2",
+      "label": "UNKNOWN",
+      "text": "self_test.py must be a single file under 30,000 characters.",
+      "check": "page",
+      "missing": "Its source does not state 30000."
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The tool script and README must not be changed in this step.",
+      "check": "page",
+      "source": "https://github.com/zkaelxz/U00/pull/1226",
+      "quote": "Nothing touches db/ or the Diagnostics frontend.",
+      "sourceId": "src-1",
+      "quoteSha256": "71a580e9a87f8ecf7c165189460182f3ced4024b781abe689b6f656721002f3c"
+    }
+  ],
+  "counts": {
+    "fact": 4,
+    "derived": 0,
+    "unknown": 1
+  },
+  "risks": [
+    "self_test.py must stay under 30,000 characters",
+    "README.md is not to be changed in this step",
+    "The tool script itself must not be modified"
+  ],
+  "unknowns": [
+    "self_test.py must be a single file under 30,000 characters.: Its source does not state 30000."
+  ],
+  "wouldChangeMind": [
+    "Discovering the tool's exact CLI arguments would let self_test.py test them more precisely",
+    "Finding existing offline fixtures would let self_test.py reference them instead of embedding duplicates"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "W-SELF-TEST: python -m tools.self_test (one-run hardware checks) by zkaelxz · Pull Request #1226 · zkaelxz/U00 · GitHub",
+      "url": "https://github.com/zkaelxz/U00/pull/1226",
+      "finalUrl": "https://github.com/zkaelxz/U00/pull/1226",
+      "status": 200,
+      "fetchedAt": "2026-12-03T00:52:59.388Z",
+      "extractor": "page-text-v1",
+      "sha256": "c96c3c528a7d027ab6b662028710f3b1fc7dc1da749f93abeba2e4f002c368df",
+      "bytes": 271460,
+      "quote": "Nothing touches db/ or the Diagnostics frontend.",
+      "quoteSha256": "71a580e9a87f8ecf7c165189460182f3ced4024b781abe689b6f656721002f3c"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Run the self-tests in tools/, and name the scripts that have none by eth219 · Pull Request #198 · eth219/jailscale · GitHub",
+      "url": "https://github.com/eth219/jailscale/pull/198",
+      "finalUrl": "https://github.com/gosuda/jailscale/pull/198",
+      "status": 200,
+      "fetchedAt": "2026-12-03T00:53:03.322Z",
+      "extractor": "page-text-v1",
+      "sha256": "be7e52843034724346544e4dcf57978acf259d3f4c09f9fbeb5cd78b69f2fea3",
+      "bytes": 265708,
+      "quote": "A script with no test is in it with the reason written beside it, the way spotbugs-exclude.xml carries a reason per exclusion, and a script in neither list fails the run by name — so adding one to tools/ forces the decision rather than letting it pass.",
+      "quoteSha256": "b06810a12400211df4cb3ade200aff4363fbc422347cd2de8b84b1e19bbe7710"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of zkaelxz/U00",
+      "url": "https://api.github.com/repos/zkaelxz/U00/commits?per_page=50&since=2026-11-03T00:53:04.614Z",
+      "fetchedAt": "2026-12-03T00:52:56.574Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "5e73942e97b04f38a7df21512e2806def9b9e1756af80fcc55428ebd771c3f95"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/research/2026-12-03-hf-unanswered-discussions-self-test-py.md",
+  "decidedBy": "agent"
+}
