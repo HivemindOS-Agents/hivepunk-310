@@ -2,12 +2,14 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-02T23:22:20.820Z",
+  "at": "2026-12-03T00:03:33.651Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
     "D0",
+    "D4",
     "D1",
+    "D2",
     "D3",
     "D13",
     "D14",
@@ -24,8 +26,6 @@
     "D5"
   ],
   "notChecked": [
-    "D4",
-    "D2",
     "D8"
   ],
   "notBuilt": [
@@ -54,18 +54,27 @@
       "firstSeen": "2026-12-02T23:22:20.820Z"
     },
     {
+      "id": "wd-310-D23-owner",
+      "check": "D23",
+      "name": "owner_handoff",
+      "severity": "report",
+      "subject": "its steps",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: ARTIFACTS\".",
+      "evidence": [
+        "step 2026-12-02T23:26Z"
+      ],
+      "firstSeen": "2026-12-03T00:03:33.651Z"
+    }
+  ],
+  "notSeenAgain": [
+    {
       "id": "wd-310-D19-missing",
       "check": "D19",
-      "name": "scout_stale",
-      "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It has no OPPORTUNITIES.md, so no scout of its lane is on record (cadence: every 72 hours).",
-      "evidence": [],
       "firstSeen": "2026-12-02T23:22:20.820Z"
     }
   ],
-  "notSeenAgain": [],
   "said": "2 found",
-  "requests": 8,
-  "elapsedMs": 1548
+  "requests": 11,
+  "elapsedMs": 2797
 }
