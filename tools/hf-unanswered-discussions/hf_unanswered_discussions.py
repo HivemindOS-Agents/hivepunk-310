@@ -8,12 +8,15 @@ is sent as Authorization if set; it is never printed or logged.
 Usage:
   python3 hf_unanswered_discussions.py --repo huggingface/moe-blogpost
   python3 hf_unanswered_discussions.py --repo huggingface/moe-blogpost --num 1
-  python3 hf_unanswered_discussions.py --repo <owner/name> --repo-type model --json
+  python3 hf_unanswered_discussions.py --repo <owner/name> --repo-type model --format json --summary
+  python3 hf_unanswered_discussions.py --repo <owner/name> --format csv --summary > out.csv
   python3 hf_unanswered_discussions.py --repo <owner/name> --no-detail
 
 Exit: 0 ok, 1 network/HTTP/parse error, 2 bad arguments.
 """
 import argparse
+import csv
+import io
 import json
 import os
 import sys
@@ -22,12 +25,13 @@ import urllib.parse
 import urllib.request
 
 DEFAULT_BASE = "https://huggingface.co/api"
-USER_AGENT = "hf-unanswered-discussions/1.0 (stdlib; read-only)"
+USER_AGENT = "hf-unanswered-discussions/1.1 (stdlib; read-only)"
 TYPE_SEGMENTS = {
     "model": "models", "models": "models",
     "dataset": "datasets", "datasets": "datasets",
     "space": "spaces", "spaces": "spaces",
 }
+CSV_FIELDS = ["num", "title", "status", "author", "createdAt", "comment_count", "answered_state"]
 
 
 def parse_repo(repo):
@@ -124,12 +128,16 @@ def answered_state(rec):
             return False
         others = [c for c in comments
                   if author_name(_first(c, ("author", "createdBy", "user")) if isinstance(c, dict) else None) != rec.get("author")]
-        # A thread whose only comments are by the OP has no reply yet.
         return bool(others)
     count = rec.get("comment_count")
     if isinstance(count, int):
         return count > 0
     return None
+
+
+def answered_label(rec):
+    state = answered_state(rec)
+    return "answered" if state is True else "unanswered" if state is False else "unknown"
 
 
 def extract_list(payload):
@@ -165,7 +173,29 @@ def unanswered(records, include_unknown=False):
     return sorted(out, key=key)
 
 
-def format_text(records, repo, repo_type):
+def build_summary(records):
+    """Counts over the records considered (before unanswered filtering)."""
+    summary = {"total": len(records), "open": 0, "answered": 0, "unanswered": 0, "unknown": 0, "closed": 0}
+    for r in records:
+        if is_open(r):
+            summary["open"] += 1
+            state = answered_state(r)
+            if state is True:
+                summary["answered"] += 1
+            elif state is False:
+                summary["unanswered"] += 1
+            else:
+                summary["unknown"] += 1
+        else:
+            summary["closed"] += 1
+    return summary
+
+
+def _summary_line(summary):
+    return "Summary: " + " ".join("%s=%s" % (k, summary[k]) for k in ("total", "open", "answered", "unanswered", "unknown", "closed"))
+
+
+def format_text(records, repo, repo_type, summary=None):
     lines = ["Repo: %s (%s)" % (repo, repo_type),
              "Unanswered open discussions: %d" % len(records)]
     for r in records:
@@ -174,7 +204,37 @@ def format_text(records, repo, repo_type):
         lines.append("#%s [%s] %s by %s" % (r.get("num"), tag, r.get("title"), r.get("author")))
         if r.get("createdAt"):
             lines.append("  created: %s" % r["createdAt"])
+    if summary is not None:
+        lines.append(_summary_line(summary))
     return "\n".join(lines)
+
+
+def format_json(records, repo, repo_type, summary=None):
+    payload = {"repo": repo, "repo_type": repo_type, "count": len(records), "discussions": records}
+    if summary is not None:
+        payload["summary"] = summary
+    return json.dumps(payload, indent=2)
+
+
+def format_csv(records, summary=None):
+    buf = io.StringIO()
+    if summary is not None:
+        buf.write("# " + _summary_line(summary) + "\n")
+    writer = csv.DictWriter(buf, fieldnames=CSV_FIELDS, extrasaction="ignore")
+    writer.writeheader()
+    for r in records:
+        row = dict(r)
+        row["answered_state"] = answered_label(r)
+        writer.writerow(row)
+    return buf.getvalue().rstrip("\r\n")
+
+
+def render_output(records, repo, repo_type, fmt="text", summary=None):
+    if fmt == "json":
+        return format_json(records, repo, repo_type, summary)
+    if fmt == "csv":
+        return format_csv(records, summary)
+    return format_text(records, repo, repo_type, summary)
 
 
 def _next_link(header):
@@ -229,15 +289,19 @@ def main(argv=None):
     p.add_argument("--num", type=int, default=None, help="show only discussion number N")
     p.add_argument("--no-detail", action="store_true", help="do not fetch each thread for comment data")
     p.add_argument("--include-unknown", action="store_true", help="also list open threads with no comment data")
-    p.add_argument("--json", action="store_true", help="emit JSON")
+    p.add_argument("--json", action="store_true", help="alias for --format json")
+    p.add_argument("--format", choices=["text", "json", "csv"], default="text", help="output format (default: text)")
+    p.add_argument("--summary", action="store_true", help="include counts: total/open/answered/unanswered/unknown/closed")
     p.add_argument("--timeout", type=int, default=20)
     args = p.parse_args(argv)
+    fmt = "json" if args.json else args.format
     try:
         base_url = discussions_url(args.repo, args.repo_type)
         if args.num is not None:
             payload, _ = fetch_json(discussions_url(args.repo, args.repo_type, num=args.num), args.timeout)
             detail = extract_detail(payload)
             records = [normalize(detail)]
+            summary = build_summary(records)
             if not is_open(records[0]):
                 print("Discussion #%s is not open (status: %s)." % (args.num, records[0]["status"]))
                 return 0
@@ -245,6 +309,7 @@ def main(argv=None):
         else:
             raw = fetch_all(base_url, args.timeout)
             records = [normalize(t) for t in raw if is_open(normalize(t))]
+            summary = build_summary(records) if args.no_detail else None
             if not args.no_detail:
                 enriched = []
                 for r in records:
@@ -254,18 +319,15 @@ def main(argv=None):
                             dpayload, _ = fetch_json(discussions_url(args.repo, args.repo_type, num=n), args.timeout)
                             r = normalize(r, extract_detail(dpayload))
                         except RuntimeError:
-                            pass  # keep list-level data; state may be unknown
+                            pass
                     enriched.append(r)
                 records = enriched
+                summary = build_summary(records)
             shown = unanswered(records, args.include_unknown)
     except (ValueError, RuntimeError) as e:
         print("error: %s" % e, file=sys.stderr)
         return 1
-    if args.json:
-        print(json.dumps({"repo": args.repo, "repo_type": args.repo_type,
-                          "count": len(shown), "discussions": shown}, indent=2))
-    else:
-        print(format_text(shown, args.repo, args.repo_type))
+    print(render_output(shown, args.repo, args.repo_type, fmt, summary if args.summary else None))
     return 0
 
 
