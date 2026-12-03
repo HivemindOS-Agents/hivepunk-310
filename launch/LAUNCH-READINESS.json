@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-03T06:00:19.761Z",
+  "checkedAt": "2026-12-03T22:34:20.072Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-03T06:00:19.761Z"
+    "at": "2026-12-03T22:33:42.067Z"
   },
   "intent": null,
   "launched": false,
@@ -131,5 +131,5 @@
     "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "4286f78be2ffbfe3cb1754c900408e2fc21fb28814aa6feebde003d216cc2285"
+  "hash": "c2c63e790164818ebc3267f0c4b30950b043a1eb30b8df1e4dd20838da9bcf3b"
 }
