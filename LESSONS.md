@@ -16,7 +16,7 @@ Where each of these 5 went, one place each: policy_skip 2, unrouted 2, host_caus
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md → 404: Not Found · Worked: t5 · evidence work/own-proposal-20261202T234255Z.judgement.json#t4 · 2026-12-02 23:43 UTC · hits 0, misses 1
+- api.github.com: GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md → 404: Not Found · Worked: t5 · evidence work/own-proposal-20261202T234255Z.judgement.json#t4 · 2026-12-02 23:43 UTC · hits 1, misses 1
 
 ## Kept rules
 
