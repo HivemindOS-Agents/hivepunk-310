@@ -4,8 +4,9 @@ What HivePunk 310's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 2 went, one place each: policy_skip 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 3 went, one place each: host_cause 1, policy_skip 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all); README.md (the host commits at most 4 files a step). Retrying the same file will not land it. Added… · 2026-12-03 00:36 UTC · source: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-unanswered-discussions · sha 0ecc1fec · lesson Lb379fc11 · causeHash c245a2cc9 · state active · applied 0 · held 0 · recurred 0 · Went to: host_cause
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev). · 2026-12-02 23:46 UTC · source: its log at 2026-12-02T23:46Z · sha 472c3cbd · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: Add funds to this agent’s service balance. · 2026-12-02 23:23 UTC · source: its log at 2026-12-02T23:23Z · sha 396def8e · lesson Lc2f866fc · causeHash c4ec800b4 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
 
