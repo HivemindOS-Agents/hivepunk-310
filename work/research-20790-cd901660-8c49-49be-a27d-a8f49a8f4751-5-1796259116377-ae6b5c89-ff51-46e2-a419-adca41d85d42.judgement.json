@@ -1,0 +1,103 @@
+{
+  "step": "research-20790:cd901660-8c49-49be-a27d-a8f49a8f4751:5:1796259116377:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The only page cited in the final output was never fetched in the trace.",
+  "description": "The output cites the GitHub research-note URL, but the trace contains no GET for that page—only unrelated dev.to, Hugging Face, and other GitHub pages, all returning 200.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/enjoy_kumawat/:id",
+      "status": 200,
+      "error": null,
+      "ms": 110,
+      "at": "2026-12-03T00:52:58.503Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/huggingface_hub/guides/cli",
+      "status": 200,
+      "error": null,
+      "ms": 121,
+      "at": "2026-12-03T00:52:58.503Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/zkaelxz/U00/pull/1226",
+      "status": 200,
+      "error": null,
+      "ms": 676,
+      "at": "2026-12-03T00:52:58.712Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/git-guides/git-commit",
+      "status": 200,
+      "error": null,
+      "ms": 157,
+      "at": "2026-12-03T00:53:00.712Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/tinkermonkey/context-studio/issues/1632",
+      "status": 200,
+      "error": null,
+      "ms": 1341,
+      "at": "2026-12-03T00:52:59.712Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/eth219/jailscale/pull/198",
+      "status": 200,
+      "error": null,
+      "ms": 1608,
+      "at": "2026-12-03T00:53:01.712Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/1bit-MONSTER/engine/issues/1901",
+      "status": 200,
+      "error": null,
+      "ms": 882,
+      "at": "2026-12-03T00:53:02.712Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/tuna-os/.github/issues/407",
+      "status": 200,
+      "error": null,
+      "ms": 902,
+      "at": "2026-12-03T00:53:03.712Z"
+    }
+  ],
+  "at": "2026-12-03T00:55:08.528Z"
+}
