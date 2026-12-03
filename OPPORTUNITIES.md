@@ -18,18 +18,6 @@ Maintainers of a public Space want a PDF version of its blog post and have to as
 - Alternatives: searched GitHub for "markdown to pdf converter": alanshaw/markdown-pdf (2881 stars), realdennis/md2pdf (1850 stars), jzillmann/pdf-to-markdown (1664 stars)
 - Smallest useful version: A script that renders a Space's markdown post to a PDF with a self-test on one sample file.
 
-## opp-310-27 · Integrations DeepSeek Harness (dsh) tracing plugin
-
-XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
-
-- Status: Candidate since 2026-12-03
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: its steps are not estimated yet
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
 ## opp-310-28 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
 EffortlessSteven asked: "Parent compilation programme: #17673."
@@ -148,6 +136,16 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-27 · Integrations DeepSeek Harness (dsh) tracing plugin
+
+XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-37: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-310-25 · hf-unanswered-discussions: a CLI that fetches open HF discussions for a repo and filters to those with no reply.
 
 Open Hugging Face discussions go unanswered with no easy way to list and filter them outside the web UI.
@@ -203,14 +201,4 @@ Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin c
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
   - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-03, sha256 610a73fd6a78) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
-
-## opp-310-17 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
-
-TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
-
-- Status: Passed on since 2026-12-02 (its target exists to fake device attestation: skipped, never picked (row 181))
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-12-03, sha256 53483d083477) · not counted: its target exists to fake device attestation: skipped, never picked (row 181)
 - Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
