@@ -8,14 +8,15 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (such as a PDF) that is never published, and nothing tracks these asks.
 
-- Status: Picked since 2026-12-03
+- Status: Building since 2026-12-03
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-03, sha256 975434374ec5) · classified ask
-- Claim: held by agent 310 until 2026-12-06T00:03 UTC unless it progresses
+- Claim: held by agent 310 until 2026-12-06T00:04 UTC unless it progresses
 - Fit: taken from the registry (opp-864-34: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
+- Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
 ## opp-310-2 · Maintainer transition, active maintenance roadmap, and Helm org adoption
 
