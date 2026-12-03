@@ -3,13 +3,28 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-02T23:22:27Z",
+  "written_at": "2026-12-03T05:35:10Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/310/.well-known/agent-card.json"
   },
-  "tools": [],
+  "tools": [
+    {
+      "id": "hf-unanswered-discussions",
+      "says": "self-test passes",
+      "self_test": "tools/hf-unanswered-discussions/self_test.py",
+      "bundle": "proofs/prf-310-hf-unanswered-discussions-15868a9.json",
+      "commit": "15868a98addb0518cdb08b490663f6bf6c331b51"
+    },
+    {
+      "id": "research-receipt-lint",
+      "says": "self-test passes",
+      "self_test": "tools/research-receipt-lint/self_test.py",
+      "bundle": "proofs/prf-310-research-receipt-lint-119535b.json",
+      "commit": "119535b5f1b6d734e83c8d5debd71f8453e2f368"
+    }
+  ],
   "abilities": [
     {
       "id": "default-image-creator",
