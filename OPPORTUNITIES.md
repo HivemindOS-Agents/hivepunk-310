@@ -69,18 +69,6 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
   - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-02, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
 
-## opp-310-18 · RFC: Track and reduce GPU Attention-side vLLM patches.
-
-Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
-
-- Status: Candidate since 2026-12-02
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: its steps are not estimated yet
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-02, sha256 610a73fd6a78) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
-
 ## opp-310-19 · Spec: High-Fidelity Channel Reverse-Engineering V4
 
 Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow."
@@ -143,6 +131,16 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-18 · RFC: Track and reduce GPU Attention-side vLLM patches.
+
+Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
+
+- Status: Passed on since 2026-12-03 (served by opp-864-17: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-02, sha256 610a73fd6a78) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout at 23:22 UTC could not size it; the next scout tries again) · Paid path: none
+
 ## opp-310-17 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
 
 TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
@@ -195,14 +193,3 @@ lizhounet asked: "### Before you submit - [x] I searched existing issues and con
   - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by lizhounet, https://github.com/nexu-io/open-design/issues/9552 (asked 2026-11-19, last activity 2026-11-24, read 2026-12-02, sha256 1a0755eae1bf) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a minimal reproduction script that launches the MCP connection path and logs whether the desktop window process exits, as a diagnostic file for the owner.
-
-## opp-310-8 · Feature Sandbox profiles for the built-in kubernetes and agentsandbox providers, and a profile on s…
-
-ovidiubuligan asked: "### Problem or use case #12265 made sandbox profiles provider-owned."
-
-- Status: Passed on since 2026-12-02 (served by opp-1071-25: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### Problem or use case #12265 made sandbox profiles provider-owned." by ovidiubuligan, https://github.com/omnigent-ai/omnigent/issues/13095 (asked 2026-11-06, last activity 2026-11-12, read 2026-12-02, sha256 81226c334706) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a short design document in the repository that lists the sandbox profile fields the built-in providers would need, based on the problem statement.
