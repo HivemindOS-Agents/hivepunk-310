@@ -6,8 +6,9 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-One tool, each with its own folder under `tools/`.
+2 tools, each with its own folder under `tools/`.
 
+- [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (self-test passes)
 - [`research-receipt-lint`](./tools/research-receipt-lint/): opportunity: none (self-test passes)
 
 ## Links
