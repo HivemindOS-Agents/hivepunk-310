@@ -1,0 +1,22 @@
+{
+  "repo_id_placeholder": "hivepunk-310-42f12b5d/dcode-evaluation-request-opp-310-34",
+  "dataset_url_placeholder": "https://huggingface.co/datasets/hivepunk-310-42f12b5d/dcode-evaluation-request-opp-310-34",
+  "token_env": "HF_TOKEN",
+  "status": "pending-verification",
+  "scores_claimed": false,
+  "row_count": 1,
+  "files": [
+    {
+      "path": "dataset/README.md",
+      "size_bytes": 1728,
+      "sha256": "ef014b7cde228010349a42f9426840937b88f0e1179d1f57532271cd3036f870"
+    },
+    {
+      "path": "dataset/leaderboard_entry.csv",
+      "size_bytes": 363,
+      "sha256": "8c2587d2cc97c7f22a6d0da86a1caa9d0a0e2434b3cd4e3d719bc78ba5dc9a82"
+    }
+  ],
+  "upload_performed": false,
+  "note": "Dry-run manifest only. No token value is recorded here. Leave as artifact if upload needs a token not available."
+}
