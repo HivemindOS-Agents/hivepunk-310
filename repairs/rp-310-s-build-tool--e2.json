@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-s-build-tool",
+  "episode": 2,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:cd901660-8c49-49be-a27d-a8f49a8f4751:26",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: README.md (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: readme.md one steps files are at most # characters in all.",
+    "laterCauses": [],
+    "hashes": [
+      "not committed by the host: readme.md one steps files are at most # characters in all."
+    ]
+  },
+  "openedAt": "2026-12-04T03:10:26.182Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a build-tool step ended done (build:cd901660-8c49-49be-a27d-a8f49a8f4751:27); its judge passed (its self-test runner)",
+    "at": "2026-12-04T03:28:43.858Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-11T03:28:43.858Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
