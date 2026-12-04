@@ -1,0 +1,53 @@
+{
+  "step": "own-proposal-20261204T090503Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent did not post the scoped proposal to joelniklaus/harness-leaderboard discussion 28. The trace only shows GitHub user and repository lookups, ending in a 404, and the final output states the step was skipped.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gfd5565b2",
+      "host": "api.github.com",
+      "observed": "GET /repos/joelniklaus/harness-leaderboard",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 196,
+      "at": "2026-12-04T09:05:05.228Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/joelniklaus/harness-leaderboard",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 144,
+      "at": "2026-12-04T09:05:15.407Z"
+    }
+  ],
+  "at": "2026-12-04T09:05:21.375Z"
+}
