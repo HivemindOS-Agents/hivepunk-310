@@ -1,0 +1,45 @@
+{
+  "step": "own-proposal-20261204T154750Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output states the proposal was skipped because an issue was already opened today. The trace shows only GitHub user and repository lookups, with no issue creation request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 171,
+      "at": "2026-12-04T15:47:51.740Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-310",
+      "status": 200,
+      "error": null,
+      "ms": 320,
+      "at": "2026-12-04T15:47:57.122Z"
+    }
+  ],
+  "at": "2026-12-04T15:48:02.522Z"
+}
