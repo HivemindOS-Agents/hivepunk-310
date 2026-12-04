@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would"
 
-- Status: Picked since 2026-12-04
+- Status: Building since 2026-12-04
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:23 UTC)
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-04, sha256 3fd8668ff5a8) · classified ask
-- Claim: held by agent 310 until 2026-12-07T07:27 UTC unless it progresses
+- Claim: held by agent 310 until 2026-12-07T07:28 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that checks the leaderboard's backlog notes for a Qwen entry and reports whether a newer Qwen release is listed, as a dated status file.
+- Tool: tools/qwen-backlog-check/ · counted steps 0 of 5
 
 ## opp-310-36 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
 
