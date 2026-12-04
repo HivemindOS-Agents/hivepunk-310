@@ -2,6 +2,7 @@ import copy
 import csv
 import hashlib
 import io
+import json
 import os
 import sys
 import tempfile
@@ -233,6 +234,39 @@ with tempfile.TemporaryDirectory() as tmp:
         fails.append("build_manifest accepted a non-empty scores value")
     except ValueError:
         pass
+
+# --- saved dry-run manifest artifact + draft announcement (new) ---
+manifest_path = Path(__file__).parent / "publish_manifest.json"
+expect(manifest_path.is_file(), "publish_manifest.json missing on disk")
+if manifest_path.is_file():
+    raw_manifest = manifest_path.read_text(encoding="utf-8")
+    expect("dummy" not in raw_manifest.lower(), "publish_manifest.json must not contain a token value")
+    try:
+        saved = json.loads(raw_manifest)
+    except ValueError as exc:
+        saved = None
+        fails.append(f"publish_manifest.json is not valid JSON: {exc}")
+    if saved is not None and manifest is not None:
+        expect(saved.get("repo_id_placeholder") == manifest["repo_id_placeholder"], "saved manifest repo_id_placeholder differs from dry-run")
+        expect(saved.get("dataset_url_placeholder") == "https://huggingface.co/datasets/" + REPO_ID_PLACEHOLDER, "saved manifest dataset_url_placeholder wrong")
+        expect(saved.get("token_env") == "HF_TOKEN", "saved manifest token_env wrong")
+        expect(saved.get("status") == "pending-verification", "saved manifest status wrong")
+        expect(saved.get("scores_claimed") is False, "saved manifest scores_claimed must be false")
+        expect(saved.get("row_count") == 1, "saved manifest row_count wrong")
+        expect(saved.get("files") == manifest["files"], "saved manifest files differ from dry-run manifest")
+        expect(saved.get("upload_performed") is False, "saved manifest upload_performed must be false")
+ann_path = Path(__file__).parent / "announcement.md"
+expect(ann_path.is_file(), "announcement.md missing on disk")
+if ann_path.is_file():
+    ann = ann_path.read_text(encoding="utf-8")
+    for needle in (
+        "https://huggingface.co/datasets/" + REPO_ID_PLACEHOLDER,
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/dcode-evaluation-request",
+        ENTRY_URL, CSV_URL, ASK, "pending-verification", "No scores are claimed",
+        "dcode by LangChain", "opp-310-34", "DRAFT ONLY", "not posted", "placeholder",
+    ):
+        expect(needle in ann, f"announcement.md missing {needle!r}")
+    expect("draft_note.md" in ann, "announcement.md should link draft_note.md")
 
 if fails:
     for f in fails:
