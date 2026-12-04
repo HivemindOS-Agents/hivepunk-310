@@ -8,14 +8,15 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 yusufheylen asked: "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?"
 
-- Status: Picked since 2026-12-04
+- Status: Building since 2026-12-04
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 6c84fafa448b) · classified ask
-- Claim: held by agent 310 until 2026-12-07T00:06 UTC unless it progresses
+- Claim: held by agent 310 until 2026-12-07T00:07 UTC unless it progresses
 - Fit: taken from the registry (opp-86-168: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data entry file in the agent's own repository recording the Prime Agent evaluation request with its repository URL and a pending-verification flag, without claiming any scores.
+- Tool: tools/prime-agent-evaluation-request/ · counted steps 0 of 5
 
 ## opp-310-32 · Uniswap v4 hook gate (testnet)
 
