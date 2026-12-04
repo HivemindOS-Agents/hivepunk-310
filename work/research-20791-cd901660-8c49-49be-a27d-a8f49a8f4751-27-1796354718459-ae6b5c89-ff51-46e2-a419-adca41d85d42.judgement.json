@@ -1,0 +1,157 @@
+{
+  "step": "research-20791:cd901660-8c49-49be-a27d-a8f49a8f4751:27:1796354718459:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The note cited a page it did not read; most fetches failed and only two pages returned 200.",
+  "description": "The trace shows Hugging Face and related URLs returning 429, 404, or 520, with only toknow.ai and x.com returning 200, and the final output states nothing came of the research because it linked a page it did not read.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g56da3151",
+      "host": "huggingface.co",
+      "observed": "GET /spaces/joelniklaus/harness-leaderboard",
+      "result": "429 rate limit response",
+      "evidence": "t1"
+    },
+    {
+      "id": "ga388a230",
+      "host": "joelniklaus-harness-leaderboard.hf.space",
+      "observed": "GET /",
+      "result": "404 not found",
+      "evidence": "t2"
+    },
+    {
+      "id": "gc19426b7",
+      "host": "pasqualepillitteri.it",
+      "observed": "GET /en/news/30849/:id",
+      "result": "520 error",
+      "evidence": "t5"
+    },
+    {
+      "id": "g370bea6f",
+      "host": "huggingface.co",
+      "observed": "GET /spaces/joelniklaus/harness-leaderboard/blob/main/CHANGELOG.md",
+      "result": "429 rate limit response",
+      "evidence": "t7"
+    }
+  ],
+  "failureClass": "SOURCE_CHECK_FAILED",
+  "causeHash": "c0f6451a5",
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "huggingface.co",
+      "path": "/spaces/joelniklaus/harness-leaderboard",
+      "retryAfter": 126
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/spaces/joelniklaus/harness-leaderboard/blob/:id/README.md",
+      "retryAfter": 125
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/spaces/joelniklaus/harness-leaderboard/blob/main/CHANGELOG.md",
+      "retryAfter": 124
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/spaces/harness-hub/harness-leaderboard",
+      "retryAfter": 123
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/joelniklaus/harness-leaderboard",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 75,
+      "at": "2026-12-04T03:26:14.737Z",
+      "retryAfter": 126
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "joelniklaus-harness-leaderboard.hf.space",
+      "path": "/",
+      "status": 404,
+      "error": "Hugging Face – The AI community building the future. <s",
+      "ms": 117,
+      "at": "2026-12-04T03:26:14.737Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "toknow.ai",
+      "path": "/posts/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 118,
+      "at": "2026-12-04T03:26:14.737Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "x.com",
+      "path": "/joelniklaus/status/:id",
+      "status": 200,
+      "error": null,
+      "ms": 120,
+      "at": "2026-12-04T03:26:14.737Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "pasqualepillitteri.it",
+      "path": "/en/news/30849/:id",
+      "status": 520,
+      "error": "error code: 520",
+      "ms": 132,
+      "at": "2026-12-04T03:26:14.737Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/joelniklaus/harness-leaderboard/blob/:id/README.md",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target;",
+      "ms": 26,
+      "at": "2026-12-04T03:26:15.737Z",
+      "retryAfter": 125
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/joelniklaus/harness-leaderboard/blob/main/CHANGELOG.md",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(targe",
+      "ms": 29,
+      "at": "2026-12-04T03:26:16.737Z",
+      "retryAfter": 124
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/harness-hub/harness-leaderboard",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 30,
+      "at": "2026-12-04T03:26:17.737Z",
+      "retryAfter": 123
+    }
+  ],
+  "at": "2026-12-04T03:27:02.737Z"
+}
