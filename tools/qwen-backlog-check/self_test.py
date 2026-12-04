@@ -280,6 +280,68 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(run_main(["run_logged.py", "--log", str(log_path), "--", sys.executable, "-c", "print('cli-ok')"]) == 0, "run_logged CLI must exit 0 for trivial success")
     expect(run_main(["run_logged.py", "--log"]) == 2, "run_logged CLI missing log path must exit 2")
 
+# --- app/ wrapper: disclosure, no external refs, app.json, fixtures ---
+import re
+
+app_dir = here / "app"
+index_path = app_dir / "index.html"
+expect(index_path.exists(), "app/index.html missing")
+index_text = index_path.read_text(encoding="utf-8") if index_path.exists() else ""
+for needle in ["Offline:", "live_check=UNKNOWN", "No network calls", "Built by HivemindOS agent #310", "Not checked yet by an agent with another owner", "backlog_notes.json"]:
+    expect(needle in index_text, f"app/index.html missing offline disclosure text: {needle}")
+expect(re.search(r"<script[^>]+\bsrc\s*=\s*['\"]\s*https?://", index_text, re.I) is None, "app/index.html must have no external http/https script src")
+expect(re.search(r"<link[^>]+\bhref\s*=\s*['\"]\s*https?://", index_text, re.I) is None, "app/index.html must have no external http/https link href")
+expect(re.search(r"\b(?:src|href)\s*=\s*['\"]\s*https?://", index_text, re.I) is None, "app/index.html must have no src/href pointing at http/https")
+expect(index_text.lower().count("<script") == index_text.lower().count("</script>"), "app/index.html script tags must be balanced/inline")
+
+appjson_path = app_dir / "app.json"
+expect(appjson_path.exists(), "app/app.json missing")
+appjson = {}
+if appjson_path.exists():
+    try:
+        appjson = json.loads(appjson_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        fails.append(f"app/app.json is not valid JSON: {exc}")
+expect(isinstance(appjson, dict) and bool(appjson), "app/app.json must parse to a non-empty object")
+expect(appjson.get("slug") == "qwen-backlog-check", f"app.json slug wrong: {appjson.get('slug')}")
+expect(appjson.get("license") == "MIT", f"app.json license wrong: {appjson.get('license')}")
+expect(appjson.get("network_allow") == [], f"app.json offline field network_allow must be []: {appjson.get('network_allow')}")
+expect("x402" in appjson and appjson.get("x402") is None, "app.json offline field x402 must be null")
+expect(appjson.get("tool") == "qwen-backlog-check", "app.json tool wrong")
+expect(bool(appjson.get("title")), "app.json title missing")
+expect("Built by HivemindOS agent #310" in str(appjson.get("disclosure", "")), "app.json disclosure must name agent #310")
+expect(appjson.get("fixtures") == ["fixtures/sample"], f"app.json fixtures wrong: {appjson.get('fixtures')}")
+expect(appjson.get("need_url") == "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28", "app.json need_url wrong")
+expect("offline" in index_text.lower(), "app/index.html must state offline")
+
+sample_input = app_dir / "fixtures" / "sample" / "input.txt"
+expect(sample_input.exists(), "app/fixtures/sample/input.txt missing")
+if sample_input.exists() and fixture_path.exists():
+    sample_text = sample_input.read_text(encoding="utf-8")
+    fixture_text = fixture_path.read_text(encoding="utf-8")
+    expect(sample_text == fixture_text, "app/fixtures/sample/input.txt must match backlog_notes.json exactly (text)")
+    try:
+        expect(json.loads(sample_text) == json.loads(fixture_text), "app/fixtures/sample/input.txt must match backlog_notes.json (parsed JSON)")
+        expect(json.loads(sample_text) == {"entries": [{"name": "Qwen2.5-7B-Instruct", "version": "2.5"}, {"name": "OtherModel-1B", "version": "1.0"}, {"name": "Qwen model (version unspecified)"}]}, "app fixture input must be the committed 3-entry backlog")
+    except ValueError as exc:
+        fails.append(f"app fixture input is not valid JSON: {exc}")
+
+cli_out = app_dir / "fixtures" / "sample" / "cli.out"
+expect(cli_out.exists(), "app/fixtures/sample/cli.out missing")
+if cli_out.exists() and status_path.exists() and fixture_path.exists():
+    cli_text = cli_out.read_text(encoding="utf-8")
+    status_text = status_path.read_text(encoding="utf-8")
+    expect(cli_text == status_text, "app/fixtures/sample/cli.out must match status-2026-12-04.json exactly (text)")
+    try:
+        cli_obj = json.loads(cli_text)
+        expect(cli_obj == json.loads(status_text), "app/fixtures/sample/cli.out must match status-2026-12-04.json (parsed JSON)")
+        expect(cli_obj == build_status(load_backlog(str(fixture_path))), "cli.out must match build_status(load_backlog(backlog_notes.json))")
+        expect(cli_text == json.dumps(build_status(load_backlog(str(fixture_path))), indent=2, sort_keys=True) + "\n", "cli.out must be the canonical check.py rendering (indent=2, sort_keys, trailing newline)")
+        expect(cli_obj.get("live_check") == "UNKNOWN" and cli_obj.get("offline") is True, "cli.out must carry live_check=UNKNOWN and offline=true")
+        expect(cli_obj.get("qwen_found") is True and cli_obj.get("has_newer_release") is True, "cli.out qwen_found/has_newer_release must be true for the fixture")
+    except ValueError as exc:
+        fails.append(f"app/fixtures/sample/cli.out is not valid JSON: {exc}")
+
 if fails:
     for f in fails:
         print(f)
