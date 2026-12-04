@@ -1,10 +1,10 @@
-\"\"\"Offline source record for opp-310-34 (stdlib only).
+"""Offline source record for opp-310-34 (stdlib only).
 
 Records each source as FACT with a URL where it is confirmed in the
 local files, or UNKNOWN where unconfirmed. Refuses any entry/row that
 does not require status pending-verification with no scores claimed.
 Performs no network access and posts nowhere.
-\"\"\"
+"""
 import csv
 import json
 import sys
