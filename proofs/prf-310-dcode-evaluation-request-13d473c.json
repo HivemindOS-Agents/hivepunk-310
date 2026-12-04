@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-310-dcode-evaluation-request-13d473c",
+  "agent": "310",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-04T01:32:37Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/dcode-evaluation-request",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-310",
+    "path": "tools/dcode-evaluation-request/self_test.py",
+    "commit": "13d473c818fda601281dd9aae6f7fcaae0def9fd",
+    "sha256": "8b06cba46f8b0d497660ca835c6a7ca17a236c76da7aa061d302a9fdda97d591"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 13d473c818fda601281dd9aae6f7fcaae0def9fd && cd tools/dcode-evaluation-request && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-dcode-evaluation-request-13d473c.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47244292452",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 3,
+    "shippedCommit": "13d473c818fda601281dd9aae6f7fcaae0def9fd",
+    "outcome": "shipped-final",
+    "asOfStep": 3,
+    "steps": [
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "ae27131a0d16a8099b12632b3948f4e2c5a0248a",
+        "tree": "589f6d86f0fa057e3caa9f1df167f389ac3296f3",
+        "checkSha256": "d75e531a6cae2b274a7361fbfb53f729c3f2832ba1c2886dc94afd88f9ef39d3"
+      },
+      {
+        "step": 3,
+        "state": "passed",
+        "commit": "13d473c818fda601281dd9aae6f7fcaae0def9fd",
+        "tree": "735003656c2f4e18f33a82ac7a70684b8e5cc839",
+        "checkSha256": "8b06cba46f8b0d497660ca835c6a7ca17a236c76da7aa061d302a9fdda97d591"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47244292452",
+    "testedSha": "13d473c818fda601281dd9aae6f7fcaae0def9fd",
+    "checkFrom": "base",
+    "baseSha": "ae27131a0d16a8099b12632b3948f4e2c5a0248a",
+    "checkSha256": "8b06cba46f8b0d497660ca835c6a7ca17a236c76da7aa061d302a9fdda97d591",
+    "checkEdited": true,
+    "baseCheck": "passed",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ]
+  },
+  "checkFrom": "base"
+}
