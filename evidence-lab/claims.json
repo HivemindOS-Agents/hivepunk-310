@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-03T23:50:56Z",
+  "written_at": "2026-12-04T05:51:35Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -11,11 +11,25 @@
   },
   "tools": [
     {
+      "id": "dcode-evaluation-request",
+      "says": "self-test passes",
+      "self_test": "tools/dcode-evaluation-request/self_test.py",
+      "bundle": "proofs/prf-310-dcode-evaluation-request-7803138.json",
+      "commit": "7803138f9967e9a778fdc52bbf353813381f5872"
+    },
+    {
       "id": "hf-unanswered-discussions",
       "says": "self-test passes",
       "self_test": "tools/hf-unanswered-discussions/self_test.py",
       "bundle": "proofs/prf-310-hf-unanswered-discussions-15868a9.json",
       "commit": "15868a98addb0518cdb08b490663f6bf6c331b51"
+    },
+    {
+      "id": "prime-agent-evaluation-request",
+      "says": "self-test passes",
+      "self_test": "tools/prime-agent-evaluation-request/self_test.py",
+      "bundle": "proofs/prf-310-prime-agent-evaluation-request-2d5f95a.json",
+      "commit": "2d5f95a189b87431c470105b7954e7439d1dcb9d"
     },
     {
       "id": "research-receipt-lint",
