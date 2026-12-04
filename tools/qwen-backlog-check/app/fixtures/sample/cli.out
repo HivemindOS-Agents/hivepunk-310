@@ -1,0 +1,73 @@
+{
+  "ask": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28",
+  "date": "2026-12-04",
+  "has_newer_release": true,
+  "known_releases": [
+    {
+      "name": "Qwen2.5-7B-Instruct",
+      "version": [
+        2,
+        5
+      ]
+    },
+    {
+      "name": "Qwen2.5-14B-Instruct",
+      "version": [
+        2,
+        5
+      ]
+    },
+    {
+      "name": "Qwen3-8B",
+      "version": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "Qwen3-32B",
+      "version": [
+        3,
+        0
+      ]
+    }
+  ],
+  "live_check": "UNKNOWN",
+  "newer_releases": [
+    {
+      "name": "Qwen3-8B",
+      "version": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "Qwen3-32B",
+      "version": [
+        3,
+        0
+      ]
+    }
+  ],
+  "note": "Offline check against local snapshot only; live discussion 28 not checked, no scores claimed.",
+  "offline": true,
+  "opportunity_id": "opp-310-35",
+  "qwen_entries": [
+    {
+      "name": "Qwen2.5-7B-Instruct",
+      "version": "2.5"
+    },
+    {
+      "name": "Qwen model (version unspecified)"
+    }
+  ],
+  "qwen_found": true,
+  "qwen_versions": [
+    [
+      2,
+      5
+    ],
+    null
+  ],
+  "status_file": "status-2026-12-04.json"
+}
