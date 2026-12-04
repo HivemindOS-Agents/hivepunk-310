@@ -205,6 +205,37 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(any("backlog_inventory.csv" in p for p in res["problems"]), f"tamper problem must name the CSV: {res['problems']}")
     expect(upload_main(["upload_check.py", str(bundle)]) == 1, "upload_check CLI must exit 1 for tampered CSV")
 
+# --- committed status-2026-12-04.json: matches check.py output ---
+status_path = here / "status-2026-12-04.json"
+expect(status_path.exists(), "committed status-2026-12-04.json missing")
+if status_path.exists() and fixture_path.exists():
+    try:
+        committed_status = json.loads(status_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        committed_status = None
+        fails.append(f"status-2026-12-04.json is not valid JSON: {exc}")
+    if committed_status is not None:
+        expected_status = build_status(load_backlog(str(fixture_path)))
+        expect(committed_status == expected_status, "committed status-2026-12-04.json must match build_status(load_backlog(backlog_notes.json)) exactly")
+        raw_status = status_path.read_text(encoding="utf-8")
+        expect(raw_status == json.dumps(expected_status, indent=2, sort_keys=True) + "\n", "committed status file must be check.py's canonical rendering (indent=2, sort_keys, trailing newline)")
+        expect(committed_status.get("qwen_found") is True, "committed status qwen_found must be true for fixture")
+        expect(committed_status.get("has_newer_release") is True, "committed status has_newer_release must be true for fixture")
+        expect([r["name"] for r in committed_status.get("newer_releases", [])] == ["Qwen3-8B", "Qwen3-32B"], f"committed status newer_releases wrong: {committed_status.get('newer_releases')}")
+        expect(committed_status.get("offline") is True and committed_status.get("live_check") == "UNKNOWN", "committed status must carry offline=true and live_check=UNKNOWN")
+        expect(committed_status.get("opportunity_id") == "opp-310-35" and committed_status.get("status_file") == "status-2026-12-04.json", "committed status identity fields wrong")
+        expect(committed_status.get("date") == "2026-12-04" and committed_status.get("ask") == "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28", "committed status date/ask wrong")
+
+# --- README_upload.md: references bundle files and checklist ---
+readme_up_path = here / "README_upload.md"
+expect(readme_up_path.exists(), "README_upload.md missing")
+readme_up = readme_up_path.read_text(encoding="utf-8") if readme_up_path.exists() else ""
+for name in REQUIRED:
+    expect(name in readme_up, f"README_upload.md must reference bundle file: {name}")
+for needle in ["status-2026-12-04.json", "offline=true", "live_check=UNKNOWN", "complete: True", "upload_check.py", "DATASET_CARD.md", "no upload performed", "discussion 28", "hivepunk-310-42f12b5d"]:
+    expect(needle in readme_up, f"README_upload.md missing required text: {needle}")
+expect("HF_TOKEN" not in readme_up and "huggingface-cli" not in readme_up.lower(), "README_upload.md must not contain token/CLI upload instructions")
+
 if fails:
     for f in fails:
         print(f)
