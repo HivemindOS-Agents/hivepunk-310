@@ -53,9 +53,9 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # --- make_dataset.py: CSV rows ---
 entries = [
-    {"name": "Qwen2.5-7B-Instruct", "version": "2.5"},  # Qwen found, version present
-    {"name": "OtherModel-1B", "version": "1.0"},  # Qwen not found
-    {"name": "Qwen model (version unspecified)"},  # Qwen found, no version
+    {"name": "Qwen2.5-7B-Instruct", "version": "2.5"},
+    {"name": "OtherModel-1B", "version": "1.0"},
+    {"name": "Qwen model (version unspecified)"},
 ]
 rows = build_rows(entries)
 expect(len(rows) == 3, f"expected 3 CSV rows, got {len(rows)}")
@@ -69,7 +69,6 @@ expect(rows[2]["versions_found"] == "", f"row 2 (no-version) versions_found must
 expect(versions_found(entries[2]) == [], "versions_found helper must be [] for no-version entry")
 expect(entry_text(entries[2]) == "Qwen model (version unspecified)", "entry_text wrong for no-version entry")
 
-# render_csv: header + round-trip through csv reader
 text = render_csv(entries)
 parsed = list(csv.DictReader(io.StringIO(text)))
 expect(list(csv.DictReader(io.StringIO(text)).fieldnames) == FIELDS, "CSV header must be FIELDS")
@@ -77,7 +76,6 @@ expect(len(parsed) == 3, f"rendered CSV should have 3 rows, got {len(parsed)}")
 expect(parsed[0]["qwen_found"] == "true" and parsed[1]["qwen_found"] == "false", "rendered CSV qwen_found wrong")
 expect(parsed[2]["qwen_found"] == "true" and parsed[2]["versions_found"] == "", "rendered CSV no-version row wrong")
 
-# write_csv to disk from a local snapshot, then re-read the CSV
 with tempfile.TemporaryDirectory() as tmp:
     backlog = Path(tmp) / "backlog_notes.json"
     backlog.write_text(json.dumps({"entries": entries}), encoding="utf-8")
@@ -89,9 +87,45 @@ with tempfile.TemporaryDirectory() as tmp:
     expect([r["qwen_found"] for r in disk_rows] == ["true", "false", "true"], f"on-disk CSV qwen_found wrong: {disk_rows}")
     expect(disk_rows[2]["versions_found"] == "", "on-disk CSV no-version row must have empty versions_found")
 
-# Empty snapshot still writes a header-only CSV
 line_count = len(render_csv([]).strip().splitlines())
 expect(line_count == 1, f"empty snapshot CSV should be header-only, got {line_count} lines")
+
+# --- dataset_manifest.json: fields ---
+here = Path(__file__).parent
+manifest_path = here / "dataset_manifest.json"
+expect(manifest_path.exists(), "dataset_manifest.json missing")
+manifest = {}
+if manifest_path.exists():
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        fails.append(f"dataset_manifest.json is not valid JSON: {exc}")
+expect(manifest.get("dataset_name") == "backlog_inventory.csv", "manifest dataset_name wrong")
+expect(manifest.get("opportunity_id") == "opp-310-35", "manifest opportunity_id must be opp-310-35")
+expect(manifest.get("ask") == "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28", "manifest ask wrong")
+expect(manifest.get("dataset_file") == "backlog_inventory.csv", "manifest dataset_file wrong")
+expect(manifest.get("generator") == "make_dataset.py", "manifest generator wrong")
+expect(manifest.get("offline") is True, "manifest offline must be true")
+expect(manifest.get("live_check") == "UNKNOWN", "manifest live_check must be UNKNOWN")
+expect(manifest.get("external_posting") is False, "manifest external_posting must be false")
+cols = manifest.get("columns")
+expect(isinstance(cols, list) and [c.get("name") for c in cols if isinstance(c, dict)] == FIELDS, f"manifest columns must match CSV FIELDS {FIELDS}: {cols}")
+expect(all(isinstance(c, dict) and c.get("description") for c in cols or []), "each manifest column needs a description")
+ snap = manifest.get("source_snapshot") or {}
+expect(isinstance(snap, dict) and bool(snap.get("description")) and "backlog_notes.json" in str(snap), f"manifest source_snapshot must describe local backlog_notes.json: {snap}")
+limits = manifest.get("untested_limits")
+expect(isinstance(limits, list) and len(limits) >= 2 and all(isinstance(x, str) and x.strip() for x in limits), f"manifest untested_limits must be a non-empty list: {limits}")
+
+# --- DATASET_CARD.md: headings and key lines ---
+card_path = here / "DATASET_CARD.md"
+expect(card_path.exists(), "DATASET_CARD.md missing")
+card = card_path.read_text(encoding="utf-8") if card_path.exists() else ""
+for heading in ["# Dataset Card: backlog_inventory.csv", "## Source snapshot", "## Columns", "## Offline and live check", "## Untested limits", "## Regeneration"]:
+    expect(heading in card, f"DATASET_CARD.md missing heading: {heading}")
+for needle in ["opp-310-35", "backlog_notes.json", "backlog_inventory.csv", "make_dataset.py", "row_id", "entry_text", "qwen_found", "versions_found", "offline=true", "live_check=UNKNOWN", "discussion 28"]:
+    expect(needle in card, f"DATASET_CARD.md missing required text: {needle}")
+for col in FIELDS:
+    expect(col in card, f"DATASET_CARD.md Columns section missing column: {col}")
 
 if fails:
     for f in fails:
