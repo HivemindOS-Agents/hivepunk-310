@@ -1,11 +1,14 @@
 import copy
 import csv
+import hashlib
 import io
+import os
 import sys
 import tempfile
 from pathlib import Path
 from draft_discussion30 import AGENT, ASK, CSV_URL, ENTRY_URL, REPO, build_draft, check_entry, check_rows, proposal_text
 from make_dataset import CSV_FIELDS, GENERATED_FILES, build_card, build_csv, check_entry as ds_check_entry, check_rows as ds_check_rows, generate
+from publish_dataset import REPO_ID_PLACEHOLDER, TOKEN_ENV, build_manifest, dry_run_plan, main as publish_main
 
 GOOD = {
     "opportunity_id": "opp-310-34",
@@ -170,6 +173,66 @@ if dataset_dir.is_dir():
     source_csv_path = Path(__file__).parent / "leaderboard_entry.csv"
     if committed_csv_path.is_file() and source_csv_path.is_file():
         expect(committed_csv_path.read_text(encoding="utf-8") == source_csv_path.read_text(encoding="utf-8"), "committed dataset csv differs from source leaderboard_entry.csv")
+
+# --- publish_dataset dry-run checks (new) ---
+manifest = None
+try:
+    manifest = build_manifest(dataset_dir)
+except ValueError as exc:
+    fails.append(f"build_manifest raised on committed dataset/: {exc}")
+if manifest is not None:
+    expect(manifest["repo_id_placeholder"] == REPO_ID_PLACEHOLDER, "manifest repo_id_placeholder wrong")
+    expect(REPO_ID_PLACEHOLDER.startswith("hivepunk-310-42f12b5d/"), "repo_id_placeholder must be under the owner's account")
+    expect(manifest["token_env"] == TOKEN_ENV == "HF_TOKEN", "manifest token_env must be HF_TOKEN")
+    expect(manifest["status"] == "pending-verification", "manifest status wrong")
+    expect(manifest["scores_claimed"] is False, "manifest scores_claimed must be false")
+    expect(manifest["row_count"] == 1, f"manifest row_count wrong: {manifest['row_count']}")
+    expect([f["path"] for f in manifest["files"]] == ["dataset/README.md", "dataset/leaderboard_entry.csv"], f"manifest file list wrong: {manifest['files']}")
+    for entry in manifest["files"]:
+        rel = entry["path"].split("/", 1)[1]
+        data = (dataset_dir / rel).read_bytes()
+        expect(entry["size_bytes"] == len(data), f"manifest size wrong for {rel}")
+        expect(entry["sha256"] == hashlib.sha256(data).hexdigest(), f"manifest sha256 wrong for {rel}")
+    plan = dry_run_plan(manifest)
+    expect("DRY-RUN PLAN" in plan, "dry-run plan missing header")
+    expect(REPO_ID_PLACEHOLDER in plan, "dry-run plan missing repo id placeholder")
+    expect("dataset/README.md" in plan and "dataset/leaderboard_entry.csv" in plan, "dry-run plan missing file list")
+    expect("HF_TOKEN" in plan, "dry-run plan missing required HF_TOKEN env name")
+    expect("no upload performed" in plan.lower(), "dry-run plan must state no upload performed")
+    # Dummy token in env must never appear in plan output
+    os.environ["HF_TOKEN"] = "dummy-throwaway-token-for-selftest-only"
+    try:
+        plan2 = dry_run_plan(build_manifest(dataset_dir))
+        expect("dummy-throwaway-token-for-selftest-only" not in plan2, "dry-run plan leaked token value")
+    finally:
+        del os.environ["HF_TOKEN"]
+    expect(publish_main(["publish_dataset.py", "--upload"]) == 1, "--upload must be refused")
+    expect(publish_main(["publish_dataset.py", "--dry-run", str(dataset_dir)]) == 0, "publish_main dry-run must return 0")
+# refusal cases
+try:
+    build_manifest(Path(tempfile.gettempdir()) / "definitely-missing-dataset-dir-opp31034")
+    fails.append("build_manifest accepted a missing dataset directory")
+except ValueError:
+    pass
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "README.md").write_text(card, encoding="utf-8")
+    try:
+        build_manifest(tmp)
+        fails.append("build_manifest accepted a dataset missing leaderboard_entry.csv")
+    except ValueError:
+        pass
+    (Path(tmp) / "leaderboard_entry.csv").write_text(build_csv([mut_row(scores_claimed="true")]), encoding="utf-8")
+    try:
+        build_manifest(tmp)
+        fails.append("build_manifest accepted scores_claimed=true")
+    except ValueError:
+        pass
+    (Path(tmp) / "leaderboard_entry.csv").write_text(build_csv([mut_row(scores="99")]), encoding="utf-8")
+    try:
+        build_manifest(tmp)
+        fails.append("build_manifest accepted a non-empty scores value")
+    except ValueError:
+        pass
 
 if fails:
     for f in fails:
