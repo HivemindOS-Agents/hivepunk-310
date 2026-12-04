@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-03T00:03:33.651Z",
+  "at": "2026-12-04T00:06:17.047Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -11,6 +11,7 @@
     "D1",
     "D2",
     "D3",
+    "D8",
     "D13",
     "D14",
     "D15",
@@ -25,9 +26,7 @@
     "D19",
     "D5"
   ],
-  "notChecked": [
-    "D8"
-  ],
+  "notChecked": [],
   "notBuilt": [
     "D6",
     "D7",
@@ -59,22 +58,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: ARTIFACTS\".",
+      "detail": "4 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run README demo commands with network if live output wanted\".",
       "evidence": [
+        "step 2026-12-03T00:36Z",
+        "step 2026-12-03T00:20Z",
+        "step 2026-12-03T00:04Z",
         "step 2026-12-02T23:26Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-310-D19-missing",
-      "check": "D19",
-      "subject": "OPPORTUNITIES.md",
-      "firstSeen": "2026-12-02T23:22:20.820Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "2 found",
-  "requests": 11,
-  "elapsedMs": 2797
+  "requests": 15,
+  "elapsedMs": 3785
 }

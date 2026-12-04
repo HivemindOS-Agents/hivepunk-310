@@ -1,0 +1,5 @@
+{"ts":"2026-12-03T05:35:08.035Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether LUKA already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T11:37:41.927Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether LUKA already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T17:38:05.577Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether LUKA already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T23:50:54.499Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether LUKA already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-12-03","go":10,"stopped":0,"fell_back":4}
