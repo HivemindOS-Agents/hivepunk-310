@@ -1,0 +1,38 @@
+{
+  "dataset_name": "backlog_inventory.csv",
+  "opportunity_id": "opp-310-35",
+  "ask": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28",
+  "dataset_file": "backlog_inventory.csv",
+  "generator": "make_dataset.py",
+  "source_snapshot": {
+    "description": "Local backlog_notes.json snapshot for discussion 28, read with the same loader as check.py (a JSON list, or an object with an entries/notes/backlog/items list). No live snapshot was fetched.",
+    "input_file": "backlog_notes.json"
+  },
+  "columns": [
+    {
+      "name": "row_id",
+      "description": "0-based index of the entry in the snapshot list."
+    },
+    {
+      "name": "entry_text",
+      "description": "Human-readable text for the entry: first present of name/model/title/agent/entry/text/note, else the entry as sorted JSON."
+    },
+    {
+      "name": "qwen_found",
+      "description": "true if the entry contains qwen (case-insensitive), else false."
+    },
+    {
+      "name": "versions_found",
+      "description": "Version numbers found in the entry, joined by ';'; empty string when no version is found."
+    }
+  ],
+  "offline": true,
+  "live_check": "UNKNOWN",
+  "untested_limits": [
+    "Not run against a real backlog snapshot; self-test uses synthetic local snapshots only.",
+    "Version extraction is a simple number-pattern scan and may miss or over-read versions.",
+    "Live discussion 28 was not fetched or confirmed; no claim about the live backlog.",
+    "Nothing was posted externally; no scores are claimed."
+  ],
+  "external_posting": false
+}
