@@ -338,6 +338,33 @@ try:
 except ValueError:
     pass
 
+# --- proposal.md + README.md brief checks (new) ---
+BASE_TOOL = "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/dcode-evaluation-request"
+DATASET_README_URL = "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/tools/dcode-evaluation-request/dataset/README.md"
+DATASET_CSV_URL = "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/tools/dcode-evaluation-request/dataset/leaderboard_entry.csv"
+VERIFICATION_URL = "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/tools/dcode-evaluation-request/verification_note.md"
+prop_path = Path(__file__).parent / "proposal.md"
+expect(prop_path.is_file(), "proposal.md missing on disk")
+if prop_path.is_file():
+    prop = prop_path.read_text(encoding="utf-8")
+    for needle in (
+        "dcode by LangChain", "opp-310-34", ASK,
+        BASE_TOOL, DATASET_README_URL, DATASET_CSV_URL, VERIFICATION_URL,
+        "dataset/README.md", "dataset/leaderboard_entry.csv", "verification_note.md",
+        "pending-verification", "No scores are claimed",
+        "scores_claimed", "Not posted", "discussion 30",
+    ):
+        expect(needle in prop, f"proposal.md missing {needle!r}")
+    expect(len(prop) > 200, "proposal.md should be a substantive ready-to-post text")
+    vn_path = Path(__file__).parent / "verification_note.md"
+    expect(vn_path.is_file(), "verification_note.md missing on disk (proposal link target)")
+readme_path = Path(__file__).parent / "README.md"
+expect(readme_path.is_file(), "README.md missing on disk")
+if readme_path.is_file():
+    readme = readme_path.read_text(encoding="utf-8")
+    expect(len(readme) > 50, "README.md should be non-trivial")
+    expect("dcode" in readme.lower(), "README.md briefly should mention dcode")
+
 if fails:
     for f in fails:
         print(f)
