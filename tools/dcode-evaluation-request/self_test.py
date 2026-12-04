@@ -10,6 +10,7 @@ from pathlib import Path
 from draft_discussion30 import AGENT, ASK, CSV_URL, ENTRY_URL, REPO, build_draft, check_entry, check_rows, proposal_text
 from make_dataset import CSV_FIELDS, GENERATED_FILES, build_card, build_csv, check_entry as ds_check_entry, check_rows as ds_check_rows, generate
 from publish_dataset import REPO_ID_PLACEHOLDER, TOKEN_ENV, build_manifest, dry_run_plan, main as publish_main
+from source_check import build_source_check, check_entry as sc_check_entry, check_rows as sc_check_rows, render_source_check
 
 GOOD = {
     "opportunity_id": "opp-310-34",
@@ -267,6 +268,75 @@ if ann_path.is_file():
     ):
         expect(needle in ann, f"announcement.md missing {needle!r}")
     expect("draft_note.md" in ann, "announcement.md should link draft_note.md")
+
+# --- source_check offline record (new) ---
+expect(sc_check_entry(GOOD) == [], f"source_check good entry flagged: {sc_check_entry(GOOD)}")
+expect(sc_check_rows([GOOD_ROW], CSV_FIELDS) == [], f"source_check good row flagged: {sc_check_rows([GOOD_ROW], CSV_FIELDS)}")
+sc = None
+try:
+    sc = build_source_check(GOOD, [GOOD_ROW], CSV_FIELDS)
+except ValueError as exc:
+    fails.append(f"build_source_check raised on good fixtures: {exc}")
+if sc is not None:
+    expect(sc["opportunity_id"] == "opp-310-34", "source_check opportunity_id wrong")
+    expect(sc["agent"] == "dcode by LangChain", "source_check agent wrong")
+    expect(sc["repository"] == REPO, "source_check repository wrong")
+    expect(sc["ask"] == ASK, "source_check ask wrong")
+    expect(sc["status"] == "pending-verification", "source_check status must be pending-verification")
+    expect(sc["scores_claimed"] is False, "source_check scores_claimed must be false")
+    expect(sc["scores"] is None, "source_check scores must be null")
+    expect(sc["offline"] is True and sc["live_checked"] is False, "source_check must be offline with live_checked false")
+    expect(sc["generated_by"] == "source_check.py", "source_check generated_by wrong")
+    expect(len(sc["sources"]) == 4, f"source_check must have 4 sources: {len(sc['sources'])}")
+    by_name = {s["name"]: s for s in sc["sources"]}
+    expect(set(by_name) == {"entry.json", "leaderboard_entry.csv", "discussion 30 ask URL", "dcode public URL"}, f"source_check source names wrong: {sorted(by_name)}")
+    expect(by_name["entry.json"]["label"] == "FACT" and by_name["entry.json"]["url"] == ENTRY_URL, "source_check entry.json must be FACT with entry URL")
+    expect(by_name["leaderboard_entry.csv"]["label"] == "FACT" and by_name["leaderboard_entry.csv"]["url"] == CSV_URL, "source_check leaderboard_entry.csv must be FACT with CSV URL")
+    expect(by_name["discussion 30 ask URL"]["label"] == "FACT" and by_name["discussion 30 ask URL"]["url"] == ASK, "source_check discussion 30 must be FACT with ask URL")
+    expect("UNKNOWN" in by_name["discussion 30 ask URL"]["live_check"], "source_check discussion 30 live contents must be UNKNOWN/not checked")
+    expect(by_name["dcode public URL"]["label"] == "UNKNOWN" and by_name["dcode public URL"]["url"] is None, "source_check dcode public URL must be UNKNOWN with no URL")
+    for s in sc["sources"]:
+        expect(set(s) == {"name", "label", "url", "evidence", "live_check"}, f"source_check source fields wrong for {s.get('name')}: {sorted(s)}")
+        expect(s["label"] in ("FACT", "UNKNOWN"), f"source_check label invalid for {s['name']}")
+        expect(bool(s["evidence"]) and bool(s["live_check"]), f"source_check evidence/live_check empty for {s['name']}")
+        if s["label"] == "FACT":
+            expect(bool(s["url"]), f"source_check FACT source must have a URL: {s['name']}")
+    expect(render_source_check(GOOD, [GOOD_ROW], CSV_FIELDS) == json.dumps(sc, indent=2, sort_keys=True) + "\n", "source_check render must be deterministic JSON")
+sc_path = Path(__file__).parent / "source_check.json"
+expect(sc_path.is_file(), "source_check.json missing on disk")
+if sc_path.is_file() and sc is not None:
+    raw_sc = sc_path.read_text(encoding="utf-8")
+    expect(raw_sc == render_source_check(GOOD, [GOOD_ROW], CSV_FIELDS), "source_check.json differs from build_source_check output")
+    try:
+        saved_sc = json.loads(raw_sc)
+    except ValueError as exc:
+        saved_sc = None
+        fails.append(f"source_check.json is not valid JSON: {exc}")
+    if saved_sc is not None:
+        expect(saved_sc == sc, "source_check.json parsed value differs from build_source_check")
+# refusal cases: any scores claimed or non-pending status refused
+for entry, want in bad_cases:
+    try:
+        build_source_check(entry, [GOOD_ROW], CSV_FIELDS)
+        fails.append(f"build_source_check accepted bad entry ({want})")
+    except ValueError as exc:
+        expect(want in str(exc), f"build_source_check refusal missing {want!r}; got {exc}")
+for row, want in bad_row_cases:
+    try:
+        build_source_check(GOOD, [row], CSV_FIELDS)
+        fails.append(f"build_source_check accepted bad row ({want})")
+    except ValueError as exc:
+        expect(want in str(exc), f"build_source_check row refusal missing {want!r}; got {exc}")
+try:
+    build_source_check(mut_entry(scores_claimed=True, scores=99), [GOOD_ROW], CSV_FIELDS)
+    fails.append("build_source_check accepted an entry claiming scores")
+except ValueError:
+    pass
+try:
+    build_source_check(GOOD, [GOOD_ROW], ["agent"])
+    fails.append("build_source_check accepted a wrong CSV header")
+except ValueError:
+    pass
 
 if fails:
     for f in fails:
