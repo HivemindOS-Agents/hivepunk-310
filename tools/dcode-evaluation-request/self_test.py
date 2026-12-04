@@ -143,6 +143,34 @@ with tempfile.TemporaryDirectory() as tmp:
     gen_rows = list(csv.DictReader(io.StringIO((Path(tmp) / "leaderboard_entry.csv").read_text(encoding="utf-8"))))
     expect(gen_rows == [GOOD_ROW], f"generated csv on disk differs: {gen_rows}")
 
+# --- on-disk committed dataset/ bundle (standalone) ---
+dataset_dir = Path(__file__).parent / "dataset"
+ds_files = sorted(p.name for p in dataset_dir.iterdir() if p.is_file()) if dataset_dir.is_dir() else []
+expect(dataset_dir.is_dir(), "dataset/ directory missing on disk")
+expect(ds_files == GENERATED_FILES, f"committed dataset/ file list wrong: {ds_files}")
+if dataset_dir.is_dir():
+    committed_card_path = dataset_dir / "README.md"
+    committed_csv_path = dataset_dir / "leaderboard_entry.csv"
+    expect(committed_card_path.is_file(), "dataset/README.md missing on disk")
+    expect(committed_csv_path.is_file(), "dataset/leaderboard_entry.csv missing on disk")
+    if committed_card_path.is_file():
+        committed_card = committed_card_path.read_text(encoding="utf-8")
+        for needle in CARD_REQUIRED:
+            expect(needle in committed_card, f"committed dataset/README.md missing {needle!r}")
+        expect(committed_card == card, "committed dataset/README.md differs from build_card output")
+        expect(committed_card == build_card(GOOD, [GOOD_ROW]), "committed dataset/README.md differs from regenerated card")
+    if committed_csv_path.is_file():
+        committed_csv_text = committed_csv_path.read_text(encoding="utf-8")
+        committed_reader = csv.DictReader(io.StringIO(committed_csv_text))
+        expect(committed_reader.fieldnames == CSV_FIELDS, f"committed dataset csv header wrong: {committed_reader.fieldnames}")
+        committed_rows = list(committed_reader)
+        expect(committed_rows == [GOOD_ROW], f"committed dataset csv rows differ: {committed_rows}")
+        expect(ds_check_rows(committed_rows, committed_reader.fieldnames) == [], f"committed dataset rows flagged: {ds_check_rows(committed_rows, committed_reader.fieldnames)}")
+        expect(committed_csv_text == csv_text, "committed dataset/leaderboard_entry.csv differs from build_csv output")
+    source_csv_path = Path(__file__).parent / "leaderboard_entry.csv"
+    if committed_csv_path.is_file() and source_csv_path.is_file():
+        expect(committed_csv_path.read_text(encoding="utf-8") == source_csv_path.read_text(encoding="utf-8"), "committed dataset csv differs from source leaderboard_entry.csv")
+
 if fails:
     for f in fails:
         print(f)
