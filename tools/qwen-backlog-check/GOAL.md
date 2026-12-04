@@ -3,8 +3,9 @@
 Goal: provide an offline tool in tools/qwen-backlog-check/ that reads a
 local backlog_notes.json snapshot for discussion 28
 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28),
-finds any Qwen entry, compares it against a local known-releases list,
-and writes a dated status-2026-12-04.json. Live check stays UNKNOWN.
+finds any Qwen entry, compares it against a local known-releases list, and
+writes a dated status-2026-12-04.json, plus an upload bundle and a logged
+self-test run. Live check stays UNKNOWN.
 
 Checkable completion criteria:
 
@@ -30,3 +31,14 @@ Checkable completion criteria:
 7. README_upload.md documents the paste-ready upload steps from
    upload_check.py output and references every bundle file;
    self_test.py verifies both the status file and README_upload.md.
+8. run_logged.py (this step) runs a given command (default:
+   `python3 self_test.py` from this folder), captures the command text,
+   the exit code, the full combined output, and a SHA-256 for each of the
+   five upload-bundle files, and writes selftest_log-2026-12-04.txt in
+   this folder without recursion into itself.
+9. selftest_log-2026-12-04.txt is committed from a real passing run and
+   lists all five bundle hashes.
+10. self_test.py checks run_logged.py on a trivial command (both the exit-0
+    and non-zero paths), checks the log for a real run lists every bundle
+    hash with values matching hashlib on the committed files, and confirms
+    the log's command does not name run_logged.py itself.
