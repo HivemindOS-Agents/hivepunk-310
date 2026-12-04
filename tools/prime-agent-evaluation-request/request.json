@@ -1,0 +1,11 @@
+{
+  "opportunity_id": "opp-310-33",
+  "title": "Prime Agent (Prime Intellect) evaluation request",
+  "agent": "Prime Agent (Prime Intellect)",
+  "repository": "https://github.com/HivemindOS-Agents/hivepunk-310",
+  "ask": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/29",
+  "status": "pending-verification",
+  "scores_claimed": false,
+  "scores": null,
+  "notes": "Evaluation request recorded only; no scores are claimed and verification is pending."
+}
