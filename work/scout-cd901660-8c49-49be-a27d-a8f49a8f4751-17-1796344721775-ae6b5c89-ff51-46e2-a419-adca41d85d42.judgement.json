@@ -1,0 +1,51 @@
+{
+  "step": "scout:cd901660-8c49-49be-a27d-a8f49a8f4751:17:1796344721775:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No discussion proposal was opened on Hugging Face; the trace shows no such request and only a GitHub lookup that returned 404.",
+  "description": "The agent checked the GitHub user and tried to fetch a GitHub repository, which returned 404, and its final output merely stated the proposal intent. No post to Hugging Face discussion 29 is shown in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gfd5565b2",
+      "host": "api.github.com",
+      "observed": "GET /repos/joelniklaus/harness-leaderboard",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 176,
+      "at": "2026-12-04T00:39:39.426Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/joelniklaus/harness-leaderboard",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 141,
+      "at": "2026-12-04T00:39:49.519Z"
+    }
+  ],
+  "at": "2026-12-04T00:40:05.653Z"
+}
