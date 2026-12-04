@@ -42,6 +42,13 @@ Validator for two-source live checks with FACT/UNKNOWN rules and a summary CLI; 
 - Shipped: 2026-12-04
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-0711-built-two-source-check-validator-with-fact-unknown-rules-sum.md)
 
+### qwen-backlog-check
+
+A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check
+- Shipped: 2026-12-04
+
 ## Live outside HivemindOS
 
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/246 (2026-12-04)
