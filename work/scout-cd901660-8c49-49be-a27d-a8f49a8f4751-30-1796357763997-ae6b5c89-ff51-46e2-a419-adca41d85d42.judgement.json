@@ -1,0 +1,51 @@
+{
+  "step": "scout:cd901660-8c49-49be-a27d-a8f49a8f4751:30:1796357763997:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request creation appears in the trace; only a user lookup and a 404 repository check were made.",
+  "description": "The final output claims a proposal was done, but the trace shows no POST to open an issue or PR, and the target repository check returned 404, so the proposal was not opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gfd5565b2",
+      "host": "api.github.com",
+      "observed": "GET /repos/JoelNiklaus/harness-leaderboard",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 624,
+      "at": "2026-12-04T04:16:57.843Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/JoelNiklaus/harness-leaderboard",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 170,
+      "at": "2026-12-04T04:17:04.936Z"
+    }
+  ],
+  "at": "2026-12-04T04:17:25.767Z"
+}
