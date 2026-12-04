@@ -1,0 +1,43 @@
+{
+  "agent": "dcode by LangChain",
+  "ask": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/30",
+  "generated_by": "source_check.py",
+  "live_checked": false,
+  "note": "Offline source record only; no live check performed and no scores are claimed.",
+  "offline": true,
+  "opportunity_id": "opp-310-34",
+  "repository": "https://github.com/HivemindOS-Agents/hivepunk-310",
+  "scores": null,
+  "scores_claimed": false,
+  "sources": [
+    {
+      "evidence": "entry.json on disk beside source_check.py; opportunity_id=opp-310-34, agent=dcode by LangChain, status=pending-verification, scores_claimed=false, scores=null",
+      "label": "FACT",
+      "live_check": "not checked",
+      "name": "entry.json",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/tools/dcode-evaluation-request/entry.json"
+    },
+    {
+      "evidence": "leaderboard_entry.csv on disk beside source_check.py; one row for opp-310-34 with status pending-verification, scores_claimed false, scores empty",
+      "label": "FACT",
+      "live_check": "not checked",
+      "name": "leaderboard_entry.csv",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/tools/dcode-evaluation-request/leaderboard_entry.csv"
+    },
+    {
+      "evidence": "ask field in entry.json and in leaderboard_entry.csv equals this URL",
+      "label": "FACT",
+      "live_check": "live contents UNKNOWN - not checked offline",
+      "name": "discussion 30 ask URL",
+      "url": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/30"
+    },
+    {
+      "evidence": "no dcode public URL recorded in entry.json or leaderboard_entry.csv",
+      "label": "UNKNOWN",
+      "live_check": "UNKNOWN - unconfirmed; not fetched offline",
+      "name": "dcode public URL",
+      "url": null
+    }
+  ],
+  "status": "pending-verification"
+}
