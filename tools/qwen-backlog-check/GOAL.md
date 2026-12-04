@@ -14,3 +14,12 @@ Checkable completion criteria:
 2. self_test.py covers Qwen found with newer, Qwen found with no newer,
    Qwen not found, and name-only version, and prints SELFTEST PASS.
 3. No external fetch or posting is performed or claimed.
+4. upload_check.py runs as `python3 upload_check.py [folder]` (default: its
+   own folder), verifies the Hugging Face upload bundle is complete
+   (DATASET_CARD.md, dataset_manifest.json, make_dataset.py,
+   backlog_notes.json, backlog_inventory.csv present; CSV matches fixture
+   via make_dataset logic; manifest columns match CSV fields), prints a
+   paste-ready checklist with offline=true and live_check=UNKNOWN, and
+   exits 0 only when complete.
+5. self_test.py covers a complete bundle, missing-file detection, and
+   tampered-CSV detection for upload_check.py, printing SELFTEST PASS.
