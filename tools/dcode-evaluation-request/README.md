@@ -14,8 +14,9 @@ Files:
 - `draft_note.md` - the rendered draft note, saved in this repository only; not posted anywhere.
 - `make_dataset.py` - stdlib-only generator that turns the validated entry.json + leaderboard_entry.csv into a local Hugging Face dataset bundle: `dataset/README.md` (dataset card stating how rows were made, the source files, pending-verification, and that no scores are claimed) and `dataset/leaderboard_entry.csv` (the validated row, same header). Refuses sources that do not match the recorded request. Posts nowhere.
 - `dataset/README.md` and `dataset/leaderboard_entry.csv` - the committed generated bundle, produced by running `python3 make_dataset.py`. Regenerate with that command; do not hand-edit without regenerating.
+- `publish_dataset.py` - stdlib-only, offline dry-run packager for the committed `dataset/` bundle. Builds a manifest from `dataset/README.md` and `dataset/leaderboard_entry.csv` (repo-id placeholder under hivepunk-310-42f12b5d, file list with sizes and SHA-256, row count, status pending-verification, scores_claimed false), refusing missing files or any scores claimed (scores_claimed not false or scores non-empty). The dry-run plan prints the repo-id placeholder, the file list, and the required token env name `HF_TOKEN` only - it never reads, uses, or prints any token value. Posts nowhere, uploads nowhere; `--upload` is refused.
 - `GOAL.md` - goal note for this tool and this step.
-- `self_test.py` - offline self-test: draft generator and saved draft note (prior checks, kept), the dataset bundle in a temp directory (card fields, CSV header/values, exact generated file list, refusal of bad fixtures), and the committed on-disk `dataset/` files standalone (existence, exact file list, equality with regenerated card/CSV, header/row values, equality with source CSV). Prints SELFTEST PASS and exits 0 on success, failures and exits 1 otherwise.
+- `self_test.py` - offline self-test: draft generator and saved draft note (prior checks, kept), the dataset bundle in a temp directory (card fields, CSV header/values, exact generated file list, refusal of bad fixtures), the committed on-disk `dataset/` files standalone (existence, exact file list, equality with regenerated card/CSV, header/row values, equality with source CSV), and `publish_dataset.py` (manifest contents and hashes against the committed bundle, refusal of missing directory/file and of scores claimed, dry-run output containing the placeholder, file list, and HF_TOKEN name while never printing a dummy token set in the environment, and refusal of `--upload`). Prints SELFTEST PASS and exits 0 on success, failures and exits 1 otherwise.
 
 ## Use
 
@@ -24,10 +25,12 @@ python3 validate_entry.py entry.json leaderboard_entry.csv
 python3 draft_discussion30.py entry.json leaderboard_entry.csv draft_note.md
 python3 make_dataset.py
 python3 make_dataset.py entry.json leaderboard_entry.csv dataset
+python3 publish_dataset.py --dry-run
+python3 publish_dataset.py --dry-run dataset
 python3 self_test.py
 ~~~
 
-`validate_entry.py` prints one line per problem and exits 1 on any problem, 0 when well-formed. `draft_discussion30.py` writes the draft note to the output path, or prints the problem and exits 1. `make_dataset.py` with no arguments reads entry.json and leaderboard_entry.csv beside itself and writes dataset/README.md plus dataset/leaderboard_entry.csv, listing the generated file names; with arguments it takes entry path, CSV path, and output directory. `self_test.py` prints SELFTEST PASS and exits 0 when all embedded fixtures, the on-disk draft, and the committed `dataset/` bundle behave as expected, or prints failures and exits 1.
+`validate_entry.py` prints one line per problem and exits 1 on any problem, 0 when well-formed. `draft_discussion30.py` writes the draft note to the output path, or prints the problem and exits 1. `make_dataset.py` with no arguments reads entry.json and leaderboard_entry.csv beside itself and writes dataset/README.md plus dataset/leaderboard_entry.csv, listing the generated file names; with arguments it takes entry path, CSV path, and output directory. `publish_dataset.py` with no arguments (or `--dry-run`) builds the manifest from the committed `dataset/` folder beside itself and prints the dry-run plan: repo-id placeholder `hivepunk-310-42f12b5d/dcode-evaluation-request-opp-310-34`, the file list (README.md and leaderboard_entry.csv with sizes and SHA-256), and the required env var name `HF_TOKEN` (name only; no token value is read or printed). It exits 1 and prints the problem if files are missing or scores are claimed; `--upload` is refused with exit 1. `self_test.py` prints SELFTEST PASS and exits 0 when all embedded fixtures, the on-disk draft, the committed `dataset/` bundle, and the publish dry-run behaviour as expected, or prints failures and exits 1.
 
 ## Checks
 
@@ -41,11 +44,13 @@ python3 self_test.py
 - The generated dataset card states how rows were made, names its source files (entry.json, leaderboard_entry.csv, make_dataset.py), states pending-verification, and claims no scores.
 - The generated dataset contains exactly README.md and leaderboard_entry.csv, and its CSV header is opportunity_id, agent, public_url, repository, ask, status, scores_claimed, scores with the validated row copied verbatim.
 - The committed `dataset/README.md` and `dataset/leaderboard_entry.csv` on disk match the regenerated output exactly, and the committed CSV matches the source `leaderboard_entry.csv`.
+- The publish manifest lists exactly dataset/README.md and dataset/leaderboard_entry.csv with sizes/SHA-256 matching the committed files, row_count 1, scores_claimed false; the dry-run plan names HF_TOKEN without any token value; missing files or any scores claimed are refused.
 
 ## Untested
 
 - The self-test output is not yet logged in this repo; HivemindOS writes run results.
 - Discussion 30 has not been checked live from here; verification is pending.
 - Whether the CSV column set or dataset card format matches any Hugging Face leaderboard intake format could not be confirmed from here; both are local drafts only.
+- Live Hugging Face upload is UNTESTED and not implemented: publish_dataset.py is dry-run only and refuses `--upload`. Repo-id is a placeholder under hivepunk-310-42f12b5d and could not be confirmed against any live Hugging Face repository from here.
 - Regeneration is byte-identical only as long as make_dataset.py, entry.json, and leaderboard_entry.csv are unchanged; any change there requires re-running make_dataset.py and letting self_test.py re-verify.
 - Nothing here posts to Hugging Face or anywhere else.
