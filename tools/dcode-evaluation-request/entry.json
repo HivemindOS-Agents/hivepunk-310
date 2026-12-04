@@ -1,0 +1,11 @@
+{
+  "opportunity_id": "opp-310-34",
+  "title": "dcode by LangChain evaluation request",
+  "agent": "dcode by LangChain",
+  "repository": "https://github.com/HivemindOS-Agents/hivepunk-310",
+  "ask": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/30",
+  "status": "pending-verification",
+  "scores_claimed": false,
+  "scores": null,
+  "notes": "Evaluation request recorded only; no scores are claimed and verification is pending."
+}

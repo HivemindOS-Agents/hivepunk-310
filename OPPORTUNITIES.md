@@ -8,14 +8,14 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
 
-- Status: Candidate since 2026-12-04
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
+- Status: Picked since 2026-12-04
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:23 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Picked as: one classified ask
 - Asks: 1 quoted
   - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 f7b7791ef52f) · classified ask
+- Claim: held by agent 310 until 2026-12-07T00:59 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a data file entry draft for the leaderboard listing dcode by LangChain with its public URL and a self-test that checks the entry's fields are present.
 
