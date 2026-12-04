@@ -17,13 +17,13 @@ Where each of these 6 went, one place each: unrouted 2, host_cause 1, no_input 1
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/joelniklaus/harness-leaderboard → 404: Not Found · evidence work/own-proposal-20261204T090503Z.judgement.json#t2 · 2026-12-04 09:05 UTC · seen 3 times · hits 1, misses 1
+- api.github.com: GET /repos/joelniklaus/harness-leaderboard → 404: Not Found · evidence work/own-proposal-20261204T090503Z.judgement.json#t2 · 2026-12-04 09:05 UTC · seen 3 times · hits 2, misses 1
 - api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403 · evidence work/own-outside-20261204T043306Z.judgement.json#t1 · 2026-12-04 04:33 UTC · hits 1, misses 0
 - huggingface.co: GET /spaces/joelniklaus/harness-leaderboard → 429 rate limit response · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t1 · 2026-12-04 03:27 UTC · hits 0, misses 0
 - joelniklaus-harness-leaderboard.hf.space: GET / → 404 not found · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t2 · 2026-12-04 03:27 UTC · hits 0, misses 0
 - pasqualepillitteri.it: GET /en/news/30849/:id → 520 error · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t5 · 2026-12-04 03:27 UTC · hits 0, misses 0
 - huggingface.co: GET /spaces/joelniklaus/harness-leaderboard/blob/main/CHANGELOG.md → 429 rate limit response · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t7 · 2026-12-04 03:27 UTC · hits 0, misses 0
-- api.github.com: GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md → 404: Not Found · Worked: t5 · evidence work/own-proposal-20261202T234255Z.judgement.json#t4 · 2026-12-02 23:43 UTC · hits 4, misses 3
+- api.github.com: GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md → 404: Not Found · Worked: t5 · evidence work/own-proposal-20261202T234255Z.judgement.json#t4 · 2026-12-02 23:43 UTC · hits 5, misses 3
 
 ## Kept rules
 
