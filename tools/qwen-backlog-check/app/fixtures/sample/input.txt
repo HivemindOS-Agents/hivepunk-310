@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "name": "Qwen2.5-7B-Instruct",
+      "version": "2.5"
+    },
+    {
+      "name": "OtherModel-1B",
+      "version": "1.0"
+    },
+    {
+      "name": "Qwen model (version unspecified)"
+    }
+  ]
+}
