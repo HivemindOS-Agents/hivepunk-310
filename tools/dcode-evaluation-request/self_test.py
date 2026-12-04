@@ -1,8 +1,10 @@
 import copy
+import csv
+import io
 import json
 import sys
 from pathlib import Path
-from validate_entry import draft, lint
+from validate_entry import CSV_FIELDS, draft, lint, lint_csv_rows, rows_from_text
 
 GOOD = {
     "opportunity_id": "opp-310-34",
@@ -15,6 +17,10 @@ GOOD = {
     "scores": None,
     "notes": "Evaluation request recorded only; no scores are claimed and verification is pending.",
 }
+GOOD_CSV = (
+    ",".join(CSV_FIELDS)
+    + "\nopp-310-34,dcode by LangChain,https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/tools/dcode-evaluation-request/entry.json,https://github.com/HivemindOS-Agents/hivepunk-310,https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/30,pending-verification,false,\n"
+)
 
 
 def mut(f):
@@ -48,6 +54,36 @@ else:
 on_disk = json.loads((Path(__file__).parent / "entry.json").read_text(encoding="utf-8"))
 for p in lint(on_disk):
     fails.append(f"entry.json flagged: {p}")
+
+rows, probs = rows_from_text(GOOD_CSV)
+for p in probs + lint_csv_rows(rows):
+    fails.append(f"good csv flagged: {p}")
+if len(rows) != 1:
+    fails.append(f"good csv should have 1 row; got {len(rows)}")
+bad_rows, _ = rows_from_text(GOOD_CSV.replace("pending-verification", "done"))
+if not any("status must be pending-verification" in p for p in lint_csv_rows(bad_rows)):
+    fails.append("bad csv status should be flagged")
+bad_rows2, _ = rows_from_text(GOOD_CSV.replace(",false,", ",true,"))
+if not any("scores_claimed must be false" in p for p in lint_csv_rows(bad_rows2)):
+    fails.append("bad csv scores_claimed should be flagged")
+missing_rows, missing_probs = rows_from_text("opportunity_id,agent\nopp-310-34,x\n")
+if not any("missing column public_url" in p for p in missing_probs):
+    fails.append(f"missing csv columns should be flagged; got {missing_probs}")
+if not any("missing field public_url" in p or "public_url" in p for p in lint_csv_rows(missing_rows)):
+    fails.append("csv row missing fields should be flagged")
+
+csv_text = (Path(__file__).parent / "leaderboard_entry.csv").read_text(encoding="utf-8")
+disk_rows = list(csv.DictReader(io.StringIO(csv_text)))
+for p in lint_csv_rows(disk_rows):
+    fails.append(f"leaderboard_entry.csv flagged: {p}")
+if len(disk_rows) != 1:
+    fails.append(f"leaderboard_entry.csv should have 1 row; got {len(disk_rows)}")
+
+# Round-trip: CSV row must agree with entry.json on shared fields
+if disk_rows:
+    row = disk_rows[0]
+    if row.get("agent") != on_disk.get("agent") or row.get("ask") != on_disk.get("ask") or row.get("status") != on_disk.get("status"):
+        fails.append("csv row disagrees with entry.json")
 
 d = draft(GOOD)
 if not d or "dcode by LangChain" not in d or "pending-verification" not in d or "No scores are claimed" not in d:
