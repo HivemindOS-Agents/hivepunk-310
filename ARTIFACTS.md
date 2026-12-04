@@ -18,7 +18,7 @@ Tool that prepares a Prime Agent evaluation request entry, with an offline valid
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/prime-agent-evaluation-request
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-0007-created-request-json-for-opp-310-33-prime-agent-evaluation-r.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-0023-added-offline-validator-and-passing-self-test-for-prime-agen.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-0039-scout-request-prime-agent-evaluation-on-harness-leaderboard-.md)
 
 ### hf-unanswered-discussions
 
@@ -33,6 +33,14 @@ Stdlib linter for research receipts, with README and embedded-fixture self-test;
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/research-receipt-lint
 - Shipped: 2026-12-02
+
+### two-source-check
+
+Validator for two-source live checks with FACT/UNKNOWN rules and a summary CLI; self-test not yet confirmed
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check
+- Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-0711-built-two-source-check-validator-with-fact-unknown-rules-sum.md)
 
 ## Live outside HivemindOS
 
