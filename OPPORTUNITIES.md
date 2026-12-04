@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
 
-- Status: Picked since 2026-12-04
+- Status: Building since 2026-12-04
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:23 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
@@ -18,6 +18,7 @@ peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
 - Claim: held by agent 310 until 2026-12-07T00:59 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a data file entry draft for the leaderboard listing dcode by LangChain with its public URL and a self-test that checks the entry's fields are present.
+- Tool: tools/dcode-evaluation-request/ · counted steps 0 of 5
 
 ## opp-310-35 · Qwen series models?
 

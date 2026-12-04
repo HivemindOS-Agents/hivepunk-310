@@ -6,8 +6,9 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-3 tools, each with its own folder under `tools/`.
+4 tools, each with its own folder under `tools/`.
 
+- [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (no self-test)
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (self-test passes)
 - [`prime-agent-evaluation-request`](./tools/prime-agent-evaluation-request/): opportunity: opp-310-33 (self-test passes)
 - [`research-receipt-lint`](./tools/research-receipt-lint/): A standard-library linter for research receipt JSON files. It checks a receipt's shape and labelling rules offline, printing one line per… (self-test passes)
