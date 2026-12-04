@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -9,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from check import build_status, write_status, main, load_backlog
 from make_dataset import FIELDS, build_rows, entry_text, render_csv, versions_found, write_csv
+from upload_check import REQUIRED, check_bundle, main as upload_main, render_checklist
 
 fails = []
 
@@ -152,6 +154,56 @@ if fixture_path.exists() and committed_csv_path.exists():
         expect([r["qwen_found"] for r in committed_rows] == ["true", "false", "true"], "committed CSV qwen_found sequence wrong")
         expect(committed_rows and committed_rows[2]["versions_found"] == "", "committed CSV no-version row must have empty versions_found")
         expect(committed_rows and "2.5" in committed_rows[0]["versions_found"], "committed CSV row 0 must contain version 2.5")
+
+# --- upload_check.py: complete, missing, tampered ---
+expect(REQUIRED == ["DATASET_CARD.md", "dataset_manifest.json", "make_dataset.py", "backlog_notes.json", "backlog_inventory.csv"], f"REQUIRED bundle list wrong: {REQUIRED}")
+complete = check_bundle(str(here))
+expect(complete["complete"] is True, f"committed bundle should be complete: {complete}")
+expect(complete["missing"] == [] and complete["problems"] == [], f"committed bundle missing/problems: {complete}")
+expect(complete["manifest_columns_ok"] and complete["csv_matches_fixture"] and complete["csv_rows_ok"], "committed bundle column/CSV checks must pass")
+expect(complete["offline"] is True and complete["live_check"] == "UNKNOWN", "bundle result must carry offline=true and live_check=UNKNOWN")
+checklist = render_checklist(complete)
+for needle in ["offline=true", "live_check=UNKNOWN", "DATASET_CARD.md", "dataset_manifest.json", "make_dataset.py", "backlog_notes.json", "backlog_inventory.csv", "complete: True"]:
+    expect(needle in checklist, f"checklist missing: {needle}")
+expect(upload_main(["upload_check.py", str(here)]) == 0, "upload_check CLI must exit 0 for complete bundle")
+expect(upload_main(["upload_check.py", "a", "b"]) == 2, "upload_check CLI too many args must exit 2")
+
+def _copy_bundle(dst):
+    dst = Path(dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    for name in REQUIRED:
+        shutil.copyfile(here / name, dst / name)
+    return dst
+
+# Missing-file detection: remove the dataset card from a temp copy
+with tempfile.TemporaryDirectory() as tmp:
+    bundle = _copy_bundle(Path(tmp) / "bundle")
+    (bundle / "DATASET_CARD.md").unlink()
+    res = check_bundle(str(bundle))
+    expect(res["complete"] is False, "bundle missing DATASET_CARD.md must be incomplete")
+    expect(res["missing"] == ["DATASET_CARD.md"], f"missing list must name DATASET_CARD.md: {res['missing']}")
+    expect("DATASET_CARD.md" in render_checklist(res), "checklist must name the missing file")
+    expect(upload_main(["upload_check.py", str(bundle)]) == 1, "upload_check CLI must exit 1 for missing file")
+
+# Missing-file detection: remove the committed CSV from a temp copy
+with tempfile.TemporaryDirectory() as tmp:
+    bundle = _copy_bundle(Path(tmp) / "bundle")
+    (bundle / "backlog_inventory.csv").unlink()
+    res = check_bundle(str(bundle))
+    expect(res["complete"] is False and "backlog_inventory.csv" in res["missing"], f"missing CSV not detected: {res}")
+
+# Tampered-CSV detection: flip a qwen_found value in a temp copy
+with tempfile.TemporaryDirectory() as tmp:
+    bundle = _copy_bundle(Path(tmp) / "bundle")
+    csv_path = bundle / "backlog_inventory.csv"
+    tampered = csv_path.read_text(encoding="utf-8").replace("OtherModel-1B,false", "OtherModel-1B,true")
+    expect(tampered != csv_path.read_text(encoding="utf-8"), "tamper replacement did not change the CSV")
+    csv_path.write_text(tampered, encoding="utf-8")
+    res = check_bundle(str(bundle))
+    expect(res["complete"] is False, "tampered CSV bundle must be incomplete")
+    expect(res["csv_matches_fixture"] is False, "tampered CSV must fail fixture match")
+    expect(any("backlog_inventory.csv" in p for p in res["problems"]), f"tamper problem must name the CSV: {res['problems']}")
+    expect(upload_main(["upload_check.py", str(bundle)]) == 1, "upload_check CLI must exit 1 for tampered CSV")
 
 if fails:
     for f in fails:
