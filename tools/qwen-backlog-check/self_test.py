@@ -1,5 +1,6 @@
 """Self-test for qwen-backlog-check. Run: python3 self_test.py (offline)."""
 import csv
+import hashlib
 import io
 import json
 import shutil
@@ -235,6 +236,49 @@ for name in REQUIRED:
 for needle in ["status-2026-12-04.json", "offline=true", "live_check=UNKNOWN", "complete: True", "upload_check.py", "DATASET_CARD.md", "no upload performed", "discussion 28", "hivepunk-310-42f12b5d"]:
     expect(needle in readme_up, f"README_upload.md missing required text: {needle}")
 expect("HF_TOKEN" not in readme_up and "huggingface-cli" not in readme_up.lower(), "README_upload.md must not contain token/CLI upload instructions")
+
+# --- run_logged.py: trivial command, hashes, no self-call ---
+from run_logged import BUNDLE_FILES, DEFAULT_COMMAND, bundle_hashes, run_logged, main as run_main
+
+expect(BUNDLE_FILES == REQUIRED, f"run_logged BUNDLE_FILES must be the five bundle files: {BUNDLE_FILES}")
+expect(Path(DEFAULT_COMMAND[-1]).name == "self_test.py", f"default command must be self_test.py, not itself: {DEFAULT_COMMAND}")
+expect("run_logged" not in " ".join(DEFAULT_COMMAND), "default command must never name run_logged itself")
+rl_source = (here / "run_logged.py").read_text(encoding="utf-8")
+expect("self_test.py" in rl_source, "run_logged.py must default to self_test.py")
+expect("subprocess.run(cmd" in rl_source or "subprocess.run(command" in rl_source, "run_logged.py must run the given command via subprocess")
+# The only subprocess target is cmd/DEFAULT_COMMAND; it must not invoke its own file.
+expect("__file__" not in rl_source.split("subprocess.run")[1].split("capture_output")[0] if "subprocess.run" in rl_source else True, "run_logged subprocess target must not be __file__")
+
+# Exit-0 trivial command: output captured, log written, hashes match hashlib
+with tempfile.TemporaryDirectory() as tmp:
+    log_path = Path(tmp) / "log.txt"
+    res = run_logged(command=[sys.executable, "-c", "print('hello-logged')"], log_path=str(log_path))
+    expect(res["exit_code"] == 0 and res["ok"] is True, f"trivial exit-0 run must be ok: {res}")
+    expect("hello-logged" in res["output"], "trivial command stdout must be captured")
+    expect(log_path.is_file(), "run_logged must write the log file")
+    log_text = log_path.read_text(encoding="utf-8")
+    expect(log_text == res["log_text"], "written log must match returned log_text")
+    expect("exit_code: 0" in log_text and "hello-logged" in log_text, "log must hold exit code and full output")
+    expect("live_check=UNKNOWN" in log_text and "offline=true" in log_text, "log must mark live_check=UNKNOWN")
+    expect(set(res["hashes"]) == set(REQUIRED), f"hashes must cover exactly the five bundle files: {res['hashes']}")
+    for name in REQUIRED:
+        expected = hashlib.sha256((here / name).read_bytes()).hexdigest()
+        expect(res["hashes"][name] == expected, f"hash for {name} must match hashlib: {res['hashes'][name]} != {expected}")
+        expect(expected in log_text and name in log_text, f"log must list hash and name for {name}")
+    expect(bundle_hashes() == res["hashes"], "bundle_hashes() must match run_logged hashes")
+    expect("run_logged" not in log_text.splitlines()[3], "logged command line must not name run_logged itself")
+
+# Non-zero trivial command: exit code propagated, output still logged
+with tempfile.TemporaryDirectory() as tmp:
+    log_path = Path(tmp) / "log.txt"
+    res = run_logged(command=[sys.executable, "-c", "import sys; print('oops'); sys.exit(3)"], log_path=str(log_path))
+    expect(res["exit_code"] == 3, f"non-zero exit must be captured as 3: {res}")
+    expect(res["ok"] is False, "non-zero run must not be ok")
+    expect("oops" in res["output"] and "exit_code: 3" in res["log_text"], "non-zero log must hold output and exit code 3")
+    expect(all(res["hashes"].values()), "non-zero run must still hash all five bundle files")
+    expect(run_main(["run_logged.py", "--log", str(log_path), "--", sys.executable, "-c", "import sys; sys.exit(4)"]) == 4, "run_logged CLI must propagate non-zero exit")
+    expect(run_main(["run_logged.py", "--log", str(log_path), "--", sys.executable, "-c", "print('cli-ok')"]) == 0, "run_logged CLI must exit 0 for trivial success")
+    expect(run_main(["run_logged.py", "--log"]) == 2, "run_logged CLI missing log path must exit 2")
 
 if fails:
     for f in fails:
