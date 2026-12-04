@@ -2,22 +2,18 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-04T02:54:12Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47255084881
-- Tested commit: ee6352b1a78d301db6efa8e08d5d60ac2505c7b6
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-04T03:11:02Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47257173044
+- Tested commit: ca1e4055c3c2837a9d10324417a009f22e676b6d
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-scores_claimed: false
-row_count: 1
-files:
-- dataset/README.md (1728 bytes, sha256 ef014b7cde228010349a42f9426840937b88f0e1179d1f57532271cd3036f870)
-- dataset/leaderboard_entry.csv (363 bytes, sha256 8c2587d2cc97c7f22a6d0da86a1caa9d0a0e2434b3cd4e3d719bc78ba5dc9a82)
-required_token_env: HF_TOKEN (env name only; value not read, used, or printed)
-live_upload: not performed (untested)
-SELFTEST PASS
+  File "./source_check.py", line 1
+    \"\"\"Offline source record for opp-310-34 (stdlib only).
+     ^
+SyntaxError: unexpected character after line continuation character
 ~~~
