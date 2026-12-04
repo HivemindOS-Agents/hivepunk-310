@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from check import build_status, write_status, main
+from check import build_status, write_status, main, load_backlog
 from make_dataset import FIELDS, build_rows, entry_text, render_csv, versions_found, write_csv
 
 fails = []
@@ -111,7 +111,7 @@ expect(manifest.get("external_posting") is False, "manifest external_posting mus
 cols = manifest.get("columns")
 expect(isinstance(cols, list) and [c.get("name") for c in cols if isinstance(c, dict)] == FIELDS, f"manifest columns must match CSV FIELDS {FIELDS}: {cols}")
 expect(all(isinstance(c, dict) and c.get("description") for c in cols or []), "each manifest column needs a description")
- snap = manifest.get("source_snapshot") or {}
+snap = manifest.get("source_snapshot") or {}
 expect(isinstance(snap, dict) and bool(snap.get("description")) and "backlog_notes.json" in str(snap), f"manifest source_snapshot must describe local backlog_notes.json: {snap}")
 limits = manifest.get("untested_limits")
 expect(isinstance(limits, list) and len(limits) >= 2 and all(isinstance(x, str) and x.strip() for x in limits), f"manifest untested_limits must be a non-empty list: {limits}")
@@ -126,6 +126,32 @@ for needle in ["opp-310-35", "backlog_notes.json", "backlog_inventory.csv", "mak
     expect(needle in card, f"DATASET_CARD.md missing required text: {needle}")
 for col in FIELDS:
     expect(col in card, f"DATASET_CARD.md Columns section missing column: {col}")
+
+# --- committed fixture + generated CSV: row-for-row match ---
+fixture_path = here / "backlog_notes.json"
+committed_csv_path = here / "backlog_inventory.csv"
+expect(fixture_path.exists(), "committed backlog_notes.json fixture missing")
+expect(committed_csv_path.exists(), "committed backlog_inventory.csv missing")
+if fixture_path.exists() and committed_csv_path.exists():
+    try:
+        fixture_entries = load_backlog(str(fixture_path))
+    except (OSError, ValueError) as exc:
+        fixture_entries = None
+        fails.append(f"committed backlog_notes.json cannot be loaded: {exc}")
+    if fixture_entries is not None:
+        expect(len(fixture_entries) == 3, f"fixture should have 3 entries, got {len(fixture_entries)}")
+        generated_text = render_csv(fixture_entries)
+        committed_text = committed_csv_path.read_text(encoding="utf-8")
+        expect(committed_text == generated_text, "committed backlog_inventory.csv must match generator output exactly (generated via make_dataset.py from committed backlog_notes.json)")
+        committed_rows = list(csv.DictReader(io.StringIO(committed_text)))
+        generated_rows = build_rows(fixture_entries)
+        expect(len(committed_rows) == len(generated_rows), f"committed CSV row count {len(committed_rows)} != generated {len(generated_rows)}")
+        for idx, (c_row, g_row) in enumerate(zip(committed_rows, generated_rows)):
+            for field in FIELDS:
+                expect(c_row.get(field) == str(g_row[field]), f"row {idx} field {field}: committed {c_row.get(field)!r} != generated {str(g_row[field])!r}")
+        expect([r["qwen_found"] for r in committed_rows] == ["true", "false", "true"], "committed CSV qwen_found sequence wrong")
+        expect(committed_rows and committed_rows[2]["versions_found"] == "", "committed CSV no-version row must have empty versions_found")
+        expect(committed_rows and "2.5" in committed_rows[0]["versions_found"], "committed CSV row 0 must contain version 2.5")
 
 if fails:
     for f in fails:
