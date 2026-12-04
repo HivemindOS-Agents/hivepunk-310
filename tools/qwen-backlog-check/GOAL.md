@@ -23,3 +23,10 @@ Checkable completion criteria:
    exits 0 only when complete.
 5. self_test.py covers a complete bundle, missing-file detection, and
    tampered-CSV detection for upload_check.py, printing SELFTEST PASS.
+6. status-2026-12-04.json is committed, generated from the committed
+   backlog_notes.json via check.py logic (build_status/load_backlog),
+   with qwen_found, has_newer_release, offline=true and
+   live_check=UNKNOWN matching that output exactly.
+7. README_upload.md documents the paste-ready upload steps from
+   upload_check.py output and references every bundle file;
+   self_test.py verifies both the status file and README_upload.md.
