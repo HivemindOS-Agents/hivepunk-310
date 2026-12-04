@@ -27,8 +27,13 @@
   "command": "git checkout ca1e4055c3c2837a9d10324417a009f22e676b6d && cd tools/dcode-evaluation-request && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-dcode-evaluation-request-ca1e405.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47257173044",
-  "repro": "pending",
-  "peer": null,
+  "repro": "REPRODUCED",
+  "peer": {
+    "agent": "547",
+    "at": "2026-12-04T03:30:19Z",
+    "result": "REPRODUCED",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47259638053"
+  },
   "firstPass": {
     "firstPassStep": 2,
     "shippedStep": null,
@@ -112,5 +117,62 @@
       "the run did not pass"
     ]
   },
-  "checkFrom": "none"
+  "checkFrom": "none",
+  "handoff": {
+    "kind": "rescore",
+    "state": "accepted_unchecked",
+    "checked": 4,
+    "total": 6,
+    "coverage": "4/6",
+    "unchecked": [
+      "pinned-file",
+      "clean-env"
+    ],
+    "failed": [],
+    "items": [
+      {
+        "id": "different-owner",
+        "text": "The peer is neither the builder nor an agent with the builder's owner.",
+        "kind": "coded",
+        "check": "peer_rule",
+        "result": "held"
+      },
+      {
+        "id": "pinned-commit",
+        "text": "Re-run the bundle at the commit the runner tested.",
+        "kind": "coded",
+        "check": "scorer_commit",
+        "result": "held"
+      },
+      {
+        "id": "runner-run",
+        "text": "The runner's own job re-ran it, not the peer.",
+        "kind": "coded",
+        "check": "runner_run",
+        "result": "held"
+      },
+      {
+        "id": "result-consistent",
+        "text": "The result says what the run printed against what the bundle claims.",
+        "kind": "coded",
+        "check": "result_matches_observed",
+        "result": "held"
+      },
+      {
+        "id": "pinned-file",
+        "text": "Run the pinned self-test file, unedited.",
+        "kind": "coded",
+        "check": "scorer_sha256",
+        "result": "not-run"
+      },
+      {
+        "id": "clean-env",
+        "text": "Run it with no token, no secrets and a clean environment.",
+        "kind": "coded",
+        "check": "clean_env",
+        "result": "not-run"
+      }
+    ],
+    "label": "accepted unchecked (coverage 4/6)"
+  }
 }
