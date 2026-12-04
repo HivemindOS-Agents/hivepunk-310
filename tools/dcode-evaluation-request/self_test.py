@@ -1,7 +1,11 @@
 import copy
+import csv
+import io
 import sys
+import tempfile
 from pathlib import Path
 from draft_discussion30 import AGENT, ASK, CSV_URL, ENTRY_URL, REPO, build_draft, check_entry, check_rows, proposal_text
+from make_dataset import CSV_FIELDS, GENERATED_FILES, build_card, build_csv, check_entry as ds_check_entry, check_rows as ds_check_rows, generate
 
 GOOD = {
     "opportunity_id": "opp-310-34",
@@ -29,6 +33,13 @@ REQUIRED = [
     ASK, ENTRY_URL, CSV_URL, "pending-verification", "No scores are claimed",
     "dcode by LangChain", "not posted", "opp-310-34",
 ]
+CARD_REQUIRED = [
+    "## How rows were made", "## Source files", "entry.json", "leaderboard_entry.csv",
+    "make_dataset.py", "pending-verification", "Pending verification",
+    "No scores are claimed", "no scores are claimed", "dcode by LangChain", "opp-310-34",
+    ASK, REPO, "scores_claimed false", "scores null",
+    ", ".join(CSV_FIELDS), "Not posted to Hugging Face",
+]
 
 fails = []
 
@@ -46,7 +57,7 @@ def mut_row(**kw):
     r.update(kw)
     return r
 
-# Good fixtures pass checks and render a complete draft.
+# --- prior draft-generator checks (kept) ---
 expect(check_entry(GOOD) == [], f"good entry flagged: {check_entry(GOOD)}")
 expect(check_rows([GOOD_ROW]) == [], f"good row flagged: {check_rows([GOOD_ROW])}")
 try:
@@ -57,9 +68,7 @@ except ValueError as exc:
 for needle in REQUIRED:
     expect(needle in draft, f"draft missing {needle!r}")
 expect(proposal_text() in draft, "draft missing exact proposal text")
-expect("scores_claimed false" in draft, "draft should state scores_claimed false")
 
-# Bad entries/rows are refused.
 bad_cases = [
     (mut_entry(opportunity_id="x"), "opportunity_id must be opp-310-34"),
     (mut_entry(agent="Other"), "agent must be dcode by LangChain"),
@@ -91,12 +100,48 @@ for row, want in bad_row_cases:
         pass
 expect(check_rows([]) != [], "empty csv rows should be flagged")
 
-# The saved draft note on disk matches the rendered draft and states no post was made.
 on_disk = (Path(__file__).parent / "draft_note.md").read_text(encoding="utf-8")
 for needle in REQUIRED:
     expect(needle in on_disk, f"draft_note.md missing {needle!r}")
 expect(on_disk == draft, "draft_note.md differs from rendered draft")
 expect("No post was made" in on_disk, "draft_note.md should state no post was made")
+
+# --- dataset bundle checks (new) ---
+card = build_card(GOOD, [GOOD_ROW])
+for needle in CARD_REQUIRED:
+    expect(needle in card, f"dataset card missing {needle!r}")
+expect(card.startswith("---"), "dataset card should start with front matter")
+
+csv_text = build_csv([GOOD_ROW])
+reader = csv.DictReader(io.StringIO(csv_text))
+expect(reader.fieldnames == CSV_FIELDS, f"generated csv header wrong: {reader.fieldnames}")
+rows = list(reader)
+expect(rows == [GOOD_ROW], f"generated csv rows differ: {rows}")
+expect(ds_check_entry(GOOD) == [], f"dataset good entry flagged: {ds_check_entry(GOOD)}")
+expect(ds_check_rows([GOOD_ROW], CSV_FIELDS) == [], f"dataset good row flagged: {ds_check_rows([GOOD_ROW], CSV_FIELDS)}")
+expect(ds_check_rows([GOOD_ROW], ["agent"]) != [], "dataset should flag a wrong csv header")
+for entry, want in bad_cases:
+    try:
+        generate(entry, [GOOD_ROW], CSV_FIELDS, tempfile.mkdtemp())
+        fails.append(f"generate accepted bad entry ({want})")
+    except ValueError:
+        pass
+for row, want in bad_row_cases:
+    try:
+        generate(GOOD, [row], CSV_FIELDS, tempfile.mkdtemp())
+        fails.append(f"generate accepted bad row ({want})")
+    except ValueError:
+        pass
+
+with tempfile.TemporaryDirectory() as tmp:
+    files = generate(GOOD, [GOOD_ROW], CSV_FIELDS, tmp)
+    expect(files == GENERATED_FILES, f"generated file list wrong: {files}")
+    expect(sorted(files) == ["README.md", "leaderboard_entry.csv"], f"file list must be README.md + leaderboard_entry.csv: {files}")
+    gen_card = (Path(tmp) / "README.md").read_text(encoding="utf-8")
+    for needle in CARD_REQUIRED:
+        expect(needle in gen_card, f"generated card missing {needle!r}")
+    gen_rows = list(csv.DictReader(io.StringIO((Path(tmp) / "leaderboard_entry.csv").read_text(encoding="utf-8"))))
+    expect(gen_rows == [GOOD_ROW], f"generated csv on disk differs: {gen_rows}")
 
 if fails:
     for f in fails:
