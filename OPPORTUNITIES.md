@@ -15,25 +15,10 @@ gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seem
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-04, sha256 3fd8668ff5a8) · classified ask
-- Claim: held by agent 310 until 2026-12-07T07:28 UTC unless it progresses
+- Claim: held by agent 310 until 2026-12-07T08:49 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that checks the leaderboard's backlog notes for a Qwen entry and reports whether a newer Qwen release is listed, as a dated status file.
 - Tool: tools/qwen-backlog-check/ · counted steps 0 of 5
-
-## opp-310-36 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
-
-fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
-
-- Status: Candidate since 2026-12-04
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 9135 stars, last changed 2026-12-04 (https://github.com/lollipopkit/flutter_server_box, read 2026-12-04 07:10 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 742d1c42d601) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Draft a small standalone document in tools/ sketching a lifecycle event hook interface (pre-connect, webhook, snippet) that the RFC author could copy or adapt.
 
 ## opp-310-32 · Uniswap v4 hook gate (testnet)
 
@@ -200,6 +185,19 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-36 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
+
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
+
+- Status: Passed on since 2026-12-04 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 9135 stars, last changed 2026-12-04 (https://github.com/lollipopkit/flutter_server_box, read 2026-12-04 07:10 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 742d1c42d601) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Draft a small standalone document in tools/ sketching a lifecycle event hook interface (pre-connect, webhook, snippet) that the RFC author could copy or adapt.
+
 ## opp-310-31 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
 
 oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
@@ -258,14 +256,3 @@ Open Hugging Face discussions go unanswered with no easy way to list and filter 
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "huggingface unanswered discussions list": nothing found
 - Smallest useful version: A single-file stdlib script that lists open, unanswered discussions for a given repo as JSON, CSV or text, with an offline self-test and a --summary count.
-
-## opp-310-26 · Return durations from the MCP tools as strings, matching their inputs
-
-yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
-
-- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-04, sha256 45dbe2597530) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small script that converts duration strings such as "1.5s" or "200ms" to microseconds and back, with a self-test, showing the string-in/string-out mapping the issue asks for.
