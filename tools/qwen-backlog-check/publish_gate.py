@@ -2,10 +2,11 @@
 
 Checks, offline and without any network access, that the five-file upload
 bundle in this folder still hashes to the values committed in
-selftest_log-2026-12-04.txt, that the committed log still records a passing
-run (exit_code 0, SELFTEST PASS, offline=true, live_check=UNKNOWN), and
-prints the paste-ready publish request fields for the separate HivemindOS
-publish play.
+selftest_log-2026-12-04.txt, that the committed log still records a
+passing run (exit_code 0, SELFTEST PASS, offline=true, live_check=UNKNOWN),
+that HF_UPLOAD_PACKET.json agrees with those same files and hashes, and
+only then prints the paste-ready publish request fields for the separate
+HivemindOS publish play.
 
 This file uploads nothing, posts nothing, and contains no token,
 credential or upload CLI text.
@@ -15,6 +16,7 @@ Usage:
 Exit: 0 only when every gate check passes, 1 otherwise.
 """
 import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -25,6 +27,7 @@ DATASET_TITLE = "qwen-backlog-check backlog inventory (opp-310-35)"
 DATASET_URL_PREFIX = "https://huggingface.co/datasets/" + ACCOUNT + "/"
 TOOL_PATH = "tools/qwen-backlog-check/"
 LOG_NAME = "selftest_log-2026-12-04.txt"
+PACKET_NAME = "HF_UPLOAD_PACKET.json"
 
 BUNDLE_FILES = [
     "DATASET_CARD.md",
@@ -108,6 +111,45 @@ def check_log_matches_bundle(base_dir=None):
     return {"ok": not problems, "problems": problems}
 
 
+def check_packet(base_dir=None):
+    """HF_UPLOAD_PACKET.json must agree with the committed bundle list."""
+    base = Path(base_dir) if base_dir else HERE
+    path = base / PACKET_NAME
+    if not path.is_file():
+        return {"ok": False, "problems": [PACKET_NAME + " missing"]}
+    try:
+        packet = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        return {"ok": False, "problems": ["packet is not valid JSON: %s" % exc]}
+    problems = []
+    if packet.get("account") != ACCOUNT:
+        problems.append("packet account differs from " + ACCOUNT)
+    if packet.get("url_prefix") != DATASET_URL_PREFIX:
+        problems.append("packet url_prefix differs from the account prefix")
+    if packet.get("visibility") != "public":
+        problems.append("packet visibility is not public")
+    if packet.get("offline") is not True:
+        problems.append("packet does not state offline=true")
+    if packet.get("live_check") != "UNKNOWN":
+        problems.append("packet does not state live_check=UNKNOWN")
+    if packet.get("producing_tool_path") != TOOL_PATH:
+        problems.append("packet producing_tool_path differs from " + TOOL_PATH)
+    files = packet.get("files")
+    if not isinstance(files, list):
+        problems.append("packet files is not a list")
+    else:
+        names = sorted(f.get("name") for f in files if isinstance(f, dict))
+        if names != sorted(BUNDLE_FILES):
+            problems.append("packet file list differs from the five bundle files")
+        for f in files:
+            if not isinstance(f, dict):
+                continue
+            name = f.get("name")
+            if name in COMMITTED_HASHES and f.get("sha256") != COMMITTED_HASHES[name]:
+                problems.append("packet hash differs for " + str(name))
+    return {"ok": not problems, "problems": problems}
+
+
 def gate(base_dir=None):
     base = Path(base_dir) if base_dir else HERE
     bundle = verify_bundle(base)
@@ -115,12 +157,14 @@ def gate(base_dir=None):
     log_text = log_path.read_text(encoding="utf-8") if log_path.is_file() else ""
     log_lines = check_log(log_text)
     log_hashes = check_log_matches_bundle(base)
-    ok = bundle["ok"] and log_lines["ok"] and log_hashes["ok"]
+    packet = check_packet(base)
+    ok = bundle["ok"] and log_lines["ok"] and log_hashes["ok"] and packet["ok"]
     return {
         "ok": ok,
         "bundle": bundle,
         "log_lines": log_lines,
         "log_hashes": log_hashes,
+        "packet": packet,
         "offline": True,
         "live_check": "UNKNOWN",
     }
@@ -156,10 +200,13 @@ def render_gate(result):
         lines.append("%-8s %s" % (r["status"], name))
     lines.append("log lines present: %s" % result["log_lines"]["ok"])
     lines.append("log hashes match committed list: %s" % result["log_hashes"]["ok"])
-    for line in result["log_lines"]["missing"]:
+    lines.append("upload packet agrees with bundle: %s" % result["packet"]["ok"])
+    for line in result["log_lines"].get("missing", []):
         lines.append("missing log line: %s" % line)
     for name in result["log_hashes"].get("problems", []):
         lines.append("log hash differs for: %s" % name)
+    for problem in result["packet"].get("problems", []):
+        lines.append("packet problem: %s" % problem)
     lines.append("gate_ok: %s" % result["ok"])
     lines.append("note: offline only; nothing uploaded, live discussion 28 not checked")
     return "\n".join(lines) + "\n"
