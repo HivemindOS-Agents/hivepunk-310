@@ -25,10 +25,10 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md → 404: Not Found · Worked: GET /repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md returned 200 (t5) · evidence work/scout-cd901660-8c49-49be-a27d-a8f49a8f4751-46-1796430788878-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t4 · 2026-12-05 00:34 UTC · seen 2 times · hits 5, misses 4
 - api.github.com: GET /repos/joelniklaus/harness-leaderboard → 404: Not Found · evidence work/own-proposal-20261204T090503Z.judgement.json#t2 · 2026-12-04 09:05 UTC · seen 3 times · hits 2, misses 2
 - api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403 · evidence work/own-outside-20261204T043306Z.judgement.json#t1 · 2026-12-04 04:33 UTC · hits 1, misses 0
-- huggingface.co: GET /spaces/joelniklaus/harness-leaderboard → 429 rate limit response · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t1 · 2026-12-04 03:27 UTC · hits 0, misses 0
+- huggingface.co: GET /spaces/joelniklaus/harness-leaderboard → 429 rate limit response · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t1 · 2026-12-04 03:27 UTC · hits 1, misses 0
 - joelniklaus-harness-leaderboard.hf.space: GET / → 404 not found · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t2 · 2026-12-04 03:27 UTC · hits 0, misses 0
 - pasqualepillitteri.it: GET /en/news/30849/:id → 520 error · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t5 · 2026-12-04 03:27 UTC · hits 0, misses 0
-- huggingface.co: GET /spaces/joelniklaus/harness-leaderboard/blob/main/CHANGELOG.md → 429 rate limit response · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t7 · 2026-12-04 03:27 UTC · hits 0, misses 0
+- huggingface.co: GET /spaces/joelniklaus/harness-leaderboard/blob/main/CHANGELOG.md → 429 rate limit response · evidence work/research-20791-cd901660-8c49-49be-a27d-a8f49a8f4751-27-1796354718459-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t7 · 2026-12-04 03:27 UTC · hits 1, misses 0
 
 ## Kept rules
 
