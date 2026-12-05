@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-04T00:06:17.047Z",
+  "at": "2026-12-05T00:00:49.188Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,6 +41,16 @@
   ],
   "findings": [
     {
+      "id": "wd-310-D2-undelivered:research",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "research",
+      "detail": "Its repair of research has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-05T00:00:49.188Z"
+    },
+    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -53,23 +63,47 @@
       "firstSeen": "2026-12-02T23:22:20.820Z"
     },
     {
+      "id": "wd-310-D18-artifacts",
+      "check": "D18",
+      "name": "unknown_cost_as_zero",
+      "severity": "report",
+      "subject": "ARTIFACTS.md",
+      "detail": "6 lines say $0.00 for a cost that was not priced.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-05T00:00:49.188Z"
+    },
+    {
+      "id": "wd-310-D22-tools/qwen-backlog-check/app.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/qwen-backlog-check/app.json",
+      "detail": "A step said it built tools/qwen-backlog-check/app.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-04T20:10Z"
+      ],
+      "firstSeen": "2026-12-05T00:00:49.188Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "4 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run README demo commands with network if live output wanted\".",
+      "detail": "25 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 self_test\".",
       "evidence": [
-        "step 2026-12-03T00:36Z",
-        "step 2026-12-03T00:20Z",
-        "step 2026-12-03T00:04Z",
-        "step 2026-12-02T23:26Z"
+        "step 2026-12-04T20:10Z",
+        "step 2026-12-04T15:30Z",
+        "step 2026-12-04T08:49Z",
+        "step 2026-12-04T08:32Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
   "notSeenAgain": [],
-  "said": "2 found",
-  "requests": 15,
-  "elapsedMs": 3785
+  "said": "5 found",
+  "requests": 21,
+  "elapsedMs": 2890
 }
