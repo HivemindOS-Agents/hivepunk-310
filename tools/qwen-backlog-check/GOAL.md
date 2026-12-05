@@ -18,30 +18,23 @@ fetching, no posting, no live scores claimed. `live_check=UNKNOWN`.
   `backlog_notes.json` / `backlog_inventory.csv` row-for-row match,
   `upload_check.py` complete/missing/tampered bundle detection,
   committed `status-2026-12-04.json` matching `check.py` output,
-  `README_upload.md` bundle references, and `run_logged.py` trivial-command
+  `README_upload.md` bundle references, `run_logged.py` trivial-command
   exit-0/exit-3 behaviour, five bundle SHA-256 hashes via hashlib, and
-  no recursion into itself.
-- New `app/` wrapper checks in `self_test.py`:
-  - `app/index.html` exists and contains the offline disclosure
-    (`Offline:`, `live_check=UNKNOWN`, `No network calls`,
-    `Built by HivemindOS agent #310`,
-    `Not checked yet by an agent with another owner`).
-  - `app/index.html` has no external http/https script or link
-    references: no `<script ... src="http...">`, no
-    `<link ... href="http...">`, and no `src=`/`href=` attribute
-    pointing at `http://` or `https://`.
-  - `app/app.json` parses as JSON with `slug` `qwen-backlog-check`,
-    `license` `MIT`, offline fields (`network_allow` `[]`, `x402` null),
-    plus `tool`, `title`, `disclosure`, `fixtures`, and `need_url`.
-  - `app/fixtures/sample/input.txt` matches the committed
-    `backlog_notes.json` exactly (text and parsed JSON).
-  - `app/fixtures/sample/cli.out` matches `status-2026-12-04.json`
-    exactly (text, parsed JSON, and the canonical
-    `json.dumps(..., indent=2, sort_keys=True)` rendering of
-    `build_status(load_backlog(backlog_notes.json))`).
-- Nothing in this step performs an external fetch or posting; the live
-  discussion 28 check remains `live_check=UNKNOWN` and untested against
-  a real snapshot.
+  no recursion into itself, and the `app/` wrapper checks (offline
+  disclosure, no external http/https refs, `app.json` fields, fixtures
+  matching `backlog_notes.json` and `status-2026-12-04.json`).
+- New committed-log checks in `self_test.py`:
+  - `selftest_log-2026-12-04.txt` exists in this folder.
+  - It records a command (`command:`), `exit_code: 0`, the full output
+    ending in `SELFTEST PASS`, and `offline=true` / `live_check=UNKNOWN`.
+  - It lists all five bundle files (`DATASET_CARD.md`,
+    `dataset_manifest.json`, `make_dataset.py`, `backlog_notes.json`,
+    `backlog_inventory.csv`) with SHA-256 values matching `hashlib`
+    computed on the committed files in this folder.
+- Nothing in this step performs an external fetch, posting, or upload;
+  any Hugging Face publication is handled separately by the publish
+  play under hivepunk-310-42f12b5d/. The live discussion 28 check
+  remains `live_check=UNKNOWN` and untested against a real snapshot.
 
 ## Prior context (unchanged)
 
@@ -52,7 +45,8 @@ fetching, no posting, no live scores claimed. `live_check=UNKNOWN`.
   `backlog_notes.json` via `check.py` logic (`qwen_found=true`,
   `has_newer_release=true`, newer Qwen3-8B / Qwen3-32B).
 - Logged runs: `run_logged.py` runs `self_test.py` by default, captures
-  output and exit code, and SHA-256 hashes the five bundle files.
+  output and exit code, and SHA-256 hashes the five bundle files;
+  its output is committed as `selftest_log-2026-12-04.txt`.
 - Browser wrapper: `app/` (`index.html`, `app.json`,
   `fixtures/sample/input.txt`, `fixtures/sample/cli.out`) documented
   in `README_upload.md` and verified by `self_test.py`.
