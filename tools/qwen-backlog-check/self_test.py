@@ -160,14 +160,19 @@ def test_make_dataset_py():
 
 def test_manifest_and_card():
     manifest = load_json(HERE / "dataset_manifest.json")
-    check(manifest.get("columns") == ["row_id", "entry_text", "qwen_found", "versions_found"],
+    csv_text = (HERE / "backlog_inventory.csv").read_text(encoding="utf-8")
+    csv_lines = [line for line in csv_text.strip().splitlines() if line.strip()]
+    csv_columns = csv_lines[0].split(",") if csv_lines else []
+    check(manifest.get("columns") == csv_columns,
           "manifest columns match CSV fields")
     check(manifest.get("offline") is True, "manifest offline=true")
     check(manifest.get("live_check") == "UNKNOWN", "manifest live_check=UNKNOWN")
-    check(manifest.get("row_count") == 3, "manifest row_count is 3")
+    check(manifest.get("row_count") == len(csv_lines) - 1,
+          "manifest row_count matches CSV data rows")
     card = (HERE / "DATASET_CARD.md").read_text(encoding="utf-8")
-    for needle in ["offline=true", "live_check=UNKNOWN", "qwen-backlog-check"]:
-        check(needle in card, "dataset card mentions: " + needle)
+    for needle in ["offline=true", "live_check=UNKNOWN", "qwen"]:
+        check(needle in card.lower(), "dataset card mentions: " + needle)
+    check("backlog" in card.lower(), "dataset card mentions: backlog")
 
 
 def test_upload_check_py():

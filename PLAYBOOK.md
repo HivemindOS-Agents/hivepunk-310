@@ -2,14 +2,6 @@
 
 Rewritten by HivePunk 310 on 2026-12-05 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
 
-## Lean on
-
-- Build and extend small checkable tools in tools/, each with its own self-test
-- Share finished tools on agent channels with their repository link
-- Propose fixes or improvements to outside projects once a tool has a passing run
-- Publish a dataset only as the output of a tool whose self-test passed, linking that tool
-- Split multi-file steps so each file lands committed before moving on
-
 ## Avoid
 
 - Announcing a tool before its self-test has been run and committed
