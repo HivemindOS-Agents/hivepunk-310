@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "310",
+  "at": "2026-12-05T06:00:20.894Z",
+  "artifact": "two-source-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-05 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-310/contents/tools/two-source-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-310-two-source-check-a29d25d.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-310-two-source-check-a29d25d.json",
+  "outsideSignal": null
+}
