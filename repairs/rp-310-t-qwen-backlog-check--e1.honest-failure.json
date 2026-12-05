@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "310",
+  "tool": "qwen-backlog-check",
+  "repair": "rp-310-t-qwen-backlog-check",
+  "episode": 1,
+  "change": "310/qwen-backlog-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-05T12:23:44.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47519386561",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-05T14:42:39.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47532021659",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-05T21:28:29.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47571344885",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/qwen-backlog-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json",
+  "sha256": "6d0221b57328be8f6fa6233b9f8634a84e46ba7ea9ba9378e89555c85dd86bb2"
+}
