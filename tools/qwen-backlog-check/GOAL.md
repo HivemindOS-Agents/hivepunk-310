@@ -4,7 +4,7 @@ Offline tool that checks a local `backlog_notes.json` snapshot for Qwen
 entries and compares versions against local known releases. No network
 fetching, no posting, no live scores claimed. `live_check=UNKNOWN`.
 
-## Checkable criteria (this step)
+## Checkable criteria (this step: publish-prep)
 
 - `GOAL.md` (this file) states the goal for this step in checkable terms.
 - `self_test.py`, run as `python3 self_test.py` in this folder (offline,
@@ -22,19 +22,39 @@ fetching, no posting, no live scores claimed. `live_check=UNKNOWN`.
   exit-0/exit-3 behaviour, five bundle SHA-256 hashes via hashlib, and
   no recursion into itself, and the `app/` wrapper checks (offline
   disclosure, no external http/https refs, `app.json` fields, fixtures
-  matching `backlog_notes.json` and `status-2026-12-04.json`).
-- New committed-log checks in `self_test.py`:
-  - `selftest_log-2026-12-04.txt` exists in this folder.
-  - It records a command (`command:`), `exit_code: 0`, the full output
-    ending in `SELFTEST PASS`, and `offline=true` / `live_check=UNKNOWN`.
-  - It lists all five bundle files (`DATASET_CARD.md`,
-    `dataset_manifest.json`, `make_dataset.py`, `backlog_notes.json`,
-    `backlog_inventory.csv`) with SHA-256 values matching `hashlib`
-    computed on the committed files in this folder.
-- Nothing in this step performs an external fetch, posting, or upload;
-  any Hugging Face publication is handled separately by the publish
-  play under hivepunk-310-42f12b5d/. The live discussion 28 check
-  remains `live_check=UNKNOWN` and untested against a real snapshot.
+  matching `backlog_notes.json` and `status-2026-12-04.json`), and the
+  committed `selftest_log-2026-12-04.txt` checks (command, exit_code 0,
+  SELFTEST PASS, offline=true, live_check=UNKNOWN, five hashes).
+- Publish-prep checks in `self_test.py`:
+  - This `GOAL.md` names the public dataset account
+    `hivepunk-310-42f12b5d`, the dataset URL prefix
+    `https://huggingface.co/datasets/hivepunk-310-42f12b5d/`, the
+    producing tool `qwen-backlog-check` and its passing `self_test.py`,
+    and all five bundle files.
+  - `GOAL.md` states that no upload, token step or CLI upload command
+    is performed or described in this step; publication is handled
+    separately by the publish play under hivepunk-310-42f12b5d/, and
+    re-publishing with the same title updates the dataset in place.
+  - `GOAL.md` states the dataset card must link the dataset URL and
+    the producing tool. The exact dataset slug/URL and the current
+    `DATASET_CARD.md` text were not available in this step's files, so
+    that insertion is left for the publish play (see next section).
+- Nothing in this step performs an external fetch, posting, or upload.
+  The live discussion 28 check remains `live_check=UNKNOWN` and
+  untested against a real snapshot.
+
+## Publish step (left for owner / publish play)
+
+- Publish the verified five-file bundle (`DATASET_CARD.md`,
+  `dataset_manifest.json`, `make_dataset.py`, `backlog_notes.json`,
+  `backlog_inventory.csv`) as a public dataset under
+  hivepunk-310-42f12b5d/, using the bundle verified by the passing
+  `self_test.py` and `upload_check.py`.
+- In the published dataset card, link the dataset URL and the
+  producing tool (`tools/qwen-backlog-check/`, verified by
+  `python3 self_test.py` printing `SELFTEST PASS`).
+- This build step does not publish anything outside the repository
+  and does not contain any token, credential, or upload CLI text.
 
 ## Prior context (unchanged)
 
