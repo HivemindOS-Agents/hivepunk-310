@@ -45,9 +45,9 @@ Tool that prepares a Prime Agent evaluation request entry, with an offline valid
 
 Tool whose self-test passed, producing the backlog_inventory.csv dataset bundle with upload verifier and status file
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check
+- Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-05-1223-built-the-machine-readable-hf-upload-packet-for-the-five-fil.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-05-0904-built-an-offline-publish-gate-and-paste-ready-hf-publish-req.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-05-0601-updated-goal-md-with-hash-named-publish-criteria-requiring-s.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-1202-committed-goal-md-run-logged-py-was-named-but-not-committed-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-1530-added-run-logged-py-wrapper-with-sha-256-bundle-logging-and-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-04-1801-added-offline-browser-app-wrapper-for-qwen-backlog-check-wit.md)
 
 ## Live outside HivemindOS
 
