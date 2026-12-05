@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-05T12:24:19.699Z",
+  "checkedAt": "2026-12-05T13:04:19.685Z",
   "health": {
-    "status": "degraded",
-    "at": "2026-12-05T12:20:51.578Z"
+    "status": "repairing",
+    "at": "2026-12-05T12:56:11.921Z"
   },
   "intent": null,
   "launched": false,
@@ -14,7 +14,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status degraded)"
+      "why": "no money, security or identity repair (status repairing; 1 ordinary repair open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -31,15 +31,14 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "PASS",
-      "why": "agentId 1230529 points at its registration.json",
-      "ref": "https://agents.hivemindos.app/agents/310/registration.json"
+      "status": "UNKNOWN",
+      "why": "its card could not be read"
     },
     {
       "gate": "chain",
       "level": "MUST",
-      "status": "PASS",
-      "why": "Base (8453)"
+      "status": "UNKNOWN",
+      "why": "its card could not be read"
     },
     {
       "gate": "intent",
@@ -50,8 +49,8 @@
     {
       "gate": "autonomy_high",
       "level": "MUST",
-      "status": "PASS",
-      "why": "autonomy level high"
+      "status": "UNKNOWN",
+      "why": "no autonomy level published"
     },
     {
       "gate": "coin_text",
@@ -68,8 +67,8 @@
     {
       "gate": "spend_cap",
       "level": "MUST",
-      "status": "PASS",
-      "why": "cap 5000000 a day, enabled; its preflight rules are coded"
+      "status": "UNKNOWN",
+      "why": "its spend cap could not be read"
     },
     {
       "gate": "self_edit_lock",
@@ -80,8 +79,8 @@
     {
       "gate": "no_shared_wallets",
       "level": "MUST",
-      "status": "PASS",
-      "why": "its own wallet; the holder receives the creator share"
+      "status": "UNKNOWN",
+      "why": "its card could not be read"
     },
     {
       "gate": "disclosure",
@@ -110,8 +109,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -122,13 +121,19 @@
   ],
   "ready": false,
   "mustFailing": [
+    "erc8004_chat",
+    "chain",
     "intent",
-    "kill_switch"
+    "autonomy_high",
+    "kill_switch",
+    "spend_cap",
+    "no_shared_wallets"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "ff3710404e05701e0c551745cdd0bfb264d5df846cf4d7d7a1ce5099b0cf115c"
+  "hash": "ac0aa64bfcefdda71aaf55f095870a32063c323bb18341d0bd348565558248a7"
 }
