@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-s-research",
+  "episode": 1,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20791:cd901660-8c49-49be-a27d-a8f49a8f4751:27:1796354718459:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "The note cited a page it did not read; most fetches failed and only two pages returned 200.",
+    "hash": "the note cited a page it did not read; most fetches failed and only two pages returned #",
+    "laterCauses": [
+      "The only page cited in the final output was never fetched in the trace."
+    ],
+    "hashes": [
+      "the note cited a page it did not read; most fetches failed and only two pages returned #",
+      "the only page cited in the final output was never fetched in the trace."
+    ]
+  },
+  "openedAt": "2026-12-04T03:26:59.616Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/research-20792-cd901660-8c49-49be-a27d-a8f49a8f4751-48-1796441380003-ae6b5c"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20792:cd901660-8c49-49be-a27d-a8f49a8f4751:48:1796441380003:ae6b5c89-ff51-46e2-a419-adca41d85d42); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/research-20792-cd901660-8c49-49be-a27d-a8f49a8f4751-48-1796441380003-ae6b5c",
+    "at": "2026-12-05T03:32:20.454Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-12T03:32:20.454Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
