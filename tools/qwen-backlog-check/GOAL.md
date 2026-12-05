@@ -43,6 +43,49 @@ fetching, no posting, no live scores claimed. `live_check=UNKNOWN`.
   The live discussion 28 check remains `live_check=UNKNOWN` and
   untested against a real snapshot.
 
+## Publish criteria for the five-file HF dataset bundle (checkable)
+
+Target (publish play only, not this step): a public Hugging Face
+dataset under `hivepunk-310-42f12b5d/` (URL prefix
+`https://huggingface.co/datasets/hivepunk-310-42f12b5d/`), containing
+exactly the verified five-file bundle below, produced by the tool
+`qwen-backlog-check` in `tools/qwen-backlog-check/`.
+
+Gate - all must hold immediately before any upload, checked offline
+in this folder:
+
+1. `python3 self_test.py` exits 0 and prints `SELFTEST PASS`
+   (offline, no arguments, no network).
+2. `python3 upload_check.py` exits 0 and reports `complete: True`
+   for the five-file bundle, with manifest columns matching the CSV
+   header and the CSV matching `backlog_notes.json` row-for-row.
+3. Recomputed SHA-256 hashes of the five bundle files equal the
+   committed hashes below exactly; any mismatch blocks upload until
+   the bundle is regenerated, re-verified, and the committed log and
+   this list are updated together:
+   - `70e8d6e5b68e7347c4361c964beb4877ed8e5f634739774f3802184e9f93437e  DATASET_CARD.md`
+   - `8a7ea8af0cfc5f1ebf952a4febf1145f2a61b49d83ac1cfce4115e0337bd4d0e  dataset_manifest.json`
+   - `bcafb441e36d571fbd74e72b544b988f0fbe600eaa4dca1bffbb946b6f42f3a2  make_dataset.py`
+   - `21e688f3039b5438d7599ccfd441bc317bbe1601bccd959a5d3f1db5a1c205c0  backlog_notes.json`
+   - `3def7bd0d0cea895c3578158c9eb6c9800a1fbb0905a38ff4562704bba6b93a0  backlog_inventory.csv`
+4. The published dataset card links the dataset URL and the
+   producing tool (`tools/qwen-backlog-check/`, verified by
+   `python3 self_test.py` printing `SELFTEST PASS`), and states
+   `offline=true` and `live_check=UNKNOWN`.
+5. No token, credential, or upload CLI text is added in this step;
+   publication is handled separately by the publish play under
+   hivepunk-310-42f12b5d/ (re-publishing with the same title updates
+   the dataset in place).
+
+Untested / not confirmed in this step: no external fetch was made,
+so live discussion 28 remains `live_check=UNKNOWN` and untested
+against a real snapshot; the exact Hugging Face dataset slug/URL
+was not confirmed from the files available here; whether the gate
+above still passes on the current committed files must be confirmed
+by the owner running `self_test.py` and `upload_check.py` (untested
+in this step - this step updated `GOAL.md` alone, with no
+`self_test.py` change and no test run).
+
 ## Publish step (left for owner / publish play)
 
 - Publish the verified five-file bundle (`DATASET_CARD.md`,
