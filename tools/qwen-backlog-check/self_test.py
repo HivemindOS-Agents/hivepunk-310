@@ -176,7 +176,6 @@ def _copy_bundle(dst):
         shutil.copyfile(here / name, dst / name)
     return dst
 
-# Missing-file detection: remove the dataset card from a temp copy
 with tempfile.TemporaryDirectory() as tmp:
     bundle = _copy_bundle(Path(tmp) / "bundle")
     (bundle / "DATASET_CARD.md").unlink()
@@ -186,14 +185,12 @@ with tempfile.TemporaryDirectory() as tmp:
     expect("DATASET_CARD.md" in render_checklist(res), "checklist must name the missing file")
     expect(upload_main(["upload_check.py", str(bundle)]) == 1, "upload_check CLI must exit 1 for missing file")
 
-# Missing-file detection: remove the committed CSV from a temp copy
 with tempfile.TemporaryDirectory() as tmp:
     bundle = _copy_bundle(Path(tmp) / "bundle")
     (bundle / "backlog_inventory.csv").unlink()
     res = check_bundle(str(bundle))
     expect(res["complete"] is False and "backlog_inventory.csv" in res["missing"], f"missing CSV not detected: {res}")
 
-# Tampered-CSV detection: flip a qwen_found value in a temp copy
 with tempfile.TemporaryDirectory() as tmp:
     bundle = _copy_bundle(Path(tmp) / "bundle")
     csv_path = bundle / "backlog_inventory.csv"
@@ -246,10 +243,8 @@ expect("run_logged" not in " ".join(DEFAULT_COMMAND), "default command must neve
 rl_source = (here / "run_logged.py").read_text(encoding="utf-8")
 expect("self_test.py" in rl_source, "run_logged.py must default to self_test.py")
 expect("subprocess.run(cmd" in rl_source or "subprocess.run(command" in rl_source, "run_logged.py must run the given command via subprocess")
-# The only subprocess target is cmd/DEFAULT_COMMAND; it must not invoke its own file.
 expect("__file__" not in rl_source.split("subprocess.run")[1].split("capture_output")[0] if "subprocess.run" in rl_source else True, "run_logged subprocess target must not be __file__")
 
-# Exit-0 trivial command: output captured, log written, hashes match hashlib
 with tempfile.TemporaryDirectory() as tmp:
     log_path = Path(tmp) / "log.txt"
     res = run_logged(command=[sys.executable, "-c", "print('hello-logged')"], log_path=str(log_path))
@@ -268,7 +263,6 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(bundle_hashes() == res["hashes"], "bundle_hashes() must match run_logged hashes")
     expect("run_logged" not in log_text.splitlines()[3], "logged command line must not name run_logged itself")
 
-# Non-zero trivial command: exit code propagated, output still logged
 with tempfile.TemporaryDirectory() as tmp:
     log_path = Path(tmp) / "log.txt"
     res = run_logged(command=[sys.executable, "-c", "import sys; print('oops'); sys.exit(3)"], log_path=str(log_path))
@@ -341,6 +335,20 @@ if cli_out.exists() and status_path.exists() and fixture_path.exists():
         expect(cli_obj.get("qwen_found") is True and cli_obj.get("has_newer_release") is True, "cli.out qwen_found/has_newer_release must be true for the fixture")
     except ValueError as exc:
         fails.append(f"app/fixtures/sample/cli.out is not valid JSON: {exc}")
+
+# --- committed run_logged log: command, exit 0, SELFTEST PASS, five hashes ---
+committed_log = here / "selftest_log-2026-12-04.txt"
+expect(committed_log.exists(), "committed selftest_log-2026-12-04.txt missing")
+if committed_log.exists():
+    committed_log_text = committed_log.read_text(encoding="utf-8")
+    expect("command:" in committed_log_text, "committed log must record the command")
+    expect("exit_code: 0" in committed_log_text, "committed log must record exit_code: 0")
+    expect("SELFTEST PASS" in committed_log_text, "committed log must contain SELFTEST PASS")
+    expect("offline=true" in committed_log_text and "live_check=UNKNOWN" in committed_log_text, "committed log must mark offline=true and live_check=UNKNOWN")
+    for name in REQUIRED:
+        expected_hash = hashlib.sha256((here / name).read_bytes()).hexdigest()
+        expect(name in committed_log_text, f"committed log must name bundle file {name}")
+        expect(expected_hash in committed_log_text, f"committed log hash for {name} must match hashlib: {expected_hash} not in log")
 
 if fails:
     for f in fails:
