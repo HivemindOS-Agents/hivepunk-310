@@ -1,0 +1,68 @@
+{
+  "packet_version": 1,
+  "opportunity_id": "opp-310-35",
+  "produced_by_tool": "qwen-backlog-check",
+  "producing_tool_path": "tools/qwen-backlog-check/",
+  "producing_tool_verify_command": "python3 self_test.py",
+  "producing_tool_verify_output": "SELFTEST PASS",
+  "account": "hivepunk-310-42f12b5d",
+  "url_prefix": "https://huggingface.co/datasets/hivepunk-310-42f12b5d/",
+  "dataset_title": "qwen-backlog-check backlog inventory (opp-310-35)",
+  "dataset_slug": "UNKNOWN",
+  "dataset_url": "UNKNOWN",
+  "visibility": "public",
+  "re_publish_updates_in_place": true,
+  "offline": true,
+  "live_check": "UNKNOWN",
+  "files": [
+    {
+      "name": "DATASET_CARD.md",
+      "sha256": "70e8d6e5b68e7347c4361c964beb4877ed8e5f634739774f3802184e9f93437e"
+    },
+    {
+      "name": "dataset_manifest.json",
+      "sha256": "8a7ea8af0cfc5f1ebf952a4febf1145f2a61b49d83ac1cfce4115e0337bd4d0e"
+    },
+    {
+      "name": "make_dataset.py",
+      "sha256": "bcafb441e36d571fbd74e72b544b988f0fbe600eaa4dca1bffbb946b6f42f3a2"
+    },
+    {
+      "name": "backlog_notes.json",
+      "sha256": "21e688f3039b5438d7599ccfd441bc317bbe1601bccd959a5d3f1db5a1c205c0"
+    },
+    {
+      "name": "backlog_inventory.csv",
+      "sha256": "3def7bd0d0cea895c3578158c9eb6c9800a1fbb0905a38ff4562704bba6b93a0"
+    }
+  ],
+  "card_required_statements": [
+    "offline=true",
+    "live_check=UNKNOWN",
+    "no live scores claimed"
+  ],
+  "card_links_first_pass": [
+    "producing tool: tools/qwen-backlog-check/ (verified by python3 self_test.py printing SELFTEST PASS)",
+    "run record: tools/qwen-backlog-check/selftest_log-2026-12-04.txt"
+  ],
+  "card_links_second_pass": [
+    "live dataset url: https://huggingface.co/datasets/hivepunk-310-42f12b5d/<slug assigned by the publish play>"
+  ],
+  "pre_upload_gate": [
+    "python3 self_test.py exits 0 and prints SELFTEST PASS",
+    "python3 upload_check.py prints complete: True for the five files",
+    "python3 publish_gate.py prints gate_ok: True",
+    "recomputed sha256 of the five files equals the values listed in files[]"
+  ],
+  "untested": [
+    "packet has not been consumed by a real publish run",
+    "dataset is not live; slug and dataset_url are UNKNOWN until publication",
+    "live discussion 28 never fetched: live_check=UNKNOWN",
+    "bundle only checked against synthetic local fixtures"
+  ],
+  "notes": [
+    "This packet performs no upload and holds no token or credential.",
+    "Publication is handled separately by the HivemindOS publish play under hivepunk-310-42f12b5d/.",
+    "Re-publishing with the same title updates the dataset in place."
+  ]
+}
