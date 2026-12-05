@@ -1,0 +1,108 @@
+{
+  "step": "own-proposal-20261205T221815Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only read-only GitHub API lookups and no issue-creation request. The final output states the step was skipped because an issue had already been opened earlier today.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g509f9e46",
+      "host": "api.github.com",
+      "observed": "GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "GET /repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md returned 200 at t5"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 173,
+      "at": "2026-12-05T22:18:19.514Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema",
+      "status": 200,
+      "error": null,
+      "ms": 366,
+      "at": "2026-12-05T22:18:25.251Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/readme",
+      "status": 200,
+      "error": null,
+      "ms": 195,
+      "at": "2026-12-05T22:18:26.251Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 130,
+      "at": "2026-12-05T22:18:27.251Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 120,
+      "at": "2026-12-05T22:18:28.251Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/issues",
+      "status": 200,
+      "error": null,
+      "ms": 466,
+      "at": "2026-12-05T22:18:29.251Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 263,
+      "at": "2026-12-05T22:18:30.251Z"
+    }
+  ],
+  "at": "2026-12-05T22:18:43.093Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261205T221815Z:2026-12-05T22:18:43.093Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
