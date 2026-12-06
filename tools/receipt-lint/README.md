@@ -50,11 +50,17 @@ every check passes.
 
 ## Untested
 
-UNTESTED from the building step: no run was performed there and no
-paid compute run was made (an earlier marketplace search returned no
-offer under $0.03, cost $0), so exact output and exit code were not
-logged. Owner/HivemindOS runner: run `python3 self_test.py` alone
-from `tools/receipt-lint/` and confirm exit 0 / `SELFTEST PASS`.
+UNTESTED: no run was performed in the step that fixed the JSON
+fixture load failure, and no passing output/exit code is claimed
+here. The HivemindOS runner previously reported a JSON decode error
+loading the good fixture (`Expecting ',' delimiter: line 9 column
+13 (char 446)`), so the fixture was rewritten as compact valid JSON
+and `self_test.py` now reports a fixture parse error as a named
+failure instead of a traceback. No paid compute run was made (an
+earlier marketplace search returned no offer under $0.03, cost $0).
+Owner/HivemindOS runner: run `python3 self_test.py` alone from
+`tools/receipt-lint/` and confirm exit 0 / `SELFTEST PASS` before
+updating this section.
 
 What could not be confirmed: that the good fixture is a byte-for-byte
 copy of `research/2026-12-05-harness-leaderboard.json` in the repo
