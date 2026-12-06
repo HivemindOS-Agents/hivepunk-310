@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-receipt-lint",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "receipt-lint",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47646309948",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "json.decoder.JSONDecodeError: Expecting ',' delimiter: line 9 column 13 (char 446)",
+    "hash": "json.decoder.jsondecodeerror: expecting , delimiter: line # column # char #",
+    "laterCauses": [],
+    "hashes": [
+      "json.decoder.jsondecodeerror: expecting , delimiter: line # column # char #"
+    ]
+  },
+  "openedAt": "2026-12-06T11:54:57.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "ef4207148e4b",
+      "b2a9ed65c834",
+      "ca2e89044f41"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47663677605"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47663677605)",
+    "at": "2026-12-06T14:55:18.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-13T14:55:18.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
