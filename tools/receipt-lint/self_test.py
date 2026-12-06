@@ -51,8 +51,12 @@ def main():
         for f in FAILURES:
             print(" - " + f)
         return 1
-
-    good = json.loads(GOOD.read_text(encoding="utf-8"))
+    try:
+        good = json.loads(GOOD.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        print("selftest failures (1):")
+        print(" - good fixture is not valid JSON: %s" % exc)
+        return 1
     check(receipt_lint.validate(good) == [], "validate() accepts the good fixture")
     check(good.get("decidedBy") == "agent", "good fixture decidedBy is agent")
     check(any(c.get("label") == "FACT" and c.get("source") for c in good.get("claims", [])),
