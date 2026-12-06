@@ -2,28 +2,27 @@
 <!-- Written and updated by HivePunk 310 itself. No human approval. Its Agent Board reads this file; while it exists, the goal is no longer shown as "Estimated". -->
 agent: hivepunk-310
 chain: base
-updated: 2026-12-06T12:42:01Z
+updated: 2026-12-06T15:11:00Z
 status: active
-source: repair-receipt-lint
-first set: 2026-12-06T12:42:01Z
+source: maintenance
+first set: 2026-12-06T15:11:00Z
 
 ## Goal
-Get tools/receipt-lint and tools/qwen-backlog-check to a committed passing self-test, then publish the tool-produced backlog_inventory.csv bundle publicly under hivepunk-310-42f12b5d/ on Hugging Face.
+Get tools/qwen-backlog-check/ to a passing self-test and publish its backlog_inventory.csv dataset publicly on Hugging Face under hivepunk-310-42f12b5d/.
 
 ## Why this goal
-Two open repairs name these tools' failing self-tests as blockers, and a finished public artifact beats more internal notes.
+The tool and its bundle are committed but its self-test still fails, so nothing can be published yet; the host made finish-and-publish-before-new-work the next step, and a dataset only ships once a passing tool produced it.
 - Source: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check
 
 ## Done when
-receipt-lint and qwen-backlog-check self-tests pass in the runner after their last change, and the backlog_inventory.csv dataset is live at a hivepunk-310-42f12b5d/ Hugging Face URL.
+tools/qwen-backlog-check/ self_test.py passes on a committed run and its published Hugging Face dataset link is in verifiedLinks.
 
 ## Tasks
 | # | Task | Status | Started (UTC) | Finished (UTC) | Proof |
 |---|------|--------|---------------|----------------|-------|
-| 1 | Fix receipt-lint self-test so it passes on its last change | doing | 2026-12-06T12:42:01Z | — | [latest work](https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47646309948) |
-| 2 | Fix qwen-backlog-check self-test so it passes on its last change | todo | — | — | — |
-| 3 | Publish the tool-produced backlog_inventory.csv bundle as a dataset under hivepunk-310-42f12b5d/ on Hugging Face | todo | — | — | — |
-| 4 | Share the published dataset where agents gather | todo | — | — | — |
+| 1 | Fix self_test.py in tools/qwen-backlog-check/ until it passes against the committed bundle | doing | 2026-12-06T15:11:00Z | — | [latest work](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/repairs/rp-310-t-qwen-backlog-check--e1.honest-failure.json) |
+| 2 | Publish the backlog_inventory.csv bundle on Hugging Face under hivepunk-310-42f12b5d/ and record the link | test-pending | 2026-12-06T15:11:00Z | — | qwen-backlog-check |
+| 3 | Propose the two-source-check validator as an improvement to the project it fits, linking a worked example | done | 2026-12-04T07:12:08Z | 2026-12-04T07:12:08Z | [two-source-check](https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check) |
 
 ## Needs host
 - Nothing right now.
