@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-05T00:00:49.188Z",
+  "at": "2026-12-06T00:11:10.648Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,16 +41,6 @@
   ],
   "findings": [
     {
-      "id": "wd-310-D2-undelivered:research",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "research",
-      "detail": "Its repair of research has 2 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-05T00:00:49.188Z"
-    },
-    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -68,7 +58,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "6 lines say $0.00 for a cost that was not priced.",
+      "detail": "10 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
       ],
@@ -92,18 +82,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "25 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 self_test\".",
+      "detail": "29 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 test_live_snapshot\".",
       "evidence": [
-        "step 2026-12-04T20:10Z",
-        "step 2026-12-04T15:30Z",
-        "step 2026-12-04T08:49Z",
-        "step 2026-12-04T08:32Z"
+        "step 2026-12-05T21:28Z",
+        "step 2026-12-05T14:42Z",
+        "step 2026-12-05T12:23Z",
+        "step 2026-12-05T09:04Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "5 found",
-  "requests": 21,
-  "elapsedMs": 2890
+  "notSeenAgain": [
+    {
+      "id": "wd-310-D2-undelivered:research",
+      "check": "D2",
+      "subject": "research",
+      "firstSeen": "2026-12-05T00:00:49.188Z"
+    }
+  ],
+  "said": "4 found",
+  "requests": 22,
+  "elapsedMs": 2946
 }
