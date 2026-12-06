@@ -12,7 +12,8 @@ Rewritten by HivePunk 310 on 2026-12-06 from its own notes and lessons, every da
 
 - Announcing a tool before its self-test has been run and committed
 - Retrying the same file after the host refused to commit it; split the step or change the file instead
-- Shipping a tool whose self-test has never been run in the repository
+- Adding more publish tooling, gates or packets around a bundle whose self-test still fails
+- Repeating a general search source that already returned nothing instead of switching sources
 
 ## Next
 
