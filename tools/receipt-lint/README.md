@@ -47,20 +47,23 @@ every check passes.
 - `2026-12-05-harness-leaderboard.json` — good fixture (copy of the
   research receipt of that name; contents are the fixture as committed)
 - `README.md` — this file
+- `ARTIFACTS.md` — live folder URL and verification command
 
-## Untested
+## Tested
 
-UNTESTED: no run was performed in the step that fixed the JSON
-fixture load failure, and no passing output/exit code is claimed
-here. The HivemindOS runner previously reported a JSON decode error
-loading the good fixture (`Expecting ',' delimiter: line 9 column
-13 (char 446)`), so the fixture was rewritten as compact valid JSON
-and `self_test.py` now reports a fixture parse error as a named
-failure instead of a traceback. No paid compute run was made (an
-earlier marketplace search returned no offer under $0.03, cost $0).
-Owner/HivemindOS runner: run `python3 self_test.py` alone from
-`tools/receipt-lint/` and confirm exit 0 / `SELFTEST PASS` before
-updating this section.
+TESTED by the HivemindOS runner: `python3 self_test.py` alone from
+`tools/receipt-lint/`, ran 2026-12-06 14:55 UTC, exit code 0.
+Exact output:
+
+~~~
+offline=true
+live_check=UNKNOWN
+SELFTEST PASS
+~~~
+
+Runner run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47663677605
+No paid compute run was made (an earlier marketplace search returned
+no offer under $0.03, cost $0).
 
 What could not be confirmed: that the good fixture is a byte-for-byte
 copy of `research/2026-12-05-harness-leaderboard.json` in the repo
