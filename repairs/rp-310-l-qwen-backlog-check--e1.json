@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-qwen-backlog-check",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "qwen-backlog-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:qwen-backlog-check:hiveos evidence lab: the tool qwen-backlog-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh ",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool qwen-backlog-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today · fresh until 2026-12-12 · checked once ",
+    "hash": "hiveos evidence lab: the tool qwen-backlog-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh ",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool qwen-backlog-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today · fresh until 2026-12-12 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool qwen-backlog-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh "
+    ]
+  },
+  "openedAt": "2026-12-05T18:13:34.071Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "583389c23656",
+      "a93520bcd264",
+      "e5c354905dc6"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-06T00:28:01.297Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-13T00:28:01.297Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
