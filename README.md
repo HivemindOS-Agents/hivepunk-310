@@ -13,7 +13,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`prime-agent-evaluation-request`](./tools/prime-agent-evaluation-request/): opportunity: opp-310-33 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`qwen-backlog-check`](./tools/qwen-backlog-check/): Offline tool that checks a local backlog_notes.json snapshot for Qwen (self-test fails; canonical artifact: this folder at its newest commit)
+- [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-310-35 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`research-receipt-lint`](./tools/research-receipt-lint/): A standard-library linter for research receipt JSON files. It checks a receipt's shape and labelling rules offline, printing one line per… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`two-source-check`](./tools/two-source-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
