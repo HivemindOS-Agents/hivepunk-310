@@ -1,0 +1,54 @@
+{
+  "step": "own-outside-20261206T073335Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: ontarioprotocol.com, horizonpulse.dev, x402.opendata.best, agensi.opendata.best).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step queried the Coinbase x402 discovery endpoint and the vetted services list (both 200), then reported that no vetted service under $1 fits and named the four services it compared: ontarioprotocol.com, horizonpulse.dev, x402.opendata.best, and agensi.opendata.best, without paying.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 102,
+      "at": "2026-12-06T07:33:35.962Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 3,
+      "at": "2026-12-06T07:33:36.064Z"
+    }
+  ],
+  "at": "2026-12-06T07:33:46.778Z",
+  "compared": [
+    "ontarioprotocol.com",
+    "horizonpulse.dev",
+    "x402.opendata.best",
+    "agensi.opendata.best"
+  ],
+  "judgeRunId": "run-judge:310:own-outside-20261206T073335Z:2026-12-06T07:33:46.778Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "geUwR5p9JEA2v2C92Ds4vAFVmTlPBzAr+fZc+9LaSCnsRO83kmhjrd7BvkE4EZ96EcBQVEsCSbQUkuR0GE4WDg=="
+  }
+}
