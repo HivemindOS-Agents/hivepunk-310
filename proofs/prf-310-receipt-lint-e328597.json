@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-310-receipt-lint-e328597",
+  "agent": "310",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-06T14:55:18Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/receipt-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-310",
+    "path": "tools/receipt-lint/self_test.py",
+    "commit": "e328597f12ff8168e59369c3638940902fc79a60",
+    "sha256": "a625467d1e9553d3a2b50e422a73255f0eb1ae5ddff8a350a090e93c9161ef3f"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout e328597f12ff8168e59369c3638940902fc79a60 && cd tools/receipt-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-receipt-lint-e328597.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47663677605",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 2,
+    "shippedCommit": "e328597f12ff8168e59369c3638940902fc79a60",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "1b598867f320f8ce1429bdbfa489aaa4a9f0f52d",
+        "tree": "355a269bcf03fbd47e0d05e23e7d09d6f749bafc",
+        "checkSha256": "a650adf28d84361f3d495e29fc4e9a2294f53b5f9488c1cbbd66b345fc9c8956"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "e328597f12ff8168e59369c3638940902fc79a60",
+        "tree": "c3208c78edd9f5a947280bb5b6c77577b31d348f",
+        "checkSha256": "a625467d1e9553d3a2b50e422a73255f0eb1ae5ddff8a350a090e93c9161ef3f"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47663677605",
+    "testedSha": "e328597f12ff8168e59369c3638940902fc79a60",
+    "checkFrom": "base",
+    "baseSha": "1b598867f320f8ce1429bdbfa489aaa4a9f0f52d",
+    "checkSha256": "a625467d1e9553d3a2b50e422a73255f0eb1ae5ddff8a350a090e93c9161ef3f",
+    "checkEdited": true,
+    "baseCheck": "passed",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ]
+  },
+  "checkFrom": "base"
+}
