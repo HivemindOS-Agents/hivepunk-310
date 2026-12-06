@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-06T00:28:01Z",
+  "written_at": "2026-12-06T06:28:15Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,10 +33,10 @@
     },
     {
       "id": "qwen-backlog-check",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/qwen-backlog-check/self_test.py",
-      "bundle": "proofs/prf-310-qwen-backlog-check-bf92048.json",
-      "commit": "bf92048ffa4a9f212ae820bf49fd5665f9222cda"
+      "bundle": "proofs/prf-310-qwen-backlog-check-a3653b4.json",
+      "commit": "a3653b445ceae8ead415e5f604b055b5dbdb6795"
     },
     {
       "id": "research-receipt-lint",
