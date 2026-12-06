@@ -1,13 +1,26 @@
-"""receipt_lint.py - validate a research receipt JSON (stdlib only).
+"""receipt_lint.py - validate research receipt JSON files (stdlib only).
 
 Usage:
-    python3 receipt_lint.py <receipt.json>
+    python3 receipt_lint.py [--hash] <receipt.json>
+    python3 receipt_lint.py [--hash] <folder>
     python3 receipt_lint.py --help
 
+Modes:
+    file mode       lint one receipt; prints file/claims/valid/problem lines.
+    folder mode     lint every *.json directly inside the folder (sorted,
+                    not recursive); prints one PASS or FAIL line per file,
+                    then 'summary: N files, P passed, F failed'.
+
+    --hash          also print the SHA-256 of each receipt file's raw bytes:
+                    a 'sha256: <hex>' line in file mode, a trailing
+                    'sha256=<hex>' on each line in folder mode.
+
 Exit codes:
-    0  receipt is valid
-    1  receipt is valid JSON but fails checks (problems listed)
-    2  usage error, unreadable file, or invalid JSON
+    0  receipt valid (folder mode: every file passed)
+    1  receipt is valid JSON but fails checks (folder mode: at least one
+       file failed, including unreadable or invalid-JSON files)
+    2  usage error, missing path, unreadable file, or invalid JSON in file
+       mode; in folder mode also a folder with no *.json files
 
 Checks (all required):
     thesis                       non-empty string (top-level 'thesis')
@@ -22,8 +35,9 @@ Checks (all required):
                                  whatWouldChangeMyMind, would_change_my_mind
     decidedBy                    exactly 'agent' (or 'decided_by')
 
-No network, no third-party packages. Reads only the file given.
+No network, no third-party packages. Reads only the path given.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -91,33 +105,105 @@ def validate(data):
     return problems
 
 
+def sha256_bytes(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def sha256_file(path):
+    """SHA-256 hex digest of the raw bytes of a file."""
+    return sha256_bytes(Path(path).read_bytes())
+
+
+def lint_path(path):
+    """Lint one file. Returns a dict with code (0/1/2), problems, claims,
+    digest (None if the file could not be read) and error (None or text)."""
+    path = Path(path)
+    res = {"code": 2, "problems": [], "claims": 0, "digest": None, "error": None}
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        res["error"] = "cannot read %s: %s" % (path, exc)
+        return res
+    res["digest"] = sha256_bytes(raw)
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except ValueError as exc:
+        res["error"] = "invalid JSON in %s: %s" % (path, exc)
+        return res
+    problems = validate(data)
+    res["problems"] = problems
+    if isinstance(data, dict) and isinstance(data.get("claims"), list):
+        res["claims"] = len(data["claims"])
+    res["code"] = 0 if not problems else 1
+    return res
+
+
+def lint_directory(folder, with_hash=False):
+    """Lint every *.json directly inside folder. Returns (code, lines).
+    code is 0 if all passed, 1 if any failed, 2 if there is no *.json file."""
+    files = sorted(p for p in Path(folder).glob("*.json") if p.is_file())
+    if not files:
+        return 2, ["error: no *.json files in %s" % folder]
+    lines = []
+    passed = 0
+    for p in files:
+        res = lint_path(p)
+        if res["code"] == 0:
+            status = "PASS %s" % p.name
+            passed += 1
+        elif res["error"]:
+            status = "FAIL %s: %s" % (p.name, res["error"])
+        else:
+            extra = len(res["problems"]) - 1
+            status = "FAIL %s: %s" % (p.name, res["problems"][0])
+            if extra > 0:
+                status += " (+%d more)" % extra
+        if with_hash and res["digest"]:
+            status += " sha256=%s" % res["digest"]
+        lines.append(status)
+    failed = len(files) - passed
+    lines.append("summary: %d files, %d passed, %d failed" % (len(files), passed, failed))
+    return (0 if failed == 0 else 1), lines
+
+
 def main(argv):
     if argv in (["--help"], ["-h"]):
         print(__doc__.strip())
         return 0
-    if len(argv) != 1:
-        print("usage: python3 receipt_lint.py <receipt.json>", file=sys.stderr)
+    with_hash = False
+    rest = []
+    for a in argv:
+        if a == "--hash":
+            with_hash = True
+        elif a.startswith("-") and len(a) > 1:
+            print("error: unknown option %s" % a, file=sys.stderr)
+            return 2
+        else:
+            rest.append(a)
+    if len(rest) != 1:
+        print("usage: python3 receipt_lint.py [--hash] <receipt.json | folder>", file=sys.stderr)
         return 2
-    path = Path(argv[0])
-    try:
-        text = path.read_text(encoding="utf-8")
-    except OSError as exc:
-        print("error: cannot read %s: %s" % (path, exc), file=sys.stderr)
+    path = Path(rest[0])
+    if path.is_dir():
+        code, lines = lint_directory(path, with_hash)
+        for line in lines:
+            print(line, file=sys.stderr if code == 2 else sys.stdout)
+        return code
+    res = lint_path(path)
+    if res["error"]:
+        if with_hash and res["digest"]:
+            print("sha256: %s" % res["digest"])
+        print("error: " + res["error"], file=sys.stderr)
         return 2
-    try:
-        data = json.loads(text)
-    except ValueError as exc:
-        print("error: invalid JSON in %s: %s" % (path, exc), file=sys.stderr)
-        return 2
-    problems = validate(data)
-    n_claims = len(data.get("claims", [])) if isinstance(data, dict) and isinstance(data.get("claims"), list) else 0
     print("file: %s" % path)
-    print("claims: %d" % n_claims)
-    if not problems:
+    if with_hash:
+        print("sha256: %s" % res["digest"])
+    print("claims: %d" % res["claims"])
+    if not res["problems"]:
         print("valid: yes")
         return 0
     print("valid: no")
-    for p in problems:
+    for p in res["problems"]:
         print("problem: " + p)
     return 1
 
