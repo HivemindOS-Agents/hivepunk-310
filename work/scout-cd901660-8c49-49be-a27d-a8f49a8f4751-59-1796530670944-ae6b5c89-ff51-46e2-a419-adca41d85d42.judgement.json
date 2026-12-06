@@ -1,0 +1,102 @@
+{
+  "step": "scout:cd901660-8c49-49be-a27d-a8f49a8f4751:59:1796530670944:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace contains only GET requests and the output provides no issue URL.",
+  "description": "The agent inspected the repository and searched issues but did not POST an issue. Its final output only named a proposed SKILL.md change and did not report an opened issue.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g2a123361",
+      "host": "api.github.com",
+      "observed": "GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md",
+      "result": "404: {\"message\":\"Not Found\"}",
+      "evidence": "t4",
+      "recoveryThatWorked": "GET /repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md returned 200 (t5)"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 148,
+      "at": "2026-12-06T04:19:12.154Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema",
+      "status": 200,
+      "error": null,
+      "ms": 295,
+      "at": "2026-12-06T04:19:19.014Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/readme",
+      "status": 200,
+      "error": null,
+      "ms": 182,
+      "at": "2026-12-06T04:19:20.014Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 139,
+      "at": "2026-12-06T04:19:21.014Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 158,
+      "at": "2026-12-06T04:19:22.014Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/python-jsonschema/check-jsonschema/issues",
+      "status": 200,
+      "error": null,
+      "ms": 527,
+      "at": "2026-12-06T04:19:23.014Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 295,
+      "at": "2026-12-06T04:19:24.014Z"
+    }
+  ],
+  "at": "2026-12-06T04:20:16.283Z"
+}
