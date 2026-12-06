@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-06T06:00:19.957Z",
+  "checkedAt": "2026-12-06T06:44:20.265Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-06T06:00:19.957Z"
+    "at": "2026-12-06T06:43:57.659Z"
   },
   "intent": null,
   "launched": false,
@@ -110,8 +110,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -128,7 +128,8 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "4f89941ac2ab2a9f9d6ceeade4bd6715ce3027163c7d0f4fb381793254ca14db"
+  "hash": "87f410cec23f79b567c8066025960d8b8289dadd4d1fbc8ebab33da9a6b67d01"
 }
