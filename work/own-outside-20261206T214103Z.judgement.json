@@ -1,0 +1,133 @@
+{
+  "step": "own-outside-20261206T214103Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": "The paid service request returned 422 and no Hugging Face dataset details were reported in the output.",
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched vetted x402 services and attempted the opendata.best Hugging Face search, but the final request failed with an unknown-parameter error and the output contains no dataset existence, files, license, or card text.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "ge6a041c1",
+      "host": "x402.opendata.best",
+      "observed": "POST /s/huggingface-co/v1/search",
+      "result": "422: unknown parameter type for /search",
+      "evidence": "t10"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "off-play-reason": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 901,
+      "at": "2026-12-06T21:41:03.592Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 11,
+      "at": "2026-12-06T21:41:04.494Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 272,
+      "at": "2026-12-06T21:41:08.990Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "x402.opendata.best",
+      "path": "/s/huggingface-co/v1/search",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"Payment required to execute this request.\",\"resource\":{\"url\":\"https://x402.opendata.best/s/huggingface-co/v1/search\",\"description\":\"Hugging Face Models Datasets and Spaces Da",
+      "ms": 322,
+      "at": "2026-12-06T21:41:09.275Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 211,
+      "at": "2026-12-06T21:41:09.597Z"
+    },
+    {
+      "id": "t6",
+      "method": "POST",
+      "host": "tolca.tonbot.ca",
+      "path": "/v1/payment-check",
+      "status": 402,
+      "error": "{}",
+      "ms": 103,
+      "at": "2026-12-06T21:41:09.808Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 90,
+      "at": "2026-12-06T21:41:16.267Z"
+    },
+    {
+      "id": "t8",
+      "method": "POST",
+      "host": "tolca.tonbot.ca",
+      "path": "/v1/payment-check",
+      "status": 200,
+      "error": null,
+      "ms": 859,
+      "at": "2026-12-06T21:41:16.357Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 103,
+      "at": "2026-12-06T21:41:17.216Z"
+    },
+    {
+      "id": "t10",
+      "method": "POST",
+      "host": "x402.opendata.best",
+      "path": "/s/huggingface-co/v1/search",
+      "status": 422,
+      "error": "{\"error\":{\"code\":\"unknown_parameter\",\"message\":\"Unknown parameter(s) for /search: type. Allowed: author, commitSha, datasetConfig, datasetLength, datasetOffset, datasetSplit, detailUrls, enrichDetails",
+      "ms": 55,
+      "at": "2026-12-06T21:41:17.320Z"
+    }
+  ],
+  "at": "2026-12-06T21:41:29.085Z"
+}
