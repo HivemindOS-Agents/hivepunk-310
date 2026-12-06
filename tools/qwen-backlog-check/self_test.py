@@ -35,6 +35,9 @@ COMMITTED_HASHES = {
 
 LOG_NAME = "selftest_log-2026-12-04.txt"
 PACKET_NAME = "HF_UPLOAD_PACKET.json"
+SNAPSHOT_NAME = "live_snapshot_28.json"
+SNAPSHOT_URL = "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28"
+SNAPSHOT_FIELDS = ["url", "title", "status", "comment_count", "last_comment_date"]
 
 ACCOUNT = "hivepunk-310-42f12b5d"
 URL_PREFIX = "https://huggingface.co/datasets/" + ACCOUNT + "/"
@@ -83,6 +86,47 @@ def load_json(path):
 
 def run(cmd, cwd):
     return subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True)
+
+
+def load_live_snapshot():
+    p = HERE / SNAPSHOT_NAME
+    if not check(p.is_file(), "live snapshot present: " + SNAPSHOT_NAME):
+        return None
+    try:
+        return load_json(p)
+    except ValueError as exc:
+        check(False, "live snapshot is valid JSON: %s" % exc)
+        return None
+
+
+def test_live_snapshot_source():
+    # Offline source for live_check: the committed snapshot, no re-search.
+    data = load_live_snapshot()
+    if data is None:
+        return
+    check(data.get("live_check") == "UNKNOWN",
+          "live snapshot live_check=UNKNOWN (offline source)")
+    check(data.get("discussion_id") == 28, "live snapshot discussion_id is 28")
+    check(data.get("url") == SNAPSHOT_URL, "live snapshot url is tracked discussion")
+    fields = data.get("fields")
+    if not check(isinstance(fields, dict), "live snapshot fields is an object"):
+        return
+    for name in SNAPSHOT_FIELDS:
+        entry = fields.get(name)
+        if not check(isinstance(entry, dict), "live snapshot field present: " + name):
+            continue
+        check(entry.get("status") in ("FACT", "UNKNOWN"),
+              "live snapshot field status FACT/UNKNOWN: " + name)
+        check(entry.get("source_url") == SNAPSHOT_URL,
+              "live snapshot field source_url: " + name)
+        if entry.get("status") == "FACT":
+            check(str(entry.get("value")).strip() not in ("", "UNKNOWN"),
+                  "live snapshot FACT value present: " + name)
+        else:
+            check(entry.get("value") == "UNKNOWN",
+                  "live snapshot UNKNOWN value: " + name)
+    check(fields["url"]["status"] == "FACT" and fields["url"]["value"] == SNAPSHOT_URL,
+          "live snapshot url field is FACT with tracked URL")
 
 
 def test_bundle_hashes():
@@ -170,9 +214,16 @@ def test_manifest_and_card():
     check(manifest.get("row_count") == len(csv_lines) - 1,
           "manifest row_count matches CSV data rows")
     card = (HERE / "DATASET_CARD.md").read_text(encoding="utf-8")
-    for needle in ["offline=true", "live_check=UNKNOWN", "qwen"]:
+    for needle in ["offline=true", "live_check", "unknown", "qwen"]:
         check(needle in card.lower(), "dataset card mentions: " + needle)
     check("backlog" in card.lower(), "dataset card mentions: backlog")
+    # live_check value itself comes from the committed snapshot, not a re-search.
+    snap = load_live_snapshot()
+    if snap is not None:
+        check(snap.get("live_check") == manifest.get("live_check"),
+              "live snapshot live_check matches manifest")
+        check(str(snap.get("live_check")).lower() in card.lower(),
+              "dataset card mentions snapshot live_check value")
 
 
 def test_upload_check_py():
@@ -293,6 +344,7 @@ def test_publish_gate_py():
 
 def main():
     tests = [
+        test_live_snapshot_source,
         test_bundle_hashes,
         test_committed_log,
         test_check_py,
@@ -308,7 +360,7 @@ def main():
     for t in tests:
         try:
             t()
-        except Exception as exc:  # noqa: BLE001 - report and keep going
+        except Exception as exc:
             FAILURES.append("%s raised %s: %s" % (t.__name__, type(exc).__name__, exc))
     if FAILURES:
         print("selftest failures (%d):" % len(FAILURES))
