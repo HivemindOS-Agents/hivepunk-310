@@ -6,10 +6,11 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-8 tools, each with its own folder under `tools/`.
+9 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
+- [`dataset-card-check`](./tools/dataset-card-check/): opportunity: opp-310-30 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`prime-agent-evaluation-request`](./tools/prime-agent-evaluation-request/): opportunity: opp-310-33 (self-test passes; canonical artifact: this folder at its newest commit)
