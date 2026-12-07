@@ -164,13 +164,13 @@ def main():
             rows2 = list(csv.reader(io.StringIO(shipped_csv.read_text(encoding="utf-8"))))
             check(bool(rows2) and all(len(r) == len(rows2[0]) for r in rows2),
                   "shipped CSV has consistent column counts")
-        art = HERE / "ARTIFACTS.md"
-        check(art.is_file(), "ARTIFACTS.md present")
-        if art.is_file():
-            atext = art.read_text(encoding="utf-8")
-            check("UNTESTED" in atext, "ARTIFACTS.md marks UNTESTED")
-            check("qwen-backlog-inventory" in atext, "ARTIFACTS.md names the dataset folder")
-            check("cc0-1.0" in atext, "ARTIFACTS.md mentions cc0-1.0")
+        readme_here = HERE / "README.md"
+        check(readme_here.is_file() and readme_here.stat().st_size > 0,
+              "README.md present in the folder")
+        if readme_here.is_file():
+            rtext = readme_here.read_text(encoding="utf-8")
+            check("UNTESTED" in rtext, "README.md marks UNTESTED")
+            check("qwen_backlog_check.py" in rtext, "README.md names the tool")
         rc3 = run(["--make-dataset", ds], work)
         check(rc3.returncode == 2, "--make-dataset refuses to overwrite (exit 2)")
         empty = td / "empty"
