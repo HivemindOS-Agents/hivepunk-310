@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "310",
+  "repair": "rp-310-t-qwen-backlog-check",
+  "episode": 2,
+  "reason": "test-edit-only",
+  "closingStep": null,
+  "judgement": null,
+  "until": "the earlier failing check passes on the new code, or a check by a different owner passes",
+  "at": "2026-12-07T13:23:49.562Z"
+}
