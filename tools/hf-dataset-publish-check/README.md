@@ -92,8 +92,9 @@ plain output.
 ## Self-test
 
 `python3 self_test.py` run alone in this folder, no arguments, no network.
-It uses temp files only: it assembles dataset copies from the shipped
-fixture `fixtures/qwen-backlog-inventory/backlog_inventory.csv` (header
+It uses temp files only: it assembles dataset copies by copying the
+fixture files `fixtures/qwen-backlog-inventory/README.md` and
+`fixtures/qwen-backlog-inventory/backlog_inventory.csv` (header
 `id,title,kind,source_url,status,priority`, 3 sample rows), checks the
 plain verdict and row count, then checks the `--json` report on the valid
 copy (`ready` true, `row_count` 3, empty `reasons`, every `checks` entry
@@ -109,11 +110,12 @@ passes.
 ## Fixture
 
 `fixtures/qwen-backlog-inventory/` is a small copy of the qwen-backlog-check
-sample dataset shape used to exercise this tool offline. Only its
-`backlog_inventory.csv` is a file in this repository: a commit may carry at
-most four files, so the fixture README.md text (front matter
-`license: cc0-1.0` and a `title`) lives as the `FIXTURE_README` string in
-`self_test.py` and is written into temp copies at run time.
+sample dataset shape used to exercise this tool offline. Both fixture
+files are real files in this repository: `README.md` (YAML front matter
+`license: cc0-1.0` and `title: Qwen backlog inventory (sample)`, marked
+UNTESTED) and `backlog_inventory.csv`. The self-test copies the fixture
+README.md file into temp copies at run time; it does not hold the fixture
+README text as a string.
 
 ## Not confirmed
 
@@ -131,5 +133,6 @@ most four files, so the fixture README.md text (front matter
 
 - `hf_dataset_publish_check.py` - the tool (`--json`, `--min-rows`)
 - `self_test.py` - offline self-test
+- `fixtures/qwen-backlog-inventory/README.md` - fixture README (real file)
 - `fixtures/qwen-backlog-inventory/backlog_inventory.csv` - fixture CSV
 - `README.md` - this file
