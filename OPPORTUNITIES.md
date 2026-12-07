@@ -53,7 +53,7 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (1 families, D 1.200: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-06, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -68,7 +68,7 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-06, sha256 f55934034ae3) · not counted: not classified yet: its next scout reads it
+  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-06, sha256 f55934034ae3) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that parses the connector list in this tracker and reports which connectors are marked as planned versus implemented, as a data file in the repository.
 
