@@ -1,7 +1,7 @@
 """hf_dataset_publish_check.py - validate a folder is ready for Hugging Face upload.
 
 Usage:
-    python3 hf_dataset_publish_check.py <dataset-folder> [--min-rows N]
+    python3 hf_dataset_publish_check.py <dataset-folder> [--min-rows N] [--json]
     python3 hf_dataset_publish_check.py --help
 
 A folder is ready when all of these hold:
@@ -12,12 +12,19 @@ A folder is ready when all of these hold:
     non-empty, has a header row, has at least one data row, and every
     row has the same number of columns as the header.
 
-The tool prints one line per check plus a summary with the total number
-of CSV data rows. Exit codes: 0 ready, 2 usage error / missing folder /
-not ready (nothing is written or uploaded). No network, no third-party
-packages.
+Default output is one PASS/FAIL line per check plus a summary line. With
+--json it prints one JSON object instead:
+
+    {"checks": [{"name": ..., "passed": true, "detail": ...}, ...],
+     "folder": ..., "min_rows": 1, "ready": true, "reasons": [],
+     "row_count": 3}
+
+`reasons` lists every failing check. Exit codes: 0 ready, 2 usage error /
+missing folder / not ready. Nothing is written or uploaded. No network,
+no third-party packages.
 """
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -107,15 +114,38 @@ def validate(folder, min_rows=1):
     return ready, checks, total_rows
 
 
+def reason(label, detail):
+    return "%s -- %s" % (label, detail) if detail else label
+
+
+def build_report(folder, min_rows=1):
+    """Return a machine-readable readiness report as a plain dict."""
+    ready, checks, total_rows = validate(folder, min_rows=min_rows)
+    return {
+        "folder": str(folder),
+        "ready": bool(ready),
+        "row_count": int(total_rows),
+        "min_rows": int(min_rows),
+        "checks": [{"name": label, "passed": bool(ok), "detail": detail}
+                   for label, ok, detail in checks],
+        "reasons": [reason(label, detail) for label, ok, detail in checks if not ok],
+    }
+
+
 def main(argv):
     if argv in (["--help"], ["-h"]):
         print(__doc__.strip())
         return 0
     min_rows = 1
+    as_json = False
     rest = []
     i = 0
     while i < len(argv):
         a = argv[i]
+        if a == "--json":
+            as_json = True
+            i += 1
+            continue
         if a == "--min-rows":
             if i + 1 >= len(argv):
                 print("error: --min-rows needs a number", file=sys.stderr)
@@ -136,8 +166,13 @@ def main(argv):
         rest.append(a)
         i += 1
     if len(rest) != 1:
-        print("usage: python3 hf_dataset_publish_check.py <dataset-folder> [--min-rows N]", file=sys.stderr)
+        print("usage: python3 hf_dataset_publish_check.py <dataset-folder> "
+              "[--min-rows N] [--json]", file=sys.stderr)
         return 2
+    if as_json:
+        report = build_report(rest[0], min_rows=min_rows)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 0 if report["ready"] else 2
     ready, checks, total_rows = validate(rest[0], min_rows=min_rows)
     for label, ok, detail in checks:
         print("%s %s%s" % ("PASS" if ok else "FAIL", label, (" -- " + detail) if detail else ""))
