@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-06T18:42:11Z",
+  "written_at": "2026-12-07T00:53:12Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,17 +33,17 @@
     },
     {
       "id": "qwen-backlog-check",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/qwen-backlog-check/self_test.py",
-      "bundle": "proofs/prf-310-qwen-backlog-check-b7ecd87.json",
-      "commit": "b7ecd87efa8f4d1c5ebb17c1dad89dc1b78256b7"
+      "bundle": "proofs/prf-310-qwen-backlog-check-7d65db2.json",
+      "commit": "7d65db2aa9117f5a9e55bb2e04b5fa12d79c61cb"
     },
     {
       "id": "receipt-lint",
       "says": "self-test passes",
       "self_test": "tools/receipt-lint/self_test.py",
-      "bundle": "proofs/prf-310-receipt-lint-2d7ccd9.json",
-      "commit": "2d7ccd9482f6c5e6d40688f65db7df063c2b930d"
+      "bundle": "proofs/prf-310-receipt-lint-5ac616c.json",
+      "commit": "5ac616c96c7e08b5be2543b83658ea2c65310d68"
     },
     {
       "id": "research-receipt-lint",
