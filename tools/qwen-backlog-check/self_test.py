@@ -139,7 +139,6 @@ def main():
             check(len(rows) == 4 and all(x["status"] == "sample" for x in rows),
                   "dataset CSV holds 4 sample rows")
             check([x["id"] for x in rows] == sorted(x["id"] for x in rows), "dataset CSV sorted by id")
-        # Shipped dataset artifact must match a fresh --make-dataset exactly
         shipped_readme = DATASET / "README.md"
         shipped_csv = DATASET / "backlog_inventory.csv"
         check(shipped_readme.is_file() and shipped_readme.stat().st_size > 0,
@@ -159,7 +158,6 @@ def main():
         if shipped_csv.is_file():
             raw = shipped_csv.read_text(encoding="utf-8").splitlines()
             check(bool(raw) and raw[0] == ",".join(qbc.COLUMNS), "shipped CSV header line")
-            # consistent column counts via csv module (dataset-card-check rule)
             import io
             rows2 = list(csv.reader(io.StringIO(shipped_csv.read_text(encoding="utf-8"))))
             check(bool(rows2) and all(len(r) == len(rows2[0]) for r in rows2),
