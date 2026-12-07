@@ -4,10 +4,6 @@ Run with no arguments and no network from this folder:
     python3 self_test.py
 
 Exits 0 and prints SELFTEST PASS only when every check passes.
-
-The fixture folder ships only its CSV, because a commit may carry at most
-four files (tool, self-test, README, fixture CSV). The fixture README.md
-text is kept here as FIXTURE_README and written into temp copies.
 """
 import json
 import subprocess
@@ -19,16 +15,7 @@ HERE = Path(__file__).resolve().parent
 TOOL = HERE / "hf_dataset_publish_check.py"
 FIXTURE_DIR = HERE / "fixtures" / "qwen-backlog-inventory"
 FIXTURE_CSV = FIXTURE_DIR / "backlog_inventory.csv"
-
-FIXTURE_README = (
-    "---\n"
-    "license: cc0-1.0\n"
-    "title: Qwen backlog inventory (sample)\n"
-    "---\n\n"
-    "# Qwen backlog inventory (sample)\n\n"
-    "Sample rows only; not a claim about any live backlog.\n"
-    "Status: UNTESTED (fixture copy).\n"
-)
+FIXTURE_README_FILE = FIXTURE_DIR / "README.md"
 
 FAILURES = []
 
@@ -43,8 +30,10 @@ def run(args):
                           capture_output=True, text=True)
 
 
-def make_fixture(folder, readme=FIXTURE_README, csv_text=None, with_csv=True):
+def make_fixture(folder, readme="__fixture__", csv_text=None, with_csv=True):
     folder.mkdir(parents=True, exist_ok=True)
+    if readme == "__fixture__":
+        readme = FIXTURE_README_FILE.read_text(encoding="utf-8") if FIXTURE_README_FILE.is_file() else None
     if readme is not None:
         (folder / "README.md").write_text(readme, encoding="utf-8")
     if with_csv:
@@ -67,6 +56,14 @@ def main():
         check("--json" in rtext, "README.md documents --json")
     check(FIXTURE_CSV.is_file() and FIXTURE_CSV.stat().st_size > 0,
           "fixtures/qwen-backlog-inventory/backlog_inventory.csv present and non-empty")
+    check(FIXTURE_README_FILE.is_file() and FIXTURE_README_FILE.stat().st_size > 0,
+          "fixtures/qwen-backlog-inventory/README.md present as a real file and non-empty")
+    if FIXTURE_README_FILE.is_file():
+        ftext = FIXTURE_README_FILE.read_text(encoding="utf-8")
+        fm = hfc.parse_front_matter(ftext)
+        check(fm == {"license": "cc0-1.0", "title": "Qwen backlog inventory (sample)"},
+              "fixture README front matter is license cc0-1.0 with title (got %r)" % (fm,))
+        check("UNTESTED" in ftext, "fixture README.md marks UNTESTED")
 
     # Front matter parsing.
     check(hfc.parse_front_matter("---\nlicense: cc0-1.0\ntitle: T\n---\nbody") ==
@@ -87,6 +84,8 @@ def main():
         check(ready, "valid dataset is ready (checks: %r)" % (checks,))
         check(rows == 3, "valid dataset row count is 3 (got %r)" % rows)
         check(all(c[1] for c in checks), "valid dataset: every check passes")
+        check((good / "README.md").read_text(encoding="utf-8") == FIXTURE_README_FILE.read_text(encoding="utf-8"),
+              "temp valid copy README.md is a copy of the fixture README.md file")
 
         rep = hfc.build_report(good)
         check(set(rep) == {"folder", "ready", "row_count", "min_rows", "checks", "reasons"},
