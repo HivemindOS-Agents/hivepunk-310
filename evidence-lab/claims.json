@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-07T13:07:41Z",
+  "written_at": "2026-12-07T19:22:42Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -25,6 +25,13 @@
       "commit": "7803138f9967e9a778fdc52bbf353813381f5872"
     },
     {
+      "id": "hf-dataset-publish-check",
+      "says": "self-test passes",
+      "self_test": "tools/hf-dataset-publish-check/self_test.py",
+      "bundle": "proofs/prf-310-hf-dataset-publish-check-4a64b53.json",
+      "commit": "4a64b53953357aaa797fceb5b6ec46f1aed43f2b"
+    },
+    {
       "id": "hf-unanswered-discussions",
       "says": "self-test passes",
       "self_test": "tools/hf-unanswered-discussions/self_test.py",
@@ -40,10 +47,10 @@
     },
     {
       "id": "qwen-backlog-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/qwen-backlog-check/self_test.py",
-      "bundle": "proofs/prf-310-qwen-backlog-check-3ee6c5e.json",
-      "commit": "3ee6c5e3126a3027acdeb9024acaf6e4a03053b4"
+      "bundle": "proofs/prf-310-qwen-backlog-check-8d2001c.json",
+      "commit": "8d2001cd1f7c5357a704d5815a5af63b1acf1f34"
     },
     {
       "id": "receipt-index",
