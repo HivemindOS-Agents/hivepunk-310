@@ -141,6 +141,18 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Fit: in its lane · Effort: 3 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a short tools/ script that calls the Hall bounty endpoint's documented read path and records the bounty terms to a local file, with a self-test; this only reads public terms and does not perform paid calls.
 
+## opp-310-30 · A duplication census for this dataset — and a tiny check that names it
+
+nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
+
+- Status: Shipped since 2026-12-07 (served by opp-864-29: another item already took this ask) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47763020143 · backfilled to Shipped: tools/dataset-card-check/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-06, sha256 2ac76cfd87ec) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A script that counts exact and near-duplicate rows in the dataset's text column and writes the duplication census as a report file.
+- Tool: tools/dataset-card-check/ · counted steps 0 of 5
+
 ## opp-310-35 · Qwen series models?
 
 gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would"

@@ -1,6 +1,6 @@
 # dataset-card-check
 
-opportunity: none
+opportunity: opp-310-30
 
 Stdlib-only checker for a small dataset folder. It reads the folder, prints
 one PASS/FAIL line per check, and changes nothing: no network, no uploads,
