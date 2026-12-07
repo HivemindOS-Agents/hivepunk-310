@@ -15,6 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TOOL = HERE / "qwen_backlog_check.py"
+DATASET = HERE / "datasets" / "qwen-backlog-inventory"
 
 FAILURES = []
 
@@ -35,6 +36,20 @@ def read_csv(path):
         return r.fieldnames, list(r)
 
 
+def front_matter(text):
+    lines = text.splitlines()
+    if not lines or lines[0] != "---":
+        return None
+    data = {}
+    for line in lines[1:]:
+        if line == "---":
+            return data
+        if ":" in line:
+            k, v = line.split(":", 1)
+            data[k.strip()] = v.strip().strip('"').strip("'")
+    return None
+
+
 def main():
     sys.path.insert(0, str(HERE))
     import qwen_backlog_check as qbc
@@ -43,7 +58,6 @@ def main():
     check(HERE.joinpath("README.md").is_file(), "README.md present")
     check(HERE.joinpath("sample_backlog.csv").is_file(), "sample_backlog.csv present")
 
-    # normalise() directly
     check(qbc.normalise({"id": " x ", "name": " T "}) ==
           {"id": "x", "title": "T", "kind": "backlog", "source_url": "",
            "status": "open", "priority": "medium"},
@@ -81,7 +95,6 @@ def main():
         sub = src / "sub"
         sub.mkdir()
         (sub / "nested.csv").write_text("id,title\nnested,Nested\n", encoding="utf-8")
-
         work = td / "work"
         work.mkdir()
         rc = run([src], work)
@@ -105,14 +118,10 @@ def main():
                   "item-0: JSON aliases")
             check(by["item-4"]["title"] == "Fourth, with comma", "item-4: quoted comma survives")
             check(all(len(x) == 6 for x in rows), "every row has 6 columns")
-
-        # sample file shipped in this folder is usable input
         srows, n, _sk, errs = qbc.collect(HERE)
         sample_ids = {x["id"] for x in srows}
         check({"sample-001", "sample-002", "sample-003", "sample-004"} <= sample_ids,
               "shipped sample_backlog.csv parses (got %r, errs %r)" % (sample_ids, errs))
-
-        # --make-dataset: README front matter + consistent CSV
         ds = td / "dataset"
         rc2 = run(["--make-dataset", ds], work)
         check(rc2.returncode == 0, "--make-dataset exits 0 (got %d: %s)" % (rc2.returncode, rc2.stderr))
@@ -120,21 +129,50 @@ def main():
         inv = ds / "backlog_inventory.csv"
         check(readme.is_file() and inv.is_file(), "dataset folder has README.md and backlog_inventory.csv")
         if readme.is_file():
-            text = readme.read_text(encoding="utf-8")
-            lines = text.splitlines()
-            check(lines[0] == "---", "dataset README starts with ---")
-            check("license: cc0-1.0" in lines and any(l.startswith("title:") and l.split(":", 1)[1].strip() for l in lines),
-                  "dataset README front matter has license and title")
+            fm = front_matter(readme.read_text(encoding="utf-8"))
+            check(fm is not None, "dataset README front matter parses")
+            check(fm and fm.get("license") == "cc0-1.0", "dataset README license is cc0-1.0 (got %r)" % (fm,))
+            check(fm and bool(fm.get("title")), "dataset README title non-empty")
         if inv.is_file():
             fields, rows = read_csv(inv)
             check(fields == list(qbc.COLUMNS), "dataset CSV header is consistent")
             check(len(rows) == 4 and all(x["status"] == "sample" for x in rows),
                   "dataset CSV holds 4 sample rows")
             check([x["id"] for x in rows] == sorted(x["id"] for x in rows), "dataset CSV sorted by id")
+        # Shipped dataset artifact must match a fresh --make-dataset exactly
+        shipped_readme = DATASET / "README.md"
+        shipped_csv = DATASET / "backlog_inventory.csv"
+        check(shipped_readme.is_file() and shipped_readme.stat().st_size > 0,
+              "shipped datasets/qwen-backlog-inventory/README.md present and non-empty")
+        check(shipped_csv.is_file() and shipped_csv.stat().st_size > 0,
+              "shipped datasets/qwen-backlog-inventory/backlog_inventory.csv present and non-empty")
+        if shipped_readme.is_file() and readme.is_file():
+            check(shipped_readme.read_text(encoding="utf-8") == readme.read_text(encoding="utf-8"),
+                  "shipped dataset README matches --make-dataset output")
+        if shipped_csv.is_file() and inv.is_file():
+            check(shipped_csv.read_bytes() == inv.read_bytes(),
+                  "shipped dataset backlog_inventory.csv matches --make-dataset output")
+        if shipped_readme.is_file():
+            fm2 = front_matter(shipped_readme.read_text(encoding="utf-8"))
+            check(fm2 and fm2.get("license") == "cc0-1.0" and bool(fm2.get("title")),
+                  "shipped dataset README passes dataset-card-check front matter (license cc0-1.0, title)")
+        if shipped_csv.is_file():
+            raw = shipped_csv.read_text(encoding="utf-8").splitlines()
+            check(bool(raw) and raw[0] == ",".join(qbc.COLUMNS), "shipped CSV header line")
+            # consistent column counts via csv module (dataset-card-check rule)
+            import io
+            rows2 = list(csv.reader(io.StringIO(shipped_csv.read_text(encoding="utf-8"))))
+            check(bool(rows2) and all(len(r) == len(rows2[0]) for r in rows2),
+                  "shipped CSV has consistent column counts")
+        art = HERE / "ARTIFACTS.md"
+        check(art.is_file(), "ARTIFACTS.md present")
+        if art.is_file():
+            atext = art.read_text(encoding="utf-8")
+            check("UNTESTED" in atext, "ARTIFACTS.md marks UNTESTED")
+            check("qwen-backlog-inventory" in atext, "ARTIFACTS.md names the dataset folder")
+            check("cc0-1.0" in atext, "ARTIFACTS.md mentions cc0-1.0")
         rc3 = run(["--make-dataset", ds], work)
         check(rc3.returncode == 2, "--make-dataset refuses to overwrite (exit 2)")
-
-        # usage errors write no CSV
         empty = td / "empty"
         empty.mkdir()
         (empty / "only.txt").write_text("x", encoding="utf-8")
@@ -145,17 +183,12 @@ def main():
         (badonly / "bad.json").write_text("{ broken", encoding="utf-8")
         e2 = run([badonly, "-o", td / "never2.csv"], work)
         check(e2.returncode == 2 and not (td / "never2.csv").exists(), "no usable rows: exit 2, no CSV")
-        e3 = run([], work)
-        check(e3.returncode == 2, "no arguments exit 2")
-        e4 = run([td / "nope"], work)
-        check(e4.returncode == 2, "missing folder exit 2")
-        e5 = run([src, "--bogus"], work)
-        check(e5.returncode == 2, "unknown option exit 2")
-        e6 = run([src, "-o"], work)
-        check(e6.returncode == 2, "-o without a name exit 2")
+        check(run([], work).returncode == 2, "no arguments exit 2")
+        check(run([td / "nope"], work).returncode == 2, "missing folder exit 2")
+        check(run([src, "--bogus"], work).returncode == 2, "unknown option exit 2")
+        check(run([src, "-o"], work).returncode == 2, "-o without a name exit 2")
         e7 = run(["--help"], work)
         check(e7.returncode == 0 and "backlog_inventory.csv" in e7.stdout, "--help exits 0 and documents the CSV")
-
     if FAILURES:
         print("selftest failures (%d):" % len(FAILURES))
         for f in FAILURES:
