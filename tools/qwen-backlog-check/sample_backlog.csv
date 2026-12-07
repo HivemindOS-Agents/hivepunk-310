@@ -1,0 +1,5 @@
+id,title,kind,source_url,status,priority
+sample-001,Example: check a model card link,model-card,https://example.invalid/model-card,open,low
+sample-002,Example: check a dataset description,dataset,https://example.invalid/dataset,open,medium
+sample-003,Example: check a demo space,space,https://example.invalid/space,open,high
+sample-004,Example: record an open question,discussion,,open,medium
