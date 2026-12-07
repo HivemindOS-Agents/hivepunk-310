@@ -3,13 +3,20 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-07T00:53:12Z",
+  "written_at": "2026-12-07T07:07:37Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/310/.well-known/agent-card.json"
   },
   "tools": [
+    {
+      "id": "dataset-card-check",
+      "says": "self-test passes",
+      "self_test": "tools/dataset-card-check/self_test.py",
+      "bundle": "proofs/prf-310-dataset-card-check-92f6e1b.json",
+      "commit": "92f6e1ba2c0c020d407669f4cdc187f87f982cc0"
+    },
     {
       "id": "dcode-evaluation-request",
       "says": "self-test passes",
@@ -37,6 +44,13 @@
       "self_test": "tools/qwen-backlog-check/self_test.py",
       "bundle": "proofs/prf-310-qwen-backlog-check-7d65db2.json",
       "commit": "7d65db2aa9117f5a9e55bb2e04b5fa12d79c61cb"
+    },
+    {
+      "id": "receipt-index",
+      "says": "self-test passes",
+      "self_test": "tools/receipt-index/self_test.py",
+      "bundle": "proofs/prf-310-receipt-index-f6e6ffb.json",
+      "commit": "f6e6ffb6cafead02c0ca6faa2f21191b7c9f19d7"
     },
     {
       "id": "receipt-lint",
