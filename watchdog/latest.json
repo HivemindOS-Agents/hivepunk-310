@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-06T00:11:10.648Z",
+  "at": "2026-12-07T00:05:13.443Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -65,42 +65,30 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
-      "id": "wd-310-D22-tools/qwen-backlog-check/app.json",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/qwen-backlog-check/app.json",
-      "detail": "A step said it built tools/qwen-backlog-check/app.json; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-04T20:10Z"
-      ],
-      "firstSeen": "2026-12-05T00:00:49.188Z"
-    },
-    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "29 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 test_live_snapshot\".",
+      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: runner self-test result for v2 counts as confirmation once it runs\".",
       "evidence": [
-        "step 2026-12-05T21:28Z",
-        "step 2026-12-05T14:42Z",
-        "step 2026-12-05T12:23Z",
-        "step 2026-12-05T09:04Z"
+        "step 2026-12-06T23:49Z",
+        "step 2026-12-06T21:25Z",
+        "step 2026-12-06T00:12Z",
+        "step 2026-12-05T21:28Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D2-undelivered:research",
-      "check": "D2",
-      "subject": "research",
+      "id": "wd-310-D22-tools/qwen-backlog-check/app.json",
+      "check": "D22",
+      "subject": "tools/qwen-backlog-check/app.json",
       "firstSeen": "2026-12-05T00:00:49.188Z"
     }
   ],
-  "said": "4 found",
-  "requests": 22,
-  "elapsedMs": 2946
+  "said": "3 found",
+  "requests": 23,
+  "elapsedMs": 2975
 }

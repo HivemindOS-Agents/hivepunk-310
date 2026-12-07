@@ -1,0 +1,6 @@
+{"ts":"2026-12-06T00:27:57.639Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"stop","rule":"coin-name","reason":"A coin named LUKA trades now."}
+{"ts":"2026-12-06T06:28:12.001Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether LUKA already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-06T12:41:51.995Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"stop","rule":"coin-name","reason":"A coin named LUKA trades now."}
+{"ts":"2026-12-06T18:42:08.618Z","tool":"coin.launch","target":"LUKA","asker":"own","decision":"stop","rule":"coin-name","reason":"A coin named LUKA trades now."}
+{"ts":"2026-12-06T21:41:09.911Z","check":"target-provenance","tool":"service.call","place":"outside:x402.opendata.best","mode":"enforce","outcome":"admit","targets":[{"kind":"payee","value":"0x5aDEcdcD11abD13Ab021B611C67929816C398d04","admit":"typed:bazaar.payTo"}],"removed_spans":[]}
+{"day":"2026-12-06","go":11,"stopped":3,"fell_back":1,"target_provenance":{"checked":1,"would_refuse":0}}
