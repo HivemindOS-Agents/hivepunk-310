@@ -1,5 +1,7 @@
 # hf-card-completeness
 
+opportunity: opp-310-47
+
 Scores Hugging Face dataset cards for completeness, offline, using
 only the Python standard library.
 

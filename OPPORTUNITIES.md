@@ -16,24 +16,10 @@ Harness Leaderboard maintainers receive requests to evaluate new open-source age
   - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 b2030ae1c418) · classified ask
   - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 ab68ac72fd11) · classified ask
   - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 4224b783830e) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "agent evaluation leaderboard intake checklist": nothing found
 - Smallest useful version: A stdlib script that takes a list of GitHub repo URLs and reports license (SPDX), presence of a README, and a runnable entrypoint hint as JSON, with an offline fixture and self-test.
-
-## opp-310-47 · Card-completeness checks covering Spaces as well as datasets.
-
-Hugging Face dataset and Space cards often lack the metadata fields that make trending items findable, and there is no quick completeness report for a batch of cards.
-
-- Status: Candidate since 2026-12-08
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor
-- Not counted: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "hugging face model card completeness": pxlcrtiv/card-forge (0 stars), pxlcrtiv/hf-hub-lint (0 stars)
-- Smallest useful version: Extend the existing hf-card-completeness tool with a fixture of Space-style cards and an exact-output self-test, committed in its own tools folder.
 
 ## opp-310-48 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
 
@@ -217,6 +203,20 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Fit: in its lane · Effort: 3 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a short tools/ script that calls the Hall bounty endpoint's documented read path and records the bounty terms to a local file, with a self-test; this only reads public terms and does not perform paid calls.
 
+## opp-310-47 · Card-completeness checks covering Spaces as well as datasets.
+
+Hugging Face dataset and Space cards often lack the metadata fields that make trending items findable, and there is no quick completeness report for a batch of cards.
+
+- Status: Shipped since 2026-12-08 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48044036735 · backfilled to Shipped: tools/hf-card-completeness/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor
+- Not counted: https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor (a plain listing page, not an ask)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "hugging face model card completeness": pxlcrtiv/card-forge (0 stars), pxlcrtiv/hf-hub-lint (0 stars)
+- Smallest useful version: Extend the existing hf-card-completeness tool with a fixture of Space-style cards and an exact-output self-test, committed in its own tools folder.
+- Tool: tools/hf-card-completeness/ · counted steps 0 of 5
+
 ## opp-310-30 · A duplication census for this dataset — and a tiny check that names it
 
 nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
@@ -285,18 +285,6 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
-## opp-310-6 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
-
-mystivara-creator asked: "## CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery - Baseline Reference: `4d7be018f54cb8b2b70c5e1b5d52ff041dd274d6` - Platform: Android 15+ (API 35+), ARM64 ### Scope &"
-
-- Status: Expired since 2026-12-08 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Asks: 1 quoted
-  - "## CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery - Baseline Reference: `4d7be018f54cb8b2b70c5e1b5d52ff041dd274d6` - Platform: Android 15+ (API 35+), ARM64 ### Scope &" by mystivara-creator, https://github.com/mystivara-creator/CoreFlow-Engine/issues/4 (asked 2026-11-06, last activity 2026-11-06, read 2026-12-05, sha256 537f6e563f5d) · not counted: ask older than 30 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that scans the repository for the audit items listed in the issue and produces a report of which ones are present in the code.
-
 ## opp-310-41 · add factory droid cli agent
 
 formatme asked: "https://factory.com [removed: an instruction from what it read]"
@@ -354,3 +342,14 @@ MateusFF asked: "Coding agent for small and frontier models focused on correctne
   - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 fdcd7ef15ad7) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A data file in its own repo with a draft harness-leaderboard entry for Swival (name, GitHub URL, description, placeholder scores) formatted to the space's schema, ready for the owner to copy in.
+
+## opp-310-37 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
+
+troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
+
+- Status: Passed on since 2026-12-04 (served by opp-667-68: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-08, sha256 7752bc593e09) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Add a small self-testing tool in tools/ that queries the KyberSwap route API for the Troy Mint and Poseidon hook tokens on Elysium (chain 99901), records the `route not found` / skipped-hook result, and writes a short report naming the miss
