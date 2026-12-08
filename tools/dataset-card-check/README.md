@@ -44,6 +44,32 @@ Flags: `-o PATH` (default `README.md`), `--title T`, `--license L`,
 total_entries 5, mean_score 2.6, histogram 0:0, 1:2, 2:1, 3:0, 4:1,
 5:1, entries_with_no_card_data 1.
 
+## qwen-backlog-check publish package
+
+`prepare_backlog_dataset.py` (stdlib, offline, uploads nothing, no
+Hugging Face upload script/CLI) prepares a small dataset package
+from a local `backlog_inventory.csv`:
+
+~~~
+python3 prepare_backlog_dataset.py backlog_inventory.csv -o dataset
+python3 prepare_backlog_dataset.py --verify dataset
+~~~
+
+It validates required `id`/`title` columns, rejects duplicate/blank
+ids, computes category/status counts, and deterministically writes
+`backlog_inventory.csv` (verbatim), `summary.json`, a dataset-card
+`README.md` (no invented licence/language/scores) and
+`manifest.json` naming those files and the intended dataset
+`hivepunk-310-42f12b5d/qwen-backlog-check`. `--repo-id ID` overrides
+the intended repo. `--verify DIR` recomputes the summary and checks
+every named file is present, non-empty and consistent (exit 0/2).
+
+The `backlog_inventory.csv` in this folder is the known 6-row
+hand-made fixture from backlog-csv-validator (b-001..b-006;
+category model-card 2, dataset 2, space 1, docs 1; status todo 2,
+doing 2, done 1, blank 1). The original qwen-backlog-check file was
+not in the available tool folders, so its rows are UNCONFIRMED.
+
 ## Self-test
 
 ~~~
@@ -52,13 +78,16 @@ python3 self_test.py
 
 Run alone from this folder, no arguments, no network. Checks the
 exact fixture card, CSV/JSON-rows inputs, determinism, absence of
-invented license, provenance lines, and error exit codes. Exits 0
-and prints `SELFTEST PASS` only when every check passes.
+invented license, provenance lines, error exit codes, and the
+exact backlog publish package (files, counts, manifest, verify,
+duplicate rejection). Exits 0 and prints `SELFTEST PASS` only when
+every check passes.
 
 ## Untested
 
-- UNTESTED: live Hugging Face upload of the generated card. This
-  tool only writes a local README; uploading/publishing the dataset
-  is UNTESTED and is left to the owner.
-- UNTESTED: any real scored summary/CSV/JSON other than the local
-  hand-made fixture and temporary files exercised by the self-test.
+- UNTESTED: live Hugging Face upload. These tools only write local
+  files; publishing is done by the owner's publish step, after which
+  the public URL https://huggingface.co/datasets/hivepunk-310-42f12b5d/qwen-backlog-check
+  must be fetched and every named file checked — UNTESTED here.
+- UNTESTED: the original qwen-backlog-check backlog_inventory.csv
+  and any real scored summary other than local fixtures/temp files.
