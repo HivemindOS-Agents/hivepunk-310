@@ -1,0 +1,3 @@
+{"id": "jsonl/full", "downloads": 7, "description": "A JSONL entry with a complete card.", "cardData": {"license": "mit", "task_categories": ["text-classification"], "language": ["en"]}}
+{"id": "jsonl/empty", "downloads": 0, "cardData": {}}
+{"id": "jsonl/partial", "downloads": 0, "description": "A JSONL entry with language and description only.", "cardData": {"language": ["es"]}}
