@@ -1,26 +1,18 @@
-"""Offline self-test for dataset-card-check.
+"""Offline self-test for dataset-card-generator.
 
-Run alone from this folder, no arguments, no network:
+Run with no arguments and no network from this folder:
     python3 self_test.py
-
-Uses temp files only. Prints SELFTEST PASS and exits 0 only when every
-check passes.
+Exits 0 and prints SELFTEST PASS only when every check passes.
 """
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOOL = HERE / "dataset_card_check.py"
-
-GOOD_README = "---\nlicense: cc0-1.0\ntitle: Tiny sample\n---\n\n# Tiny sample\n"
-NO_FRONT = "# Tiny sample\n\nlicense: cc0-1.0\n"
-NO_LICENSE = "---\ntitle: Tiny sample\n---\n\n# Tiny\n"
-GOOD_CSV = "a,b\n1,2\n3,4\n"
-RAGGED_CSV = "a,b\n1,2,3\n4,5\n"
-EMPTY_CSV = ""
-
+TOOL = HERE / "dataset_card_generator.py"
+FIXTURE = HERE / "fixtures" / "sample_summary.json"
 FAILURES = []
 
 
@@ -29,106 +21,83 @@ def check(cond, label):
         FAILURES.append(label)
 
 
-def write(p, text):
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
-
-
-def run(args, cwd):
+def run(args):
     return subprocess.run([sys.executable, str(TOOL)] + [str(a) for a in args],
-                          cwd=str(cwd), capture_output=True, text=True)
+                          capture_output=True, text=True)
 
 
 def main():
     sys.path.insert(0, str(HERE))
-    import dataset_card_check as dcc
-
-    check(TOOL.is_file(), "dataset_card_check.py present")
-    check(HERE.joinpath("README.md").is_file(), "README.md present")
-    check(dcc.front_matter_problems(GOOD_README) == [],
-          "parser accepts a good README")
-    check(dcc.front_matter_problems(NO_FRONT) ==
-          ["does not start with a '---' YAML front matter line"],
-          "parser rejects a README with no front matter")
-    check(dcc.front_matter_problems(NO_LICENSE) ==
-          ["front matter has no non-empty 'license'"],
-          "parser flags a missing license")
-    check(dcc.front_matter_problems("---\ntitle: t\nlicense: mit\n") ==
-          ["front matter is not closed by a '---' line"],
-          "parser flags unclosed front matter")
-    check(dcc.front_matter_problems("---\ntitle: \"t\"\nlicense: 'mit'\n---\n") == [],
-          "quoted values are accepted")
-
+    import dataset_card_generator as g
+    check(TOOL.is_file(), "tool present")
+    readme = HERE / "README.md"
+    check(readme.is_file(), "README present")
+    if readme.is_file():
+        r = readme.read_text(encoding="utf-8")
+        check("UNTESTED" in r and "upload" in r.lower(), "README marks live upload UNTESTED")
+        check("sample_summary.json" in r, "README documents fixture")
+    check(FIXTURE.is_file(), "fixture present")
+    stats, fmt = g.load_input(FIXTURE)
+    check(fmt == "json-summary", "fixture fmt json-summary")
+    check(stats["total_entries"] == 5 and stats["mean_score"] == 2.6, "fixture total/mean")
+    check(stats["histogram"] == {"0": 0, "1": 2, "2": 1, "3": 0, "4": 1, "5": 1}, "fixture histogram exact")
+    check(stats["entries_with_no_card_data"] == 1, "fixture no-cardData count")
+    card = g.generate_card(stats, FIXTURE.name, fmt)
+    check("license:" not in card.split("---")[1], "no invented license in front matter")
+    check("| 5 | 1 |" in card and "| 0 | 0 |" in card, "histogram rows in card")
+    check("- total_entries: 5" in card and "- mean_score: 2.6" in card, "counts in card")
+    check("- entries_with_no_card_data: 1" in card, "no-cardData in card")
+    check("- input_file: sample_summary.json" in card, "provenance basename")
+    check("- input_format: json-summary" in card, "provenance format")
+    check("UNTESTED" in card and "nothing was uploaded" in card, "provenance UNTESTED")
+    check("has_license" in card and "downloads > 0" in card, "score definitions present")
+    check("/" not in card.split("input_file:")[1].splitlines()[0], "no absolute path in provenance")
+    # Determinism: same call twice -> identical bytes.
+    check(card == g.generate_card(stats, FIXTURE.name, fmt), "deterministic generate")
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        good = td / "good"
-        write(good / "README.md", GOOD_README)
-        write(good / "data.csv", GOOD_CSV)
-        write(good / "notes.txt", "hello\n")
-
-        r = run([good, "data.csv", "notes.txt"], td)
-        check(r.returncode == 0,
-              "good folder exits 0 (got %d: %s)" % (r.returncode, r.stderr))
-        for line in ("PASS README.md exists",
-                     "PASS README.md front matter (license, title)",
-                     "PASS required file data.csv exists and is non-empty",
-                     "PASS required file notes.txt exists and is non-empty",
-                     "PASS CSV data.csv header and column counts",
-                     "summary: 5 checks, 5 passed, 0 failed"):
-            check(line in r.stdout,
-                  "good output has %r (got %r)" % (line, r.stdout))
-        checks = dcc.run_checks(good, ["data.csv", "notes.txt"])
-        check(len(checks) == 5 and not any(p for _, p in checks),
-              "run_checks: 5 checks, no problems")
-        check(dcc.csv_problems(good / "data.csv") == [],
-              "csv_problems accepts a good CSV")
-
-        # a CSV in a subfolder must be ignored (not recursive)
-        write(good / "sub" / "bad.csv", RAGGED_CSV)
-        r = run([good, "data.csv"], td)
-        check(r.returncode == 0 and "bad.csv" not in r.stdout,
-              "subfolder CSV is ignored")
-
-        cases = [
-            ("no README", {"data.csv": GOOD_CSV}, ["data.csv"],
-             "FAIL README.md exists"),
-            ("no front matter", {"README.md": NO_FRONT, "data.csv": GOOD_CSV},
-             ["data.csv"], "FAIL README.md front matter (license, title)"),
-            ("no license", {"README.md": NO_LICENSE, "data.csv": GOOD_CSV},
-             ["data.csv"], "front matter has no non-empty 'license'"),
-            ("missing required",
-             {"README.md": GOOD_README, "data.csv": GOOD_CSV},
-             ["data.csv", "notes.txt"],
-             "FAIL required file notes.txt exists and is non-empty: missing file"),
-            ("empty required", {"README.md": GOOD_README, "notes.txt": ""},
-             ["notes.txt"],
-             "FAIL required file notes.txt exists and is non-empty: file is empty"),
-            ("ragged CSV", {"README.md": GOOD_README, "data.csv": RAGGED_CSV},
-             ["data.csv"], "line 2 has 3 columns, header has 2"),
-            ("empty CSV", {"README.md": GOOD_README, "data.csv": EMPTY_CSV},
-             ["data.csv"], "CSV is empty (no header row)"),
-            ("blank header", {"README.md": GOOD_README, "data.csv": ",,\n1,2\n"},
-             ["data.csv"], "header row is blank"),
-        ]
-        for name, files, required, expect in cases:
-            folder = td / ("case-" + name.replace(" ", "-"))
-            for fname, text in files.items():
-                write(folder / fname, text)
-            r = run([folder] + required, td)
-            check(r.returncode == 1,
-                  "%s: exits 1 (got %d)" % (name, r.returncode))
-            check(expect in r.stdout,
-                  "%s: output has %r (got %r)" % (name, expect, r.stdout))
-            check("summary:" in r.stdout, "%s: prints a summary" % name)
-
-        e1 = run([], td)
-        check(e1.returncode == 2, "no arguments exit 2")
-        e2 = run([td / "nope"], td)
-        check(e2.returncode == 2, "missing folder exit 2")
-        e3 = run(["--help"], td)
-        check(e3.returncode == 0 and "Exit codes" in e3.stdout,
-              "--help exits 0 and documents exit codes")
-
+        out1, out2 = td / "a.md", td / "b.md"
+        rc1 = run([FIXTURE, "-o", out1])
+        rc2 = run([FIXTURE, "-o", out2])
+        check(rc1.returncode == 0 and rc2.returncode == 0, "CLI fixture exit 0")
+        check(out1.read_text(encoding="utf-8") == out2.read_text(encoding="utf-8") == card, "CLI deterministic exact")
+        # Explicit flags appear; nothing else invented.
+        out3 = td / "c.md"
+        rc = run([FIXTURE, "-o", out3, "--title", "T", "--license", "mit", "--language", "en", "--tag", "x"])
+        t3 = out3.read_text(encoding="utf-8") if rc.returncode == 0 else ""
+        check(rc.returncode == 0 and "license: mit" in t3 and "language: [en]" in t3, "explicit license/language in card")
+        check("tags: [scored, x]" in t3 and "# T" in t3, "explicit tags/title in card")
+        # CSV rows input (hand-made temp file).
+        csvp = td / "rows.csv"
+        csvp.write_text("id,score,has_license,has_language\n"
+                        "a,5,true,true\nb,0,false,false\nc,2,true,false\n", encoding="utf-8")
+        s2, f2 = g.load_input(csvp)
+        check(f2 == "csv" and s2["total_entries"] == 3 and s2["mean_score"] == 2.3333, "csv total/mean exact")
+        check(s2["histogram"] == {"0": 1, "1": 0, "2": 1, "3": 0, "4": 0, "5": 1}, "csv histogram exact")
+        check(s2["has_counts"]["has_license"] == 2 and s2["has_counts"]["has_language"] == 1, "csv has_* counts")
+        check(s2["has_counts"]["has_description"] is None, "csv missing has_* is None")
+        card2 = g.generate_card(s2, csvp.name, f2)
+        check("- has_description_true: not provided in input" in card2, "csv missing has_* reported not invented")
+        check("- entries_with_no_card_data: not provided in input" in card2, "csv no-cardData not invented")
+        # JSON-rows input.
+        jp = td / "rows.json"
+        jp.write_text(json.dumps([{"score": 4, "has_license": True}, {"score": 1}]), encoding="utf-8")
+        s3, f3 = g.load_input(jp)
+        check(f3 == "json-rows" and s3["total_entries"] == 2 and s3["mean_score"] == 2.5, "json-rows total/mean")
+        check(s3["has_counts"]["has_license"] == 1 and s3["has_counts"]["has_language"] is None, "json-rows has_* counts")
+        # Errors.
+        bad = td / "bad.json"; bad.write_text('{"total_entries": 1}', encoding="utf-8")
+        check(run([bad]).returncode == 2, "summary missing histogram exits 2")
+        bad2 = td / "bad2.json"; bad2.write_text('[{"score": 9}]', encoding="utf-8")
+        check(run([bad2]).returncode == 2, "score out of range exits 2")
+        bad3 = td / "bad3.csv"; bad3.write_text("id,has_license\na,true\n", encoding="utf-8")
+        check(run([bad3]).returncode == 2, "CSV without score exits 2")
+        check(run([td / "missing.json"]).returncode == 2, "missing input exits 2")
+        check(run([]).returncode == 2, "no args exits 2")
+        check(run([FIXTURE, "--bogus"]).returncode == 2, "unknown option exits 2")
+        check(run([FIXTURE, "--title"]).returncode == 2, "--title without value exits 2")
+        rh = run(["--help"])
+        check(rh.returncode == 0 and "--license" in rh.stdout, "--help documents flags")
     if FAILURES:
         print("selftest failures (%d):" % len(FAILURES))
         for f in FAILURES:
