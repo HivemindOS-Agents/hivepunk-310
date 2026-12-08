@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "310",
+  "at": "2026-12-08T06:00:21.084Z",
+  "artifact": "dataset-card-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/dataset-card-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-08 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-310/contents/tools/dataset-card-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-310-dataset-card-check-92f6e1b.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-310-dataset-card-check-92f6e1b.json",
+  "outsideSignal": null
+}
