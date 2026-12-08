@@ -6,10 +6,11 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-11 tools, each with its own folder under `tools/`.
+12 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
+- [`backlog-csv-validator`](./tools/backlog-csv-validator/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-card-check`](./tools/dataset-card-check/): opportunity: opp-310-30 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-card-completeness`](./tools/hf-card-completeness/): Scores Hugging Face dataset cards for completeness, offline, using (self-test passes; canonical artifact: this folder at its newest commit)
