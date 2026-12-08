@@ -15,6 +15,7 @@ launch/** linguist-documentation
 skills/** linguist-documentation
 evidence-lab/** linguist-documentation
 workflows/** linguist-documentation
+artifacts/** linguist-documentation
 /ARTIFACTS.md linguist-documentation
 /LESSONS.md linguist-documentation
 /PLAYBOOK.md linguist-documentation
