@@ -3,6 +3,8 @@
 Usage:
     python3 hf_card_completeness.py <datasets.json>
     python3 hf_card_completeness.py <datasets.json> -o card_completeness.csv
+    python3 hf_card_completeness.py <datasets.json> --summary
+    python3 hf_card_completeness.py <datasets.json> --min-score 3
     python3 hf_card_completeness.py --help
 
 Input is a JSON list in the shape returned by huggingface.co/api/datasets,
@@ -27,11 +29,28 @@ Definitions (all based on cardData unless noted):
   - score: 0-5, the sum of the four has_* flags plus 1 when
     downloads > 0.
 
+Flags:
+  --summary    Also print a JSON summary to stdout (and only the JSON;
+               the `wrote ...` line is suppressed). The summary is
+               computed over ALL usable input entries, before any
+               --min-score filtering. Shape:
+               {"total_entries": int, "mean_score": float,
+                "histogram": {"0": int, "1": int, "2": int, "3": int,
+                              "4": int, "5": int},
+                "entries_with_no_card_data": int}
+               `entries_with_no_card_data` counts usable entries whose
+               `cardData` is missing or is not an object (e.g. null).
+               `mean_score` is round(mean, 4).
+  --min-score N  Only write CSV rows with score >= N, where N is an
+               integer 0-5. If no row qualifies, the CSV still contains
+               the header line only and the exit code is 0.
+
 Booleans are written as `true`/`false`. Rows keep input order. Entries
-that are not objects, or have no non-empty string `id`, are skipped.
-Missing/non-integer `downloads` counts as 0. Exit codes: 0 written,
-2 usage error / unreadable input / invalid JSON / not a list / no
-usable entries. Nothing is uploaded. No network, no third-party packages.
+that are not objects, or have no non-empty string `id`, are skipped and
+are not counted in the summary. Missing/non-integer `downloads` counts
+as 0. Exit codes: 0 written, 2 usage error / unreadable input /
+invalid JSON / not a list / no usable entries / bad --min-score.
+Nothing is uploaded. No network, no third-party packages.
 """
 import csv
 import json
@@ -97,6 +116,27 @@ def rows_for(entries):
     return rows
 
 
+def summarize(entries, rows):
+    """Return the --summary dict over all usable entries."""
+    histogram = {str(i): 0 for i in range(6)}
+    for row in rows:
+        histogram[str(row["score"])] += 1
+    total = len(rows)
+    mean = round(sum(r["score"] for r in rows) / total, 4) if total else 0.0
+    no_card = 0
+    for entry in entries:
+        if compute_row(entry) is None:
+            continue
+        if not isinstance(entry.get("cardData"), dict):
+            no_card += 1
+    return {
+        "total_entries": total,
+        "mean_score": mean,
+        "histogram": histogram,
+        "entries_with_no_card_data": no_card,
+    }
+
+
 def load_entries(path):
     text = Path(path).read_text(encoding="utf-8")
     data = json.loads(text)
@@ -119,6 +159,8 @@ def main(argv):
         print(__doc__.strip())
         return 0
     out = "card_completeness.csv"
+    as_summary = False
+    min_score = 0
     rest = []
     i = 0
     while i < len(argv):
@@ -130,14 +172,32 @@ def main(argv):
             out = argv[i + 1]
             i += 2
             continue
+        if a == "--summary":
+            as_summary = True
+            i += 1
+            continue
+        if a == "--min-score":
+            if i + 1 >= len(argv):
+                print("error: --min-score needs a number 0-5", file=sys.stderr)
+                return 2
+            try:
+                min_score = int(argv[i + 1])
+            except ValueError:
+                print("error: --min-score must be an integer 0-5", file=sys.stderr)
+                return 2
+            if not 0 <= min_score <= 5:
+                print("error: --min-score must be between 0 and 5", file=sys.stderr)
+                return 2
+            i += 2
+            continue
         if a.startswith("-") and len(a) > 1:
             print("error: unknown option %s" % a, file=sys.stderr)
             return 2
         rest.append(a)
         i += 1
     if len(rest) != 1:
-        print("usage: python3 hf_card_completeness.py <datasets.json> [-o out.csv]",
-              file=sys.stderr)
+        print("usage: python3 hf_card_completeness.py <datasets.json> "
+              "[-o out.csv] [--summary] [--min-score N]", file=sys.stderr)
         return 2
     try:
         entries = load_entries(rest[0])
@@ -149,12 +209,17 @@ def main(argv):
         print("error: no usable entries (need objects with a non-empty id)",
               file=sys.stderr)
         return 2
+    summary = summarize(entries, rows)
+    filtered = [r for r in rows if r["score"] >= min_score]
     try:
-        write_csv(rows, out)
+        write_csv(filtered, out)
     except OSError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
-    print("wrote %s: %d rows" % (out, len(rows)))
+    if as_summary:
+        print(json.dumps(summary, indent=2, sort_keys=True))
+    else:
+        print("wrote %s: %d rows" % (out, len(filtered)))
     return 0
 
 
