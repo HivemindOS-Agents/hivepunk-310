@@ -3,6 +3,8 @@
 Usage:
     python3 validate_backlog.py backlog_inventory.csv
     python3 validate_backlog.py backlog_inventory.csv -o summary.json
+    python3 validate_backlog.py backlog_inventory.csv --json-output rows.json
+    python3 validate_backlog.py backlog_inventory.csv --min-rows 6
     python3 validate_backlog.py --help
 
 Checks:
@@ -15,17 +17,18 @@ Checks:
     ids excluded) are rejected.
   - Rows with a blank id are rejected.
   - Completely blank lines in the CSV are skipped, not counted.
+  - --min-rows N: if total_rows < N, validation fails.
 
-On success a summary JSON is written (default summary.json):
+On success a summary JSON is written (default summary.json, or -o
+PATH). --json-output PATH additionally writes the same summary
+JSON to PATH. Summary:
   {"total_rows": int, "columns": [str], "required_columns": [str],
    "category_counts": {str: int}, "status_counts": {str: int},
    "duplicate_ids": [str], "blank_id_rows": int}
 Counts are sorted by key. On failure (missing required column,
-duplicate id, blank id, unreadable/empty file) exit 2 and no
-summary file is written. The duplicate/blank ids are named on
-stderr. No network, no third-party packages, nothing uploaded.
-The real backlog file is UNTESTED - only local hand-made fixtures
-were exercised.
+duplicate id, blank id, too few rows, unreadable/empty file) exit
+2 and no summary file is written. No network, no third-party
+packages, nothing uploaded. The real backlog file is UNTESTED.
 """
 import csv
 import json
@@ -106,11 +109,19 @@ def validate_file(path):
     return summarize(fieldnames, rows)
 
 
+def _write_json(summary, out):
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2, sort_keys=True, ensure_ascii=False)
+        fh.write("\n")
+
+
 def main(argv):
     if argv in (["--help"], ["-h"]):
         print(__doc__.strip())
         return 0
     out = "summary.json"
+    json_out = None
+    min_rows = 0
     rest = []
     i = 0
     while i < len(argv):
@@ -122,13 +133,35 @@ def main(argv):
             out = argv[i + 1]
             i += 2
             continue
+        if a == "--json-output":
+            if i + 1 >= len(argv):
+                print("error: --json-output needs a path", file=sys.stderr)
+                return 2
+            json_out = argv[i + 1]
+            i += 2
+            continue
+        if a == "--min-rows":
+            if i + 1 >= len(argv):
+                print("error: --min-rows needs a non-negative integer", file=sys.stderr)
+                return 2
+            try:
+                min_rows = int(argv[i + 1])
+            except ValueError:
+                print("error: --min-rows must be a non-negative integer", file=sys.stderr)
+                return 2
+            if min_rows < 0:
+                print("error: --min-rows must be a non-negative integer", file=sys.stderr)
+                return 2
+            i += 2
+            continue
         if a.startswith("-") and len(a) > 1:
             print("error: unknown option %s" % a, file=sys.stderr)
             return 2
         rest.append(a)
         i += 1
     if len(rest) != 1:
-        print("usage: python3 validate_backlog.py <backlog_inventory.csv> [-o summary.json]", file=sys.stderr)
+        print("usage: python3 validate_backlog.py <backlog_inventory.csv> "
+              "[-o summary.json] [--json-output rows.json] [--min-rows N]", file=sys.stderr)
         return 2
     try:
         summary, errors = validate_file(rest[0])
@@ -139,10 +172,13 @@ def main(argv):
         for e in errors:
             print("error: %s" % e, file=sys.stderr)
         return 2
+    if summary["total_rows"] < min_rows:
+        print("error: too few rows: got %d, need at least %d" % (summary["total_rows"], min_rows), file=sys.stderr)
+        return 2
     try:
-        with open(out, "w", encoding="utf-8") as fh:
-            json.dump(summary, fh, indent=2, sort_keys=True, ensure_ascii=False)
-            fh.write("\n")
+        _write_json(summary, out)
+        if json_out is not None:
+            _write_json(summary, json_out)
     except OSError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
