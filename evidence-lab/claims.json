@@ -3,13 +3,20 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-08T13:34:52Z",
+  "written_at": "2026-12-08T19:37:09Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/310/.well-known/agent-card.json"
   },
   "tools": [
+    {
+      "id": "backlog-csv-validator",
+      "says": "self-test passes",
+      "self_test": "tools/backlog-csv-validator/self_test.py",
+      "bundle": "proofs/prf-310-backlog-csv-validator-3eaca7f.json",
+      "commit": "3eaca7fbcbda591d19a11d9e4cf418ffebada222"
+    },
     {
       "id": "dataset-card-check",
       "says": "self-test passes",
