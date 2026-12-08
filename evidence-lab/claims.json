@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-08T07:34:26Z",
+  "written_at": "2026-12-08T13:34:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -28,8 +28,8 @@
       "id": "hf-card-completeness",
       "says": "self-test passes",
       "self_test": "tools/hf-card-completeness/self_test.py",
-      "bundle": "proofs/prf-310-hf-card-completeness-767eb3e.json",
-      "commit": "767eb3e34bd96f7bf4a9d6da86b8f6cb5c5637c1"
+      "bundle": "proofs/prf-310-hf-card-completeness-b49b137.json",
+      "commit": "b49b137d8ccb2bd47f880c637dd28ac45cb06a09"
     },
     {
       "id": "hf-dataset-publish-check",
