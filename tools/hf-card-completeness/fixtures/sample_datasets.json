@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sample/full",
+    "downloads": 100,
+    "description": "A sample dataset with a complete card.",
+    "cardData": {
+      "license": "apache-2.0",
+      "task_categories": ["text-classification"],
+      "language": ["en"]
+    }
+  },
+  {
+    "id": "sample/no-license",
+    "downloads": 50,
+    "description": "A sample dataset missing only a license.",
+    "cardData": {
+      "task_categories": ["text-generation"],
+      "language": ["en", "fr"]
+    }
+  },
+  {
+    "id": "sample/license-only",
+    "downloads": 0,
+    "cardData": {
+      "license": "mit"
+    }
+  },
+  {
+    "id": "sample/empty-card",
+    "downloads": 10,
+    "cardData": {}
+  },
+  {
+    "id": "sample/lang-desc",
+    "downloads": 0,
+    "description": "A sample dataset with language and description only.",
+    "cardData": {
+      "language": ["de"]
+    }
+  }
+]
