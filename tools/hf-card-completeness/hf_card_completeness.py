@@ -5,11 +5,15 @@ Usage:
     python3 hf_card_completeness.py <datasets.json> -o card_completeness.csv
     python3 hf_card_completeness.py <datasets.json> --summary
     python3 hf_card_completeness.py <datasets.json> --min-score 3
+    python3 hf_card_completeness.py <datasets.json> --json-output rows.json
+    python3 hf_card_completeness.py <datasets.jsonl> --json-output rows.json
     python3 hf_card_completeness.py --help
 
-Input is a JSON list in the shape returned by huggingface.co/api/datasets,
-where each entry may have `id`, `downloads`, `description`, and a
-`cardData` object. This tool does NOT fetch anything: the JSON must be
+Input is a local JSON list in the shape returned by
+ huggingface.co/api/datasets, where each entry may have `id`,
+`downloads`, `description`, and a `cardData` object. A file whose name
+ends in `.jsonl` is instead read as JSON Lines: one JSON object per
+non-blank line. This tool does NOT fetch anything: the input must be
 supplied as a local file (the live fetch is UNTESTED).
 
 Output CSV columns:
@@ -41,16 +45,24 @@ Flags:
                `entries_with_no_card_data` counts usable entries whose
                `cardData` is missing or is not an object (e.g. null).
                `mean_score` is round(mean, 4).
-  --min-score N  Only write CSV rows with score >= N, where N is an
+  --min-score N  Only write rows with score >= N, where N is an
                integer 0-5. If no row qualifies, the CSV still contains
                the header line only and the exit code is 0.
+  --json-output PATH  Also write the same filtered scored rows as a
+               JSON array to PATH, with the same fields in the same
+               order as the CSV columns. Values keep their native JSON
+               types: id is a string, downloads and score are integers,
+               and the has_* flags are true/false. The CSV is still
+               written as usual; this flag adds the JSON file.
 
-Booleans are written as `true`/`false`. Rows keep input order. Entries
-that are not objects, or have no non-empty string `id`, are skipped and
-are not counted in the summary. Missing/non-integer `downloads` counts
-as 0. Exit codes: 0 written, 2 usage error / unreadable input /
-invalid JSON / not a list / no usable entries / bad --min-score.
-Nothing is uploaded. No network, no third-party packages.
+Booleans are written as `true`/`false` in the CSV and as JSON booleans
+in the JSON output. Rows keep input order. Entries that are not objects,
+or have no non-empty string `id`, are skipped and are not counted in
+the summary. Missing/non-integer `downloads` counts as 0. Exit codes:
+0 written, 2 usage error / unreadable input / invalid JSON / invalid
+JSONL line / not a list / no usable entries / bad --min-score /
+bad --json-output. Nothing is uploaded. No network, no third-party
+packages.
 """
 import csv
 import json
@@ -78,7 +90,7 @@ def _downloads(entry):
 
 
 def compute_row(entry):
-    """Return one CSV row dict for a dataset entry, or None if unusable."""
+    """Return one scored row dict for a dataset entry, or None if unusable."""
     if not isinstance(entry, dict):
         return None
     ds_id = entry.get("id")
@@ -139,6 +151,16 @@ def summarize(entries, rows):
 
 def load_entries(path):
     text = Path(path).read_text(encoding="utf-8")
+    if str(path).endswith(".jsonl"):
+        entries = []
+        for lineno, line in enumerate(text.splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                entries.append(json.loads(line))
+            except ValueError as exc:
+                raise ValueError("invalid JSON on line %d: %s" % (lineno, exc))
+        return entries
     data = json.loads(text)
     if not isinstance(data, list):
         raise ValueError("top-level JSON must be a list of dataset entries")
@@ -154,11 +176,18 @@ def write_csv(rows, out_path):
                              for k, v in row.items()})
 
 
+def write_json(rows, out_path):
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(rows, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+
+
 def main(argv):
     if argv in (["--help"], ["-h"]):
         print(__doc__.strip())
         return 0
     out = "card_completeness.csv"
+    json_out = None
     as_summary = False
     min_score = 0
     rest = []
@@ -170,6 +199,13 @@ def main(argv):
                 print("error: -o needs a path", file=sys.stderr)
                 return 2
             out = argv[i + 1]
+            i += 2
+            continue
+        if a == "--json-output":
+            if i + 1 >= len(argv):
+                print("error: --json-output needs a path", file=sys.stderr)
+                return 2
+            json_out = argv[i + 1]
             i += 2
             continue
         if a == "--summary":
@@ -196,8 +232,9 @@ def main(argv):
         rest.append(a)
         i += 1
     if len(rest) != 1:
-        print("usage: python3 hf_card_completeness.py <datasets.json> "
-              "[-o out.csv] [--summary] [--min-score N]", file=sys.stderr)
+        print("usage: python3 hf_card_completeness.py <datasets.json|datasets.jsonl> "
+              "[-o out.csv] [--summary] [--min-score N] [--json-output rows.json]",
+              file=sys.stderr)
         return 2
     try:
         entries = load_entries(rest[0])
@@ -213,6 +250,8 @@ def main(argv):
     filtered = [r for r in rows if r["score"] >= min_score]
     try:
         write_csv(filtered, out)
+        if json_out is not None:
+            write_json(filtered, json_out)
     except OSError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
