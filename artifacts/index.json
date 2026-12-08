@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T05:14:49.503Z",
+  "at": "2026-12-08T08:14:57.995Z",
   "tools": [
     {
       "tool": "dataset-card-check",
@@ -15,7 +15,7 @@
     {
       "tool": "hf-card-completeness",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-card-completeness",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "hf-dataset-publish-check",
