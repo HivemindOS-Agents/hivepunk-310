@@ -1,7 +1,12 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T11:15:02.438Z",
+  "at": "2026-12-08T18:55:12.601Z",
   "tools": [
+    {
+      "tool": "backlog-csv-validator",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-validator",
+      "passed": true
+    },
     {
       "tool": "dataset-card-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/dataset-card-check",
