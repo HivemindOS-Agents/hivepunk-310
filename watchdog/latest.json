@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-07T00:05:13.443Z",
+  "at": "2026-12-08T00:13:38.464Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,6 +41,32 @@
   ],
   "findings": [
     {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:13:38.464Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:13:38.464Z"
+    },
+    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -65,30 +91,35 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
+      "id": "wd-310-D22-tools/receipt-index/receipts_index.csv",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/receipt-index/receipts_index.csv",
+      "detail": "A step said it built tools/receipt-index/receipts_index.csv; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-07T03:04Z"
+      ],
+      "firstSeen": "2026-12-08T00:13:38.464Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: runner self-test result for v2 counts as confirmation once it runs\".",
+      "detail": "13 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: runner self-test result; publishing any dataset under hivepunk-310-42f12b5d/ via the publish play\".",
       "evidence": [
-        "step 2026-12-06T23:49Z",
-        "step 2026-12-06T21:25Z",
-        "step 2026-12-06T00:12Z",
-        "step 2026-12-05T21:28Z"
+        "step 2026-12-07T23:11Z",
+        "step 2026-12-07T21:01Z",
+        "step 2026-12-07T17:45Z",
+        "step 2026-12-07T15:35Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-310-D22-tools/qwen-backlog-check/app.json",
-      "check": "D22",
-      "subject": "tools/qwen-backlog-check/app.json",
-      "firstSeen": "2026-12-05T00:00:49.188Z"
-    }
-  ],
-  "said": "3 found",
+  "notSeenAgain": [],
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 2975
+  "elapsedMs": 2963
 }
