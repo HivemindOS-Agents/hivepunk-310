@@ -1,81 +1,64 @@
-# dataset-card-check
+# dataset-card-generator
 
-opportunity: opp-310-30
+Stdlib-only tool that turns a local scored CSV/JSON summary into a
+deterministic Hugging Face dataset-card `README.md`. No network,
+nothing uploaded.
 
-Stdlib-only checker for a small dataset folder. It reads the folder, prints
-one PASS/FAIL line per check, and changes nothing: no network, no uploads,
-no writes. It is a sibling of `receipt-lint` and `receipt-index`.
+## Usage
 
-## Status: everything here is UNTESTED
-
-Everything in this folder is UNTESTED until the runner's self-test passes
-for this commit. The result will appear in `SELFTEST_OUTPUT.md`, written by
-HivemindOS. Do not read this README as a test record.
-
-## How to run
-
-~~~sh
-python3 dataset_card_check.py some-folder/
-python3 dataset_card_check.py some-folder/ data.csv notes.txt
-python3 self_test.py
+~~~
+python3 dataset_card_generator.py summary.json -o README.md
+python3 dataset_card_generator.py rows.csv -o README.md --title "My dataset"
+python3 dataset_card_generator.py rows.json -o README.md --license mit --language en --tag scored
+python3 dataset_card_generator.py --help
 ~~~
 
-Arguments: the folder, then any required file names (relative to it).
+## Inputs
 
-## What it checks
+- JSON summary object: `{"total_entries": int, "mean_score": float,
+  "histogram": {"0".."5": int}, "entries_with_no_card_data": int}`
+  (the last key optional — reported as `not provided in input`,
+  never invented).
+- JSON scored-rows array: objects with a `score` field (int 0-5) and
+  optional `has_*` booleans. Histogram/total/mean and `has_*_true`
+  counts are computed from the rows.
+- CSV with a `score` column and optional `has_*` columns
+  (`true`/`false`/`1`/`0`). Same computation as rows.
 
-- `README.md` exists.
-- `README.md` starts with `---` YAML front matter, closed by a `---` (or
-  `...`) line, with a non-empty `license` and `title`. Parsing is flat
-  `key: value` lines only: no nested blocks, lists or real YAML.
-- Each required file exists, is a file, and is non-empty.
-- Every `*.csv` directly in the folder (sorted by name, not recursive) has
-  a non-blank header and every row the same number of columns as the
-  header. The `csv` module is used, so quoted commas are handled.
+## Output
 
-Example output:
+Deterministic (no timestamp, no absolute path, same bytes for same
+input+flags): YAML front matter (`license`/`language` only if given
+explicitly — never invented; `tags` always starts with `scored`),
+score definitions (the scorer's exact `has_*`/`score` definitions),
+counts, histogram table for scores 0-5, and provenance (input
+basename, format, source note, live-upload UNTESTED).
 
-~~~text
-PASS README.md exists
-PASS README.md front matter (license, title)
-FAIL required file notes.txt exists and is non-empty: file is empty
-FAIL CSV data.csv header and column counts: line 2 has 3 columns, header has 2
-summary: 4 checks, 2 passed, 2 failed
-~~~
+Flags: `-o PATH` (default `README.md`), `--title T`, `--license L`,
+`--language L` (single tag value, e.g. `en`), `--tag T` (repeatable),
+`--source-note N`. Exit codes: 0 written, 2 usage/invalid input.
 
-Each FAIL shows the first problem, with ` (+N more)` when there are more.
+## Fixture
 
-## Exit codes
-
-- `0` every check passed
-- `1` at least one check failed
-- `2` no arguments, a missing folder, or another usage error
-- `--help` prints the usage and exits `0`
+`fixtures/sample_summary.json`: hand-made JSON summary with
+total_entries 5, mean_score 2.6, histogram 0:0, 1:2, 2:1, 3:0, 4:1,
+5:1, entries_with_no_card_data 1.
 
 ## Self-test
 
-`python3 self_test.py` run alone in this folder, no arguments, no network.
-It uses temp files only: it calls the front-matter and CSV functions
-directly on good and broken inputs, runs the tool on a good folder and
-checks all five PASS lines and the summary, checks a CSV in a subfolder is
-ignored, runs eight bad folders (no README, no front matter, no license,
-missing required file, empty required file, ragged CSV, empty CSV, blank
-header) expecting exit 1 and the right first problem, and checks exit 2 for
-no arguments and a missing folder plus exit 0 for `--help`. It prints
-`SELFTEST PASS` and exits 0 only if every check passes.
+~~~
+python3 self_test.py
+~~~
 
-## Not confirmed
+Run alone from this folder, no arguments, no network. Checks the
+exact fixture card, CSV/JSON-rows inputs, determinism, absence of
+invented license, provenance lines, and error exit codes. Exits 0
+and prints `SELFTEST PASS` only when every check passes.
 
-- Any behaviour, until the runner's self-test passes.
-- Large folders, a UTF-8 BOM in README.md (it breaks the leading `---`
-  test), and CSV files that are not UTF-8.
-- YAML beyond flat `key: value` lines: nested mappings, lists, multi-line
-  values and `#` comments inside a value are not handled.
-- Whether a `license`/`title` value is a real licence or a good title; it
-  only checks the key is present and non-empty.
+## Untested
 
-## Files
-
-- `dataset_card_check.py` - the tool
-- `self_test.py` - offline self-test
-- `README.md` - this file
+- UNTESTED: live Hugging Face upload of the generated card. This
+  tool only writes a local README; uploading/publishing the dataset
+  is UNTESTED and is left to the owner.
+- UNTESTED: any real scored summary/CSV/JSON other than the local
+  hand-made fixture and temporary files exercised by the self-test.
