@@ -1,0 +1,6 @@
+[
+  {"id": "edge/no-carddata", "downloads": 10, "description": "Has a description but no cardData at all."},
+  {"id": "edge/null-fields", "downloads": null, "description": null, "cardData": {"license": null, "task_categories": null, "language": null, "description": null}},
+  {"id": "edge/empty-strings", "downloads": 0, "description": "", "cardData": {"license": "", "task_categories": [], "language": ["", "  "], "description": ""}},
+  {"id": "edge/null-carddata", "downloads": 5, "cardData": null}
+]
