@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-09T01:49:14Z",
+  "written_at": "2026-12-09T08:04:03Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -19,10 +19,10 @@
     },
     {
       "id": "dataset-card-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/dataset-card-check/self_test.py",
-      "bundle": "proofs/prf-310-dataset-card-check-92198ed.json",
-      "commit": "92198edfd2ccbd7cab1d7a5fb23932da45e1a73c"
+      "bundle": "proofs/prf-310-dataset-card-check-343fa6a.json",
+      "commit": "343fa6ae65beb54724d25f7331d700ac5601081d"
     },
     {
       "id": "dcode-evaluation-request",
