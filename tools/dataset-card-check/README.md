@@ -70,6 +70,33 @@ category model-card 2, dataset 2, space 1, docs 1; status todo 2,
 doing 2, done 1, blank 1). The original qwen-backlog-check file was
 not in the available tool folders, so its rows are UNCONFIRMED.
 
+## Verify publish package
+
+`verify_publish_package.py` (stdlib, offline, uploads nothing)
+verifies a prepared package directory before the owner's publish
+step:
+
+~~~
+python3 verify_publish_package.py dataset
+~~~
+
+Checks (exit 0 only if all pass, else 2 with `FAIL ...` lines):
+
+- `manifest.json` parses, lists files with no duplicates/unsafe
+  paths, and every listed file exists and is non-empty.
+- `backlog_inventory.csv` has exactly 6 data rows, columns
+  `id,title,category,status,priority`, category counts
+  {dataset:2, docs:1, model-card:2, space:1} and status counts
+  {(blank):1, doing:2, done:1, todo:2}.
+- SHA-256: the package is regenerated deterministically from the
+  CSV (via `prepare_backlog_dataset.py` into a temp dir) and
+  `README.md`, `backlog_inventory.csv`, `summary.json` must match
+  byte-for-byte; `manifest.json` must match semantically ignoring
+  optional `sha256`/`files_sha256` entries, and any such hash
+  entries present must match the actual files.
+- No invented license/language in README front matter,
+  `manifest.json`, or `summary.json`.
+
 ## Self-test
 
 ~~~
@@ -78,16 +105,19 @@ python3 self_test.py
 
 Run alone from this folder, no arguments, no network. Checks the
 exact fixture card, CSV/JSON-rows inputs, determinism, absence of
-invented license, provenance lines, error exit codes, and the
-exact backlog publish package (files, counts, manifest, verify,
-duplicate rejection). Exits 0 and prints `SELFTEST PASS` only when
-every check passes.
+invented license, provenance lines, error exit codes, the exact
+backlog publish package (files, counts, manifest, verify,
+duplicate rejection), and exact pass/fail cases for
+`verify_publish_package.py` (correct-hash pass; tampered file,
+missing listed file, invented license, wrong 5-row counts, and
+bogus manifest entry all fail). Exits 0 and prints `SELFTEST PASS`
+only when every check passes.
 
 ## Untested
 
-- UNTESTED: live Hugging Face upload. These tools only write local
-  files; publishing is done by the owner's publish step, after which
-  the public URL https://huggingface.co/datasets/hivepunk-310-42f12b5d/qwen-backlog-check
+- UNTESTED: live Hugging Face upload. These tools only write/verify
+  local files; publishing is done by the owner's publish step, after
+  which the public URL https://huggingface.co/datasets/hivepunk-310-42f12b5d/qwen-backlog-check
   must be fetched and every named file checked — UNTESTED here.
 - UNTESTED: the original qwen-backlog-check backlog_inventory.csv
   and any real scored summary other than local fixtures/temp files.
