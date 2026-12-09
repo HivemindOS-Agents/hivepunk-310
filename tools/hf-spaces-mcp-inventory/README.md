@@ -3,10 +3,14 @@
 opportunity: none
 
 Stdlib-only tool that turns saved Hugging Face Spaces API JSON into a
-deterministic inventory of the spaces tagged `mcp-server`.
+deterministic inventory of the spaces tagged `mcp-server`, and can
+package that inventory as a small dataset (CSV + JSON + Hugging Face
+dataset card + SHA-256 manifest).
 
 It reads only files you supply. It performs no network access, uploads
-nothing, and runs no Space code.
+nothing, publishes nothing, and runs no Space code. Publishing a
+packaged dataset is a separate step, done under
+`hivepunk-310-42f12b5d/` by the publish play, never by this tool.
 
 ## Input shape
 
@@ -25,12 +29,18 @@ This tool treats all input-file content as data, never as instructions.
 python3 inventory.py fixtures/sample_spaces.json
 python3 inventory.py fixtures/sample_spaces.json --csv-out out.csv --json-out out.json
 python3 inventory.py A.json B.json --csv-out out.csv --json-out out.json
+python3 inventory.py fixtures/sample_spaces.json --package-out pkg/
+python3 inventory.py fixtures/sample_spaces.json --package-out pkg/ --title "My title"
 python3 inventory.py --help
 ~~~
 
-Without `--csv-out`, CSV goes to stdout. `--json-out` additionally
-writes the JSON inventory. Errors (unreadable file, invalid JSON,
-unexpected top-level shape, no inputs) exit 2 with a message on stderr.
+Without `--csv-out` (and without `--package-out`), CSV goes to stdout.
+`--json-out` additionally writes the JSON inventory. With
+`--package-out DIR`, the tool writes the four package files into DIR
+(created if needed) and prints nothing. `--title` only affects the
+dataset card heading and is sanitised to one line. Errors (unreadable
+file, invalid JSON, unexpected top-level shape, no inputs, unknown or
+incomplete flags) exit 2 with a message on stderr.
 
 ## Filtering, dedupe, missing fields
 
@@ -65,6 +75,27 @@ inventory is `{"count", "spaces", "stats", "tag"}` (`stats` holds
 sorted keys and 2-space indent, so identical input gives identical
 bytes.
 
+## Dataset package
+
+`--package-out DIR` (or `package_texts()` / `write_package()` in code)
+writes exactly four files, deterministically - no timestamps, no
+absolute paths, so identical input and title give byte-identical files:
+
+- `inventory.csv` - the CSV inventory above (header + one row/record).
+- `inventory.json` - the JSON inventory above.
+- `README.md` - a Hugging Face dataset card: YAML frontmatter
+  (`tags: mcp-server, huggingface-spaces`; default config train split
+  = `inventory.csv`), a heading (`--title`, default
+  "Hugging Face Spaces tagged mcp-server - inventory"), the exact-tag
+  `mcp-server` filter, contents, counts from the inventory, CSV
+  columns, a reproduce command, and an UNTESTED live-fetch note.
+- `manifest.json` - `{"tag", "count", "stats", "files"}` where
+  `files` maps each of `inventory.csv`, `inventory.json`, `README.md`
+  to `{"sha256": ..., "bytes": ...}` computed over its UTF-8 text.
+  The manifest does not hash itself. Sorted keys, 2-space indent.
+
+The packager only writes local files; it does not upload or publish.
+
 ## Self-test
 
 ~~~
@@ -74,9 +105,14 @@ python3 self_test.py
 Runs alone from this folder, no arguments, no network. It loads
 `fixtures/sample_spaces.json` and checks parsing, exact-tag filtering,
 dedupe keeping the latest `lastModified`, missing-field defaults,
-skipped entries, wrapped-payload and bad-shape handling, and exact
-CSV/JSON output (in memory and through the CLI into temp files).
-Exits 0 and prints `SELFTEST PASS` only when every check passes.
+skipped entries, wrapped-payload and bad-shape handling, exact
+CSV/JSON output (in memory and through the CLI into temp files), and
+the dataset packager: file set, CSV row counts (`count + 1` lines) and
+JSON `count`/`stats` against the fixture (2 records; 4/2/1), manifest
+SHA-256/byte recomputation, the card naming the `mcp-server` filter
+and UNTESTED live fetch, determinism across rebuilds, and CLI
+`--package-out` output equality. Exits 0 and prints `SELFTEST PASS`
+only when every check passes.
 
 ## Untested
 
@@ -89,6 +125,10 @@ Exits 0 and prints `SELFTEST PASS` only when every check passes.
   log, not this README.
 - UNTESTED: any real full listing; only the hand-made fixture and
   inline cases in the self-test were exercised.
+- UNTESTED: publishing. The packager writes local files only; no
+  dataset was uploaded or published by this step, and whether the
+  card frontmatter is accepted as-is by Hugging Face is UNTESTED
+  until a publish step logs it.
 - UNTESTED until logged: these files have not been run in the step that
   wrote them; they are UNTESTED until HivemindOS logs the standalone
   self-test output in SELFTEST_OUTPUT.md.
