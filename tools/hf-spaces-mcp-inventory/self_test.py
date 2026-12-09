@@ -1,4 +1,5 @@
 # self_test.py - no arguments, no network. Exits 0 only if all checks pass.
+import hashlib
 import json
 import subprocess
 import sys
@@ -140,6 +141,9 @@ with tempfile.TemporaryDirectory() as td:
     r = subprocess.run([sys.executable, str(HERE / "inventory.py")],
                        capture_output=True, text=True)
     check("cli no-input exit 2", r.returncode, 2)
+    r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(src), "--nope"],
+                       capture_output=True, text=True)
+    check("cli unknown-flag exit 2", r.returncode, 2)
     r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(td / "missing.json")],
                        capture_output=True, text=True)
     check("cli missing-file exit 2", r.returncode, 2)
@@ -148,9 +152,63 @@ with tempfile.TemporaryDirectory() as td:
     r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(bad)],
                        capture_output=True, text=True)
     check("cli bad-json exit 2", r.returncode, 2)
-    r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(src), "--nope"],
+    r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(src), "--package-out"],
                        capture_output=True, text=True)
-    check("cli unknown-flag exit 2", r.returncode, 2)
+    check("cli incomplete --package-out exit 2", r.returncode, 2)
+
+# 11. Dataset packager: files, hashes, row counts, card, determinism.
+pkg = inventory.package_texts(inv)
+check("package file set", sorted(pkg),
+      ["README.md", "inventory.csv", "inventory.json", "manifest.json"])
+check("package csv exact", pkg["inventory.csv"], expected_csv)
+check("package csv rows = count+1", pkg["inventory.csv"].count("\n"), inv["count"] + 1)
+pkg_json = json.loads(pkg["inventory.json"])
+check("package json count vs fixture", pkg_json["count"], 2)
+check("package json stats vs fixture", pkg_json["stats"],
+      {"entries_seen": 4, "skipped_no_id": 2, "duplicates_removed": 1})
+check("package json equals inventory", pkg_json, inv)
+manifest = json.loads(pkg["manifest.json"])
+check("manifest tag/count/stats", (manifest["tag"], manifest["count"], manifest["stats"]),
+      ("mcp-server", 2, inv["stats"]))
+check("manifest file set (excludes itself)", sorted(manifest["files"]),
+      ["README.md", "inventory.csv", "inventory.json"])
+for name in sorted(manifest["files"]):
+    text = pkg[name]
+    check("manifest sha256 %s" % name, manifest["files"][name]["sha256"],
+          hashlib.sha256(text.encode("utf-8")).hexdigest())
+    check("manifest bytes %s" % name, manifest["files"][name]["bytes"],
+          len(text.encode("utf-8")))
+card = pkg["README.md"]
+check("card names mcp-server filter", "exact tag `mcp-server`" in card, True)
+check("card names UNTESTED live fetch", "UNTESTED live fetch" in card, True)
+check("card has dataset-card frontmatter", card.startswith("---\n"), True)
+check("card points at inventory.csv", "path: inventory.csv" in card, True)
+check("card counts match fixture", "- records: 2" in card and "- entries_seen: 4" in card, True)
+check("package deterministic", inventory.package_texts(inventory.build_inventory([payload])), pkg)
+check("package custom title", inventory.package_texts(inv, "My\n Title   X")["README.md"].splitlines()[10], "# My Title X")
+empty_pkg = inventory.package_texts(none_inv)
+check("empty package csv rows", empty_pkg["inventory.csv"].count("\n"), 1)
+check("empty package json count", json.loads(empty_pkg["inventory.json"])["count"], 0)
+check("empty manifest hashes ok",
+      json.loads(empty_pkg["manifest.json"])["files"]["inventory.csv"]["sha256"],
+      hashlib.sha256(empty_pkg["inventory.csv"].encode("utf-8")).hexdigest())
+
+# 12. CLI --package-out writes the same four files to a temp dir.
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    src = td / "in.json"
+    src.write_text(json.dumps(payload), encoding="utf-8")
+    outdir = td / "pkg" / "nested"
+    r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(src),
+                        "--package-out", str(outdir)],
+                       capture_output=True, text=True)
+    check("cli package exit 0", r.returncode, 0)
+    check("cli package stdout empty", r.stdout, "")
+    written = {p.name: p.read_text(encoding="utf-8") for p in sorted(outdir.iterdir())}
+    check("cli package files match package_texts", written, pkg)
+    wm = json.loads(written["manifest.json"])
+    check("cli package manifest sha csv", wm["files"]["inventory.csv"]["sha256"],
+          hashlib.sha256(written["inventory.csv"].encode("utf-8")).hexdigest())
 
 failed = [c for c in checks if not c[1]]
 for name, ok, got, want in checks:
