@@ -178,9 +178,28 @@ def sha256_text(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _card_title(title):
+    """One-line heading text: the custom title verbatim (surrounding and
+    internal whitespace collapsed to single spaces so it stays one line),
+    or DEFAULT_TITLE only when title is None/blank/non-string."""
+    clean = " ".join(_text(title).split())
+    return clean or DEFAULT_TITLE
+
+
+def _heading_of(card):
+    for line in card.splitlines():
+        if line.startswith("# "):
+            return line
+    return ""
+
+
 def dataset_card_text(inv, title=None):
-    """Deterministic Hugging Face dataset-card README.md text."""
-    clean = " ".join(_text(title).split()) or DEFAULT_TITLE
+    """Deterministic Hugging Face dataset-card README.md text.
+
+    The heading is the first line after the YAML frontmatter (no blank
+    line intervenes), i.e. splitlines()[10]: '---' is line 9.
+    """
+    clean = _card_title(title)
     stats = inv["stats"]
     lines = [
         "---",
@@ -193,7 +212,6 @@ def dataset_card_text(inv, title=None):
         "      - split: train",
         "        path: inventory.csv",
         "---",
-        "",
         "# " + clean,
         "",
         "Deterministic inventory of public Hugging Face Spaces whose",
