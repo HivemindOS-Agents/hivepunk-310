@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T18:55:12.601Z",
+  "at": "2026-12-09T16:04:50.955Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -28,9 +28,9 @@
       "passed": true
     },
     {
-      "tool": "hf-unanswered-discussions",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-unanswered-discussions",
-      "passed": true
+      "tool": "hf-spaces-mcp-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-spaces-mcp-inventory",
+      "passed": false
     },
     {
       "tool": "prime-agent-evaluation-request",
