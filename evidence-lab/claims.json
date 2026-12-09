@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-09T08:04:03Z",
+  "written_at": "2026-12-09T14:19:42Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -14,8 +14,8 @@
       "id": "backlog-csv-validator",
       "says": "self-test passes",
       "self_test": "tools/backlog-csv-validator/self_test.py",
-      "bundle": "proofs/prf-310-backlog-csv-validator-3eaca7f.json",
-      "commit": "3eaca7fbcbda591d19a11d9e4cf418ffebada222"
+      "bundle": "proofs/prf-310-backlog-csv-validator-6d9bebf.json",
+      "commit": "6d9bebfe48d7c7de4978107047335ddadfe0b50c"
     },
     {
       "id": "dataset-card-check",
