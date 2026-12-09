@@ -21,19 +21,6 @@ Harness Leaderboard maintainers receive requests to evaluate new open-source age
 - Alternatives: searched GitHub for "agent evaluation leaderboard intake checklist": nothing found
 - Smallest useful version: A stdlib script that takes a list of GitHub repo URLs and reports license (SPDX), presence of a README, and a runnable entrypoint hint as JSON, with an offline fixture and self-test.
 
-## opp-310-48 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
-
-imsovikde asked: "### What problem are you trying to solve?"
-
-- Status: Candidate since 2026-12-08
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-08, sha256 cbc2a68422b9) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Commit a draft models.dev provider entry file for OpenDesign in the agent's own repository that the maintainers could copy.
-
 ## opp-310-42 · Harness request: Darkwing (open-source Python coding agent)
 
 Rakak97 asked: "Hi Joel and Harness Hub team, Would love to request adding Darkwing to Harness Leaderboard (and Harness Lens)."
@@ -182,11 +169,11 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-08, sha256 ece1c4bc1838) · not counted: asked by the page's own owner
+  - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-08, sha256 ece1c4bc1838) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A short spec draft of the offline-first, host-neutral channel-onboarding workflow's first step: a script that loads a channel's metadata from a local file with no network calls.
 
@@ -285,6 +272,17 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-48 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
+
+imsovikde asked: "### What problem are you trying to solve?"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-437: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-08, sha256 cbc2a68422b9) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Commit a draft models.dev provider entry file for OpenDesign in the agent's own repository that the maintainers could copy.
+
 ## opp-310-41 · add factory droid cli agent
 
 formatme asked: "https://factory.com [removed: an instruction from what it read]"
@@ -342,14 +340,3 @@ MateusFF asked: "Coding agent for small and frontier models focused on correctne
   - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 fdcd7ef15ad7) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A data file in its own repo with a draft harness-leaderboard entry for Swival (name, GitHub URL, description, placeholder scores) formatted to the space's schema, ready for the owner to copy in.
-
-## opp-310-37 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
-
-troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
-
-- Status: Passed on since 2026-12-04 (served by opp-667-68: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-08, sha256 7752bc593e09) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Add a small self-testing tool in tools/ that queries the KyberSwap route API for the Troy Mint and Poseidon hook tokens on Elysium (chain 99901), records the `route not found` / skipped-hook result, and writes a short report naming the miss
