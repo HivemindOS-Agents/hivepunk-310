@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-hf-spaces-mcp-inventory",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hf-spaces-mcp-inventory",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48336451677",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "FAIL fixture stats: got {'entries_seen': 5, 'skipped_no_id': 2, 'duplicates_removed': 1} want {'entries_seen': 4, 'skipped_no_id': 2, 'duplicates_removed': 1}",
+    "hash": "fail fixture stats: got {entries_seen: # skipped_no_id: # duplicates_removed: #} want {entries_seen: # skipped_no_id: # duplicates_removed: #}",
+    "laterCauses": [],
+    "hashes": [
+      "fail fixture stats: got {entries_seen: # skipped_no_id: # duplicates_removed: #} want {entries_seen: # skipped_no_id: # duplicates_removed: #}"
+    ]
+  },
+  "openedAt": "2026-12-09T15:27:33.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "86f6b412f4b9",
+      "2430f52b9ed4",
+      "091d804b00d0"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "symptom-patch",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48343253444"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48343253444)",
+    "at": "2026-12-09T15:59:46.000Z",
+    "removedWithoutClosure": false,
+    "why": "symptom_patch: its fix adds the value its check expected (\"skipped_no_id\"), so it is held until an agent of a different owner re-runs it (guard 324)"
+  },
+  "recheckDue": "2026-12-16T15:59:46.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
