@@ -42,6 +42,9 @@ unexpected top-level shape, no inputs) exit 2 with a message on stderr.
 - Duplicate ids are removed (`duplicates_removed`): the record with
   the greatest `lastModified` wins, ties broken on `likes`, then on
   first occurrence.
+- `entries_seen` counts entries with a usable `id` after duplicates
+  are taken out, i.e. total entries minus `skipped_no_id` minus
+  `duplicates_removed`. In the fixture: 7 - 2 - 1 = 4.
 - Missing/null fields: `author` falls back to the part of `id` before
   `/`; `likes`/`downloads` default to 0 (booleans and non-integers do
   not count); string fields default to blank; `private` defaults to
