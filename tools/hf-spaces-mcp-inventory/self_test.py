@@ -21,6 +21,13 @@ def load_fixture(name="sample_spaces.json"):
     return json.loads((HERE / "fixtures" / name).read_text(encoding="utf-8"))
 
 
+def heading(card):
+    for line in card.splitlines():
+        if line.startswith("# "):
+            return line
+    return ""
+
+
 # 1. Fixture: filter, dedupe (latest lastModified wins), skips, case-sensitivity.
 # entries_seen = total(7) - skipped_no_id(2) - duplicates_removed(1) = 4.
 payload = load_fixture()
@@ -193,6 +200,39 @@ check("empty manifest hashes ok",
       json.loads(empty_pkg["manifest.json"])["files"]["inventory.csv"]["sha256"],
       hashlib.sha256(empty_pkg["inventory.csv"].encode("utf-8")).hexdigest())
 
+# 11b. Custom/default/blank titles: verbatim heading, default only when blank/None.
+default_heading = "# " + inventory.DEFAULT_TITLE
+check("title default constant", inventory.DEFAULT_TITLE,
+      "Hugging Face Spaces tagged mcp-server - inventory")
+# custom via package_texts: exact title, heading is first line after frontmatter
+custom_card = inventory.package_texts(inv, "My Title X")["README.md"]
+check("custom title heading verbatim", heading(custom_card), "# My Title X")
+check("custom title at splitlines[10]", custom_card.splitlines()[10], "# My Title X")
+check("custom title line 9 frontmatter close", custom_card.splitlines()[9], "---")
+check("custom title padded trimmed", heading(inventory.package_texts(inv, "  My Title X  ")["README.md"]), "# My Title X")
+check("custom title via dataset_card_text", heading(inventory.dataset_card_text(inv, "My Title X")), "# My Title X")
+# default: omitted and explicit None
+check("default title omitted heading", heading(card), default_heading)
+check("default title None heading", heading(inventory.package_texts(inv, None)["README.md"]), default_heading)
+check("default title None at splitlines[10]", inventory.package_texts(inv, None)["README.md"].splitlines()[10], default_heading)
+# blank: empty, spaces, newlines/tabs only -> default
+for blank in ("", "   ", "\n  \t\n"):
+    check("blank title %r -> default" % blank,
+          heading(inventory.package_texts(inv, blank)["README.md"]), default_heading)
+# write_package honours custom, default and blank titles on disk
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    d1 = td / "custom"; inventory.write_package(inv, d1, "My Title X")
+    check("write_package custom heading", heading((d1 / "README.md").read_text(encoding="utf-8")), "# My Title X")
+    check("write_package custom at [10]", (d1 / "README.md").read_text(encoding="utf-8").splitlines()[10], "# My Title X")
+    d2 = td / "default"; inventory.write_package(inv, d2)
+    check("write_package default heading", heading((d2 / "README.md").read_text(encoding="utf-8")), default_heading)
+    d3 = td / "blank"; inventory.write_package(inv, d3, "   ")
+    check("write_package blank -> default", heading((d3 / "README.md").read_text(encoding="utf-8")), default_heading)
+    wm = json.loads((d1 / "manifest.json").read_text(encoding="utf-8"))
+    check("write_package custom manifest sha", wm["files"]["README.md"]["sha256"],
+          hashlib.sha256((d1 / "README.md").read_bytes()).hexdigest())
+
 # 12. CLI --package-out writes the same four files to a temp dir.
 with tempfile.TemporaryDirectory() as td:
     td = Path(td)
@@ -209,6 +249,20 @@ with tempfile.TemporaryDirectory() as td:
     wm = json.loads(written["manifest.json"])
     check("cli package manifest sha csv", wm["files"]["inventory.csv"]["sha256"],
           hashlib.sha256(written["inventory.csv"].encode("utf-8")).hexdigest())
+    # CLI --title custom and blank
+    out2 = td / "titled"
+    r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(src),
+                        "--package-out", str(out2), "--title", "My Title X"],
+                       capture_output=True, text=True)
+    check("cli --title custom exit 0", r.returncode, 0)
+    check("cli --title custom heading", heading((out2 / "README.md").read_text(encoding="utf-8")), "# My Title X")
+    check("cli --title custom at [10]", (out2 / "README.md").read_text(encoding="utf-8").splitlines()[10], "# My Title X")
+    out3 = td / "blanktitle"
+    r = subprocess.run([sys.executable, str(HERE / "inventory.py"), str(src),
+                        "--package-out", str(out3), "--title", "   "],
+                       capture_output=True, text=True)
+    check("cli --title blank exit 0", r.returncode, 0)
+    check("cli --title blank -> default", heading((out3 / "README.md").read_text(encoding="utf-8")), default_heading)
 
 failed = [c for c in checks if not c[1]]
 for name, ok, got, want in checks:
