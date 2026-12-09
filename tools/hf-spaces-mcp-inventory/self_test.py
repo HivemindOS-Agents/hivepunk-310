@@ -21,6 +21,7 @@ def load_fixture(name="sample_spaces.json"):
 
 
 # 1. Fixture: filter, dedupe (latest lastModified wins), skips, case-sensitivity.
+# entries_seen = total(7) - skipped_no_id(2) - duplicates_removed(1) = 4.
 payload = load_fixture()
 inv = inventory.build_inventory([payload])
 check("fixture tag", inv["tag"], "mcp-server")
@@ -80,6 +81,7 @@ tie = inventory.build_inventory([[
 ]])
 check("tie kept higher likes first", tie["spaces"][0]["sdk"], "docker")
 check("tie dups", tie["stats"]["duplicates_removed"], 2)
+check("tie entries_seen = 3 valid - 2 dups", tie["stats"]["entries_seen"], 1)
 
 # 7. Missing-field edge cases via normalize_space directly.
 check("null entry skipped", inventory.normalize_space(None), None)
