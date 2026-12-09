@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-hf-spaces-mcp-inventory",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "hf-spaces-mcp-inventory",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48336451677",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "FAIL fixture stats: got {'entries_seen': 5, 'skipped_no_id': 2, 'duplicates_removed': 1} want {'entries_seen': 4, 'skipped_no_id': 2, 'duplicates_removed': 1}",
+    "hash": "fail fixture stats: got {entries_seen: # skipped_no_id: # duplicates_removed: #} want {entries_seen: # skipped_no_id: # duplicates_removed: #}",
+    "laterCauses": [
+      "FAIL package custom title: got '' want '# My Title X'"
+    ],
+    "hashes": [
+      "fail fixture stats: got {entries_seen: # skipped_no_id: # duplicates_removed: #} want {entries_seen: # skipped_no_id: # duplicates_removed: #}",
+      "fail package custom title: got want # my title x"
+    ]
+  },
+  "openedAt": "2026-12-09T15:27:33.000Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "86f6b412f4b9",
+      "2430f52b9ed4",
+      "091d804b00d0",
+      "67c81c594936",
+      "8335a22edae3",
+      "6d9adc0f4f5f",
+      "e69d31e37372",
+      "75575ff256bf"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48376899092"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48376899092)",
+    "at": "2026-12-09T18:41:59.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-16T18:41:59.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
