@@ -5,6 +5,7 @@
 Usage:
     python3 inventory.py INPUT.json [--csv-out OUT.csv] [--json-out OUT.json]
     python3 inventory.py A.json B.json --csv-out out.csv --json-out out.json
+    python3 inventory.py INPUT.json --package-out OUTDIR [--title TITLE]
 
 Input may be a JSON list of Space objects (the /api/spaces response shape),
 or an object with a 'spaces' or 'data' list. Entries without a usable
@@ -16,6 +17,13 @@ kept. Output rows are sorted by id, CSV uses fixed columns and LF line
 endings, and JSON is written with sorted keys, so the same input always
 gives byte-identical output.
 
+Dataset packaging (--package-out DIR): also deterministic. Writes
+inventory.csv, inventory.json, a Hugging Face dataset-card README.md,
+and manifest.json holding SHA-256 hashes and byte counts of the first
+three files. No timestamps, absolute paths, or network access are used,
+so identical input (and title) gives byte-identical files. This tool
+writes local files only; publishing is a separate step.
+
 Stats semantics:
   skipped_no_id       entries with no usable id (incl. non-objects)
   duplicates_removed  tagged entries removed by dedupe
@@ -26,12 +34,16 @@ Live fetching from huggingface.co is UNTESTED in this tool: it only reads
 files you supply. See README.md.
 """
 import csv
+import hashlib
 import io
 import json
 import sys
+from pathlib import Path
 
 TAG = "mcp-server"
 FIELDS = ["id", "author", "sdk", "pipeline_tag", "tags", "likes", "downloads", "createdAt", "lastModified", "private", "space_url"]
+DEFAULT_TITLE = "Hugging Face Spaces tagged mcp-server - inventory"
+PACKAGE_FILES = ("inventory.csv", "inventory.json", "README.md")
 
 
 def _text(value):
@@ -162,6 +174,118 @@ def json_text(inventory):
     return json.dumps(inventory, indent=2, sort_keys=True) + "\n"
 
 
+def sha256_text(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def dataset_card_text(inv, title=None):
+    """Deterministic Hugging Face dataset-card README.md text."""
+    clean = " ".join(_text(title).split()) or DEFAULT_TITLE
+    stats = inv["stats"]
+    lines = [
+        "---",
+        "tags:",
+        "  - mcp-server",
+        "  - huggingface-spaces",
+        "configs:",
+        "  - config_name: default",
+        "    data_files:",
+        "      - split: train",
+        "        path: inventory.csv",
+        "---",
+        "",
+        "# " + clean,
+        "",
+        "Deterministic inventory of public Hugging Face Spaces whose",
+        "`tags` list contains the exact tag `mcp-server` (`MCP-SERVER`",
+        "does not match). Rows are sorted by `id`; duplicate ids keep the",
+        "record with the greatest `lastModified` (ties: `likes`, then",
+        "first occurrence). Entries with no usable `id` are skipped,",
+        "never invented.",
+        "",
+        "## Contents",
+        "",
+        "- `inventory.csv` - one row per kept Space.",
+        "- `inventory.json` - the same inventory as JSON, with stats.",
+        "- `manifest.json` - SHA-256 hashes and byte counts of",
+        "  `inventory.csv`, `inventory.json`, and this card.",
+        "- `README.md` - this dataset card.",
+        "",
+        "## Counts",
+        "",
+        "- records: %d" % inv["count"],
+        "- entries_seen: %d" % stats["entries_seen"],
+        "- skipped_no_id: %d" % stats["skipped_no_id"],
+        "- duplicates_removed: %d" % stats["duplicates_removed"],
+        "",
+        "`entries_seen` is entries with a usable `id` minus",
+        "`duplicates_removed`. CSV columns, in order:",
+        "",
+        "    " + ",".join(FIELDS),
+        "",
+        "Tags are joined with `;` in CSV. Missing/null fields default",
+        "as documented in the generating tool (author derived from `id`,",
+        "numeric counts 0, strings blank, `private` false).",
+        "",
+        "## Reproduce",
+        "",
+        "~~~",
+        "python3 inventory.py INPUT.json --package-out OUTDIR",
+        "~~~|".replace("|", ""),
+        "",
+        "Identical input (and title) gives byte-identical files:",
+        "the card and manifest contain no timestamps or paths.",
+        "",
+        "## Provenance and limitations",
+        "",
+        "Built offline from saved Hugging Face Spaces API JSON",
+        "(the `/api/spaces` response shape). UNTESTED live fetch:",
+        "no live response from `https://huggingface.co/api/spaces`",
+        "was fetched to build this package, so live shape drift,",
+        "pagination, and rate limits are UNTESTED. Counts above are",
+        "for the exact input used, not a claim about all live Spaces.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def package_texts(inv, title=None):
+    """Return {filename: text} for the four packaged files, deterministically.
+
+    manifest.json hashes inventory.csv, inventory.json and README.md
+    (the dataset card); it does not hash itself.
+    """
+    files = {
+        "inventory.csv": csv_text(inv),
+        "inventory.json": json_text(inv),
+        "README.md": dataset_card_text(inv, title),
+    }
+    manifest = {
+        "tag": inv["tag"],
+        "count": inv["count"],
+        "stats": dict(inv["stats"]),
+        "files": {
+            name: {
+                "sha256": sha256_text(text),
+                "bytes": len(text.encode("utf-8")),
+            }
+            for name, text in sorted(files.items())
+        },
+    }
+    files["manifest.json"] = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
+    return files
+
+
+def write_package(inv, out_dir, title=None):
+    """Write package_texts(inv, title) into out_dir. Returns the manifest dict."""
+    files = package_texts(inv, title)
+    dest = Path(out_dir)
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in sorted(files):
+        (dest / name).write_text(files[name], encoding="utf-8")
+    return json.loads(files["manifest.json"])
+
+
 def load_payload(path):
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
@@ -171,17 +295,23 @@ def main(argv):
     inputs = []
     csv_out = None
     json_out = None
+    package_out = None
+    title = None
     i = 0
     while i < len(argv):
         arg = argv[i]
         if arg in ("--help", "-h"):
             print(__doc__.strip())
             return 0
-        elif arg in ("--csv-out", "--json-out") and i + 1 < len(argv):
+        elif arg in ("--csv-out", "--json-out", "--package-out", "--title") and i + 1 < len(argv):
             if arg == "--csv-out":
                 csv_out = argv[i + 1]
-            else:
+            elif arg == "--json-out":
                 json_out = argv[i + 1]
+            elif arg == "--package-out":
+                package_out = argv[i + 1]
+            else:
+                title = argv[i + 1]
             i += 2
         elif arg.startswith("--"):
             print("error: unknown or incomplete argument: %s" % arg, file=sys.stderr)
@@ -198,6 +328,13 @@ def main(argv):
     except (OSError, ValueError) as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
+    if package_out:
+        try:
+            write_package(inv, package_out, title)
+        except OSError as exc:
+            print("error: %s" % exc, file=sys.stderr)
+            return 2
+        return 0
     if csv_out:
         with open(csv_out, "w", encoding="utf-8", newline="") as fh:
             fh.write(csv_text(inv))
