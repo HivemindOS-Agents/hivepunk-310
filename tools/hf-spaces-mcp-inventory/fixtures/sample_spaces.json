@@ -1,0 +1,51 @@
+[
+  {
+    "id": "alice/mcp-bookmark-server",
+    "author": "alice",
+    "sdk": "docker",
+    "pipeline_tag": null,
+    "tags": ["mcp-server", "docker"],
+    "likes": 12,
+    "downloads": 340,
+    "createdAt": "2025-01-02T03:04:05.000Z",
+    "lastModified": "2025-06-01T00:00:00.000Z",
+    "private": false
+  },
+  {
+    "id": "bob/plain-demo",
+    "author": "bob",
+    "sdk": "gradio",
+    "pipeline_tag": "text-classification",
+    "tags": ["demo"],
+    "likes": 3,
+    "downloads": 10,
+    "createdAt": "2025-02-01T00:00:00.000Z",
+    "lastModified": "2025-02-02T00:00:00.000Z",
+    "private": false
+  },
+  {
+    "id": "alice/mcp-bookmark-server",
+    "author": "alice",
+    "sdk": "docker",
+    "tags": ["mcp-server"],
+    "likes": 9,
+    "lastModified": "2025-03-01T00:00:00.000Z",
+    "private": false
+  },
+  {
+    "id": "carol/mcp-notes",
+    "tags": ["mcp-server", "mcp-server", " notes "],
+    "likes": null
+  },
+  {
+    "sdk": "gradio",
+    "tags": ["mcp-server"]
+  },
+  "not-an-object",
+  {
+    "id": "dave/mcp-case",
+    "author": "dave",
+    "tags": ["MCP-SERVER"],
+    "likes": 1
+  }
+]
