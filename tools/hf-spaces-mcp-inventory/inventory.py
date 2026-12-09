@@ -16,6 +16,12 @@ kept. Output rows are sorted by id, CSV uses fixed columns and LF line
 endings, and JSON is written with sorted keys, so the same input always
 gives byte-identical output.
 
+Stats semantics:
+  skipped_no_id       entries with no usable id (incl. non-objects)
+  duplicates_removed  tagged entries removed by dedupe
+  entries_seen        entries with a usable id, minus duplicates_removed
+                      (= total entries - skipped_no_id - duplicates_removed)
+
 Live fetching from huggingface.co is UNTESTED in this tool: it only reads
 files you supply. See README.md.
 """
@@ -107,7 +113,11 @@ def dedupe_spaces(records):
 
 
 def build_inventory(payloads):
-    """payloads: iterable of decoded JSON values. Returns inventory dict."""
+    """payloads: iterable of decoded JSON values. Returns inventory dict.
+
+    entries_seen counts entries with a usable id after duplicates_removed
+    are taken out: valid-id entries minus tagged duplicates removed.
+    """
     kept = []
     skipped = 0
     seen_ids = 0
@@ -126,7 +136,7 @@ def build_inventory(payloads):
         "count": len(spaces),
         "spaces": spaces,
         "stats": {
-            "entries_seen": seen_ids,
+            "entries_seen": seen_ids - dups,
             "skipped_no_id": skipped,
             "duplicates_removed": dups,
         },
