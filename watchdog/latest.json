@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-08T00:13:38.464Z",
+  "at": "2026-12-09T00:12:11.498Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,32 +41,6 @@
   ],
   "findings": [
     {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-08T00:13:38.464Z"
-    },
-    {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-08T00:13:38.464Z"
-    },
-    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -103,23 +77,60 @@
       "firstSeen": "2026-12-08T00:13:38.464Z"
     },
     {
+      "id": "wd-310-D22-tools/backlog-csv-validator/backlog_inventory.csv",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/backlog-csv-validator/backlog_inventory.csv",
+      "detail": "A step said it built tools/backlog-csv-validator/backlog_inventory.csv; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-08T15:14Z"
+      ],
+      "firstSeen": "2026-12-09T00:12:11.498Z"
+    },
+    {
+      "id": "wd-310-D22-tools/backlog-csv-validator/summary.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/backlog-csv-validator/summary.json",
+      "detail": "A step said it built tools/backlog-csv-validator/summary.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-08T17:24Z"
+      ],
+      "firstSeen": "2026-12-09T00:12:11.498Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "13 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: runner self-test result; publishing any dataset under hivepunk-310-42f12b5d/ via the publish play\".",
+      "detail": "21 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host publish step: publish under hivepunk-310-42f12b5d/qwen-backlog-check and fetch-verify the publi…",
       "evidence": [
-        "step 2026-12-07T23:11Z",
-        "step 2026-12-07T21:01Z",
-        "step 2026-12-07T17:45Z",
-        "step 2026-12-07T15:35Z"
+        "step 2026-12-08T22:19Z",
+        "step 2026-12-08T19:54Z",
+        "step 2026-12-08T17:24Z",
+        "step 2026-12-08T15:14Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
-  "notSeenAgain": [],
+  "notSeenAgain": [
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+      "firstSeen": "2026-12-08T00:13:38.464Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+      "firstSeen": "2026-12-08T00:13:38.464Z"
+    }
+  ],
   "said": "6 found",
   "requests": 23,
-  "elapsedMs": 2963
+  "elapsedMs": 3202
 }
