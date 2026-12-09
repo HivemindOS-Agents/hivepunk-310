@@ -15,9 +15,24 @@ Result: total_rows, columns, category_counts, status_counts, errors, ok.
 A blank category/status counts as '(blank)'. Blank lines are skipped and
 ids are trimmed.
 
+Header/parse errors (ok=False, checked in this order):
+  - unparseable CSV (strict quoting, e.g. an unterminated quote):
+    'cannot parse CSV: ...'
+  - empty input (no header row, incl. whitespace/BOM only)
+  - 'blank column name at position N' for each empty header field
+  - 'duplicate column: NAME' for each repeated header name (once)
+  - 'missing required column: id' / 'missing required column: title'
+Header errors return before row counting beyond total_rows.
+
+Status codes from handle(): 200 ok, 400 unreadable body, 404 unknown
+route, 405 wrong method on a known route, 413 body over MAX_BYTES.
+Oversize is checked before body parsing (and after the method check
+on known routes). The header row is stripped of a leading BOM.
+
 NOTE: analyze_text() re-implements the validator's counts from observed
 behaviour (the validator source was not visible when this was written).
-UNTESTED against the validator's own output.
+UNTESTED against the validator's own output. The live serve() socket
+path is UNTESTED by the in-process self-test.
 """
 import csv
 import html
@@ -38,7 +53,7 @@ def analyze_text(text):
               "category_counts": {}, "status_counts": {}, "errors": errors}
     text = text.lstrip("\ufeff")
     try:
-        rows = [r for r in csv.reader(io.StringIO(text, newline=""))
+        rows = [r for r in csv.reader(io.StringIO(text, newline=""), strict=True)
                 if any(c.strip() for c in r)]
     except csv.Error as exc:
         errors.append("cannot parse CSV: %s" % exc)
@@ -50,6 +65,18 @@ def analyze_text(text):
     result["columns"] = header
     data = rows[1:]
     result["total_rows"] = len(data)
+    # Blank and duplicate header names, in column order.
+    seen_cols = set()
+    reported_dups = set()
+    for pos, name in enumerate(header, start=1):
+        if not name:
+            errors.append("blank column name at position %d" % pos)
+        elif name in seen_cols:
+            if name not in reported_dups:
+                errors.append("duplicate column: %s" % name)
+                reported_dups.add(name)
+        else:
+            seen_cols.add(name)
     for req in REQUIRED:
         if req not in header:
             errors.append("missing required column: %s" % req)
@@ -176,13 +203,26 @@ def serve(port=8000):
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(out)))
             self.end_headers()
-            self.wfile.write(out)
+            if method != "HEAD":
+                self.wfile.write(out)
 
         def do_GET(self):
             self._go("GET")
 
         def do_POST(self):
             self._go("POST")
+
+        def do_PUT(self):
+            self._go("PUT")
+
+        def do_DELETE(self):
+            self._go("DELETE")
+
+        def do_PATCH(self):
+            self._go("PATCH")
+
+        def do_HEAD(self):
+            self._go("HEAD")
 
     srv = HTTPServer(("127.0.0.1", port), Handler)
     print("serving on http://127.0.0.1:%d/ (Ctrl-C to stop)" % port)
