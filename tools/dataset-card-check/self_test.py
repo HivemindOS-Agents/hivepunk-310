@@ -4,7 +4,9 @@ Run with no arguments and no network from this folder:
     python3 self_test.py
 Exits 0 and prints SELFTEST PASS only when every check passes.
 """
+import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TOOL = HERE / "dataset_card_generator.py"
 PREP = HERE / "prepare_backlog_dataset.py"
+VERIFIER = HERE / "verify_publish_package.py"
 BACKLOG = HERE / "backlog_inventory.csv"
 FIXTURE = HERE / "fixtures" / "sample_summary.json"
 FAILURES = []
@@ -32,7 +35,8 @@ def main():
     sys.path.insert(0, str(HERE))
     import dataset_card_generator as g
     import prepare_backlog_dataset as p
-    check(TOOL.is_file() and PREP.is_file() and BACKLOG.is_file(), "tools/backlog present")
+    import verify_publish_package as v
+    check(TOOL.is_file() and PREP.is_file() and VERIFIER.is_file() and BACKLOG.is_file(), "tools/backlog present")
     readme = HERE / "README.md"
     check(readme.is_file(), "README present")
     if readme.is_file():
@@ -40,6 +44,7 @@ def main():
         check("UNTESTED" in r and "upload" in r.lower(), "README marks live upload UNTESTED")
         check("sample_summary.json" in r, "README documents fixture")
         check("qwen-backlog-check" in r and "prepare_backlog_dataset.py" in r, "README documents backlog package")
+        check("verify_publish_package.py" in r and "SHA-256" in r, "README documents verifier")
     check(FIXTURE.is_file(), "fixture present")
     stats, fmt = g.load_input(FIXTURE)
     check(fmt == "json-summary", "fixture fmt json-summary")
@@ -53,7 +58,6 @@ def main():
     check("- entries_with_no_card_data: 1" in card, "no-cardData in card")
     check("- input_file: sample_summary.json" in card, "provenance basename")
     check(card == g.generate_card(stats, FIXTURE.name, fmt), "deterministic generate")
-    # Backlog package: exact known 6-row fixture.
     s = p.analyze(BACKLOG)
     check(s["total_rows"] == 6, "backlog total_rows 6")
     check(s["columns"] == ["id", "title", "category", "status", "priority"], "backlog columns exact")
@@ -64,6 +68,7 @@ def main():
     check("license:" not in bcard.split("---")[1], "backlog card no invented license")
     check("- total_rows: 6" in bcard and "- model-card: 2" in bcard and "UNTESTED" in bcard, "backlog card counts/UNTESTED")
     check(bcard == p.generate_card(s, p.DEFAULT_REPO), "backlog card deterministic")
+    check(v.EXPECTED_TOTAL == 6 and v.EXPECTED_CATEGORY == s["category_counts"] and v.EXPECTED_STATUS == s["status_counts"], "verifier expected counts exact")
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         out1, out2 = td / "a.md", td / "b.md"
@@ -85,7 +90,6 @@ def main():
         check(run(TOOL, [bad2]).returncode == 2, "score out of range exits 2")
         check(run(TOOL, [td / "missing.json"]).returncode == 2, "missing input exits 2")
         check(run(TOOL, []).returncode == 2, "no args exits 2")
-        # Publish package end-to-end, determinism, verification.
         pkg1, pkg2 = td / "pkg1", td / "pkg2"
         r1 = run(PREP, [BACKLOG, "-o", pkg1]); r2 = run(PREP, [BACKLOG, "-o", pkg2])
         check(r1.returncode == 0 and r2.returncode == 0, "prepare exit 0")
@@ -111,6 +115,53 @@ def main():
         check(run(PREP, [BACKLOG, "--bogus"]).returncode == 2, "prepare unknown option exits 2")
         rh = run(PREP, ["--help"])
         check(rh.returncode == 0 and "--verify" in rh.stdout, "prepare --help documents verify")
+        # --- verify_publish_package.py exact pass/fail checks ---
+        pkg = td / "vpkg"
+        check(run(PREP, [BACKLOG, "-o", pkg]).returncode == 0, "vprepare exit 0")
+        check(v.verify_package(pkg) == [], "verifier passes good package exactly")
+        rv = run(VERIFIER, [pkg])
+        check(rv.returncode == 0 and "verify ok" in rv.stdout and "UNTESTED" in rv.stdout, "verifier CLI pass exit 0")
+        check(run(VERIFIER, []).returncode == 2, "verifier no args exits 2")
+        check(run(VERIFIER, [td / "nope"]).returncode == 2, "verifier missing dir exits 2")
+        vh = run(VERIFIER, ["--help"])
+        check(vh.returncode == 0 and "SHA-256" in vh.stdout, "verifier --help documents checks")
+        # Correct injected sha256 entries still pass.
+        pkg_h = td / "vpkg_h"; shutil.copytree(pkg, pkg_h)
+        mh = json.loads((pkg_h / "manifest.json").read_text(encoding="utf-8"))
+        mh["sha256"] = {n: hashlib.sha256((pkg_h / n).read_bytes()).hexdigest() for n in p.NAMED_FILES if n != "manifest.json"}
+        (pkg_h / "manifest.json").write_text(json.dumps(mh, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        check(v.verify_package(pkg_h) == [], "verifier passes correct manifest sha256")
+        mh["sha256"]["summary.json"] = "0" * 64
+        (pkg_h / "manifest.json").write_text(json.dumps(mh, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        check(any("sha256 mismatch" in x for x in v.verify_package(pkg_h)), "verifier fails wrong manifest sha256")
+        check(run(VERIFIER, [pkg_h]).returncode == 2, "verifier wrong sha256 CLI exits 2")
+        # Tampered content file fails regenerated-hash comparison.
+        pkg_t = td / "vpkg_t"; shutil.copytree(pkg, pkg_t)
+        (pkg_t / "README.md").write_text((pkg_t / "README.md").read_text(encoding="utf-8") + "tampered\n", encoding="utf-8")
+        check(any("sha256 mismatch vs regenerated" in x for x in v.verify_package(pkg_t)), "verifier fails tampered README")
+        # Missing listed file fails.
+        pkg_m = td / "vpkg_m"; shutil.copytree(pkg, pkg_m); (pkg_m / "summary.json").unlink()
+        check(any("missing listed file: summary.json" in x for x in v.verify_package(pkg_m)), "verifier fails missing listed file")
+        # Manifest listing a nonexistent file fails.
+        pkg_b = td / "vpkg_b"; shutil.copytree(pkg, pkg_b)
+        mb = json.loads((pkg_b / "manifest.json").read_text(encoding="utf-8")); mb["files"] = list(mb["files"]) + ["ghost.txt"]
+        (pkg_b / "manifest.json").write_text(json.dumps(mb, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        check(any("missing listed file: ghost.txt" in x for x in v.verify_package(pkg_b)), "verifier fails manifest ghost file")
+        # Invented license/language in front matter fails.
+        pkg_l = td / "vpkg_l"; shutil.copytree(pkg, pkg_l)
+        txt = (pkg_l / "README.md").read_text(encoding="utf-8")
+        (pkg_l / "README.md").write_text(txt.replace("tags:", "license: mit\nlanguage: [en]\ntags:", 1), encoding="utf-8")
+        probs_l = v.verify_package(pkg_l)
+        check(any("invented license" in x for x in probs_l) and any("invented language" in x for x in probs_l), "verifier fails invented license/language")
+        # Wrong row count (5-row package) fails expected-count checks.
+        five = td / "five.csv"
+        rows = BACKLOG.read_text(encoding="utf-8").strip().splitlines()
+        five.write_text("\n".join(rows[:6]) + "\n", encoding="utf-8")
+        pkg5 = td / "vpkg5"
+        check(run(PREP, [five, "-o", pkg5]).returncode == 0, "prepare 5-row exit 0")
+        probs5 = v.verify_package(pkg5)
+        check(any("total_rows 5 != 6" in x for x in probs5), "verifier fails 5-row total")
+        check(run(VERIFIER, [pkg5]).returncode == 2, "verifier 5-row CLI exits 2")
     if FAILURES:
         print("selftest failures (%d):" % len(FAILURES))
         for f in FAILURES:
