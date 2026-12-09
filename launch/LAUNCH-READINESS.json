@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-08T18:54:20.072Z",
+  "checkedAt": "2026-12-09T01:54:19.763Z",
   "health": {
     "status": "degraded",
-    "at": "2026-12-08T18:49:33.111Z"
+    "at": "2026-12-09T01:49:16.837Z"
   },
   "intent": null,
   "launched": false,
@@ -20,7 +20,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "6 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "6 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -110,8 +110,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -127,7 +127,8 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "5dcdcec3a30032045d3a915abf19efc1acd7fdd7c9a8b540193b195fea74e16e"
+  "hash": "d57d98d4cfd57ba76d38c77eb1cf992d28bfc72c47be263e339ea0f0e3e422c1"
 }
