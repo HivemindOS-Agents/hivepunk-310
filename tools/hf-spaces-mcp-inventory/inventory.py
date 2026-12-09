@@ -24,6 +24,12 @@ three files. No timestamps, absolute paths, or network access are used,
 so identical input (and title) gives byte-identical files. This tool
 writes local files only; publishing is a separate step.
 
+Custom title: a non-blank string title is placed verbatim (surrounding
+and internal whitespace collapsed to single spaces so it stays one
+line) as the card heading line '# <title>', immediately after the
+YAML frontmatter. DEFAULT_TITLE is used only when title is None,
+blank/whitespace-only, or not a string.
+
 Stats semantics:
   skipped_no_id       entries with no usable id (incl. non-objects)
   duplicates_removed  tagged entries removed by dedupe
@@ -179,10 +185,18 @@ def sha256_text(text):
 
 
 def _card_title(title):
-    """One-line heading text: the custom title verbatim (surrounding and
-    internal whitespace collapsed to single spaces so it stays one line),
-    or DEFAULT_TITLE only when title is None/blank/non-string."""
-    clean = " ".join(_text(title).split())
+    """One-line heading text for the dataset card.
+
+    A string title with any non-whitespace content is used verbatim
+    apart from collapsing surrounding/internal whitespace (including
+    newlines) to single spaces, so e.g. 'My Title X' -> 'My Title X'
+    and the heading line is exactly '# My Title X'. DEFAULT_TITLE is
+    returned only when title is None, blank/whitespace-only, or not
+    a string (numbers, bool, bytes, lists, dicts, objects, ...).
+    """
+    if not isinstance(title, str):
+        return DEFAULT_TITLE
+    clean = " ".join(title.split())
     return clean or DEFAULT_TITLE
 
 
@@ -197,7 +211,10 @@ def dataset_card_text(inv, title=None):
     """Deterministic Hugging Face dataset-card README.md text.
 
     The heading is the first line after the YAML frontmatter (no blank
-    line intervenes), i.e. splitlines()[10]: '---' is line 9.
+    line intervenes), i.e. splitlines()[10]: '---' is line 9. For a
+    custom string title such as 'My Title X' that line is verbatim
+    '# My Title X'; DEFAULT_TITLE is used only for blank/None/non-
+    string titles (see _card_title).
     """
     clean = _card_title(title)
     stats = inv["stats"]
@@ -271,7 +288,9 @@ def package_texts(inv, title=None):
     """Return {filename: text} for the four packaged files, deterministically.
 
     manifest.json hashes inventory.csv, inventory.json and README.md
-    (the dataset card); it does not hash itself.
+    (the dataset card); it does not hash itself. `title` is passed
+    through to dataset_card_text unchanged (custom verbatim heading,
+    or DEFAULT_TITLE only when blank/None/non-string).
     """
     files = {
         "inventory.csv": csv_text(inv),
@@ -309,6 +328,9 @@ def load_payload(path):
         return json.load(fh)
 
 
+_VALUE_FLAGS = ("--csv-out", "--json-out", "--package-out", "--title")
+
+
 def main(argv):
     inputs = []
     csv_out = None
@@ -318,19 +340,32 @@ def main(argv):
     i = 0
     while i < len(argv):
         arg = argv[i]
-        if arg in ("--help", "-h"):
+        # Support --flag=value as well as --flag value.
+        inline = None
+        flag = arg
+        if arg.startswith("--") and "=" in arg:
+            flag, inline = arg.split("=", 1)
+        if flag in ("--help", "-h") and inline is None:
             print(__doc__.strip())
             return 0
-        elif arg in ("--csv-out", "--json-out", "--package-out", "--title") and i + 1 < len(argv):
-            if arg == "--csv-out":
-                csv_out = argv[i + 1]
-            elif arg == "--json-out":
-                json_out = argv[i + 1]
-            elif arg == "--package-out":
-                package_out = argv[i + 1]
+        elif flag in _VALUE_FLAGS:
+            if inline is not None:
+                value = inline
+                i += 1
+            elif i + 1 < len(argv):
+                value = argv[i + 1]
+                i += 2
             else:
-                title = argv[i + 1]
-            i += 2
+                print("error: unknown or incomplete argument: %s" % arg, file=sys.stderr)
+                return 2
+            if flag == "--csv-out":
+                csv_out = value
+            elif flag == "--json-out":
+                json_out = value
+            elif flag == "--package-out":
+                package_out = value
+            else:
+                title = value
         elif arg.startswith("--"):
             print("error: unknown or incomplete argument: %s" % arg, file=sys.stderr)
             return 2
