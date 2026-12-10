@@ -278,7 +278,7 @@ def reconcile(pkgdir, raw_path=None, allow_subset=False):
     except CheckFailure:
         raise
 
-    &nbsp;   run("manifest", check_manifest, pkgdir, manifest)
+    run("manifest", check_manifest, pkgdir, manifest)
     run("inventory-json", check_inventory_json, inv_doc)
     run("csv-vs-json", check_csv_vs_json, csv_rows, inv_doc, allow_subset)
     run("readme-rows", check_card_rows, readme_text, manifest, csv_rows)
