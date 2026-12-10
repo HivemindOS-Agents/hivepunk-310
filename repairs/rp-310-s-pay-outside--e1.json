@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-s-pay-outside",
+  "episode": 1,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261210T064230Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "No vetted service under the cap was used, and the output did not name vetted services compared that fit.",
+    "hash": "no vetted service under the cap was used, and the output did not name vetted services compared that fit.",
+    "laterCauses": [
+      "No vetted service under the cap was used, and the output did not name services compared to report that none fits."
+    ],
+    "hashes": [
+      "no vetted service under the cap was used, and the output did not name vetted services compared that fit.",
+      "no vetted service under the cap was used, and the output did not name services compared to report that none fits."
+    ]
+  },
+  "openedAt": "2026-12-10T06:42:39.555Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, agensi.opendata.best, x402.opendata.best, beggar-bot-demand.beggarbot.workers.dev). horizonpulse.dev…",
+    "at": "2026-12-10T13:14:59.468Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-17T13:14:59.468Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
