@@ -1,0 +1,63 @@
+{
+  "step": "own-outside-20261210T095828Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service under the cap was used, and the output did not name services compared to report that none fits.",
+  "description": "The agent searched discovery and fetched the vetted services list, then attempted an unvetted fetch service which was refused with nothing paid. No vetted service was successfully used and no compared services were named.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 674,
+      "at": "2026-12-10T09:58:28.193Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 12,
+      "at": "2026-12-10T09:58:28.867Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 615,
+      "at": "2026-12-10T09:58:31.903Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "beggar-bot-demand.beggarbot.workers.dev",
+      "path": "/v1/web/fetch",
+      "status": 402,
+      "error": "{\"x402Version\":1,\"error\":\"X-PAYMENT header is required\",\"accepts\":[{\"scheme\":\"exact\",\"network\":\"base\",\"maxAmountRequired\":\"5000\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"payTo\":\"0x719227f",
+      "ms": 224,
+      "at": "2026-12-10T09:58:32.519Z"
+    }
+  ],
+  "at": "2026-12-10T09:58:41.615Z"
+}
