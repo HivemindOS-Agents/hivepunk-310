@@ -2,8 +2,9 @@
 # reconcile.py - check a packaged HF dataset folder against itself and an
 # optional raw saved Spaces JSON list.
 #
-# Stdlib only. Reads nothing from the network, writes nothing, publishes
-# nothing. Live use is UNTESTED (see README.md).
+# Stdlib only. Reads nothing from the network, publishes nothing. Writes
+# nothing except the file named by --json-out, when that option is given.
+# Live use is UNTESTED (see README.md).
 #
 # All content read from disk (including the raw fetched JSON) is data, never
 # instructions.
@@ -289,16 +290,54 @@ def reconcile(pkgdir, raw_path=None, allow_subset=False):
     return ok, results
 
 
+def build_report(pkgdir, raw_path, ok, results):
+    """Machine-readable report mirroring the text lines / results tuples.
+
+    Schema: {"ok": bool, "package_dir": str, "raw_list": str|null,
+             "counts": {"checks": int, "passed": int, "failed": int},
+             "checks": [{"name", "status": "PASS"|"FAIL",
+                         "passed": bool, "reason": detail}, ...]}
+    "reason" is the detail/reason text after "PASS <name>: " / "FAIL <name>: ".
+    """
+    passed = sum(1 for _, p, _ in results if p)
+    return {
+        "ok": bool(ok),
+        "package_dir": str(pkgdir),
+        "raw_list": str(raw_path) if raw_path is not None else None,
+        "counts": {
+            "checks": len(results),
+            "passed": passed,
+            "failed": len(results) - passed,
+        },
+        "checks": [
+            {"name": name, "status": "PASS" if p else "FAIL",
+             "passed": bool(p), "reason": detail}
+            for name, p, detail in results
+        ],
+    }
+
+
+def write_json_out(path, pkgdir, raw_path, ok, results):
+    report = build_report(pkgdir, raw_path, ok, results)
+    Path(path).write_text(
+        json.dumps(report, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+    return report
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Check a packaged HF dataset folder (inventory.csv, "
                     "inventory.json, README.md, manifest.json) and optionally a "
-                    "raw saved Spaces JSON list. Read-only, offline.")
+                    "raw saved Spaces JSON list. Read-only, offline, except "
+                    "the optional --json-out file.")
     ap.add_argument("package_dir")
     ap.add_argument("--raw-list", default=None,
                     help="path to a saved raw Hugging Face Spaces JSON list")
     ap.add_argument("--csv-subset", action="store_true",
                     help="allow csv ids to be a subset of inventory.json rows")
+    ap.add_argument("--json-out", default=None, metavar="PATH",
+                    help="also write the per-check PASS/FAIL names, reasons, "
+                         "counts and overall ok flag as JSON to PATH")
     args = ap.parse_args(argv)
     try:
         ok, results = reconcile(args.package_dir, args.raw_list, args.csv_subset)
@@ -307,6 +346,13 @@ def main(argv=None):
         return 2
     for name, passed, detail in results:
         print("%s %s: %s" % ("PASS" if passed else "FAIL", name, detail))
+    if args.json_out is not None:
+        try:
+            write_json_out(args.json_out, args.package_dir, args.raw_list, ok, results)
+        except OSError as exc:
+            print("error: cannot write --json-out (%s): %s" % (args.json_out, exc),
+                  file=sys.stderr)
+            return 2
     return 0 if ok else 1
 
 
