@@ -196,7 +196,7 @@ def build_inventory(raw_list):
         if (rec["lastModified"], rec["likes"]) > (cur["lastModified"], cur["likes"]):
             best[rec["id"]] = rec
     spaces = [best[k] for k in sorted(best)]
-    return {"tag": TAG, "count": len(spaces), "spaces": spaces, "stats": {"entries_seen": seen_ids - dups, "skipped_no_id": skipped, "duplicates_removed": dups}}
+    return {"tag": TAG, "count": len(spaces), "spaces": spaces, "stats": {"entries_seen": seen_ids, "skipped_no_id": skipped, "duplicates_removed": dups}}
 
 def csv_text(inv):
     buf = io.StringIO(newline="")
