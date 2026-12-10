@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T14:55:23.756Z",
+  "at": "2026-12-10T15:45:19.252Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -35,7 +35,7 @@
     {
       "tool": "hf-package-reconcile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-package-reconcile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hf-spaces-mcp-inventory",
