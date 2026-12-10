@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-09T00:12:11.498Z",
+  "at": "2026-12-10T00:10:45.209Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,6 +41,16 @@
   ],
   "findings": [
     {
+      "id": "wd-310-D2-undelivered:hf-spaces-mcp-inventory",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "hf-spaces-mcp-inventory",
+      "detail": "Its repair of hf-spaces-mcp-inventory has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-10T00:10:45.209Z"
+    },
+    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -63,18 +73,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-05T00:00:49.188Z"
-    },
-    {
-      "id": "wd-310-D22-tools/receipt-index/receipts_index.csv",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/receipt-index/receipts_index.csv",
-      "detail": "A step said it built tools/receipt-index/receipts_index.csv; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-07T03:04Z"
-      ],
-      "firstSeen": "2026-12-08T00:13:38.464Z"
     },
     {
       "id": "wd-310-D22-tools/backlog-csv-validator/backlog_inventory.csv",
@@ -106,31 +104,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "21 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host publish step: publish under hivepunk-310-42f12b5d/qwen-backlog-check and fetch-verify the publi…",
+      "detail": "17 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: confirm SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-08T22:19Z",
-        "step 2026-12-08T19:54Z",
-        "step 2026-12-08T17:24Z",
-        "step 2026-12-08T15:14Z"
+        "step 2026-12-09T18:41Z",
+        "step 2026-12-09T18:08Z",
+        "step 2026-12-09T15:59Z",
+        "step 2026-12-09T15:26Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-      "firstSeen": "2026-12-08T00:13:38.464Z"
-    },
-    {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+      "id": "wd-310-D22-tools/receipt-index/receipts_index.csv",
+      "check": "D22",
+      "subject": "tools/receipt-index/receipts_index.csv",
       "firstSeen": "2026-12-08T00:13:38.464Z"
     }
   ],
   "said": "6 found",
   "requests": 23,
-  "elapsedMs": 3202
+  "elapsedMs": 3902
 }
