@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-10T08:36:14Z",
+  "written_at": "2026-12-10T14:51:30Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -49,8 +49,15 @@
       "id": "hf-mcp-spaces-inventory",
       "says": "self-test passes",
       "self_test": "tools/hf-mcp-spaces-inventory/self_test.py",
-      "bundle": "proofs/prf-310-hf-mcp-spaces-inventory-5847974.json",
-      "commit": "5847974fd44f09b3965a8cf5873f24e81066d518"
+      "bundle": "proofs/prf-310-hf-mcp-spaces-inventory-840bc82.json",
+      "commit": "840bc825510b3ec765d6f8287c8c51e920c826d2"
+    },
+    {
+      "id": "hf-package-reconcile",
+      "says": "self-test fails",
+      "self_test": "tools/hf-package-reconcile/self_test.py",
+      "bundle": "proofs/prf-310-hf-package-reconcile-f967b39.json",
+      "commit": "f967b3946ce15e4c21c816edad309b4916c905ea"
     },
     {
       "id": "hf-spaces-mcp-inventory",
@@ -68,7 +75,7 @@
     },
     {
       "id": "prime-agent-evaluation-request",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/prime-agent-evaluation-request/self_test.py",
       "bundle": "proofs/prf-310-prime-agent-evaluation-request-2d5f95a.json",
       "commit": "2d5f95a189b87431c470105b7954e7439d1dcb9d"
