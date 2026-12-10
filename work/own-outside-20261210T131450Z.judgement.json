@@ -1,0 +1,82 @@
+{
+  "step": "own-outside-20261210T131450Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, agensi.opendata.best, x402.opendata.best, beggar-bot-demand.beggarbot.workers.dev). horizonpulse.dev…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported that no vetted outside service under $1 fits this step and named the services it compared: horizonpulse.dev, agensi.opendata.best, x402.opendata.best, and beggar-bot-demand.beggarbot.workers.dev.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g02ca29bf",
+      "host": "horizonpulse.dev",
+      "observed": "POST /api/fetch",
+      "result": "405",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 666,
+      "at": "2026-12-10T13:14:50.489Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 7,
+      "at": "2026-12-10T13:14:51.156Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 170,
+      "at": "2026-12-10T13:14:57.847Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "horizonpulse.dev",
+      "path": "/api/fetch",
+      "status": 405,
+      "error": null,
+      "ms": 112,
+      "at": "2026-12-10T13:14:58.017Z"
+    }
+  ],
+  "at": "2026-12-10T13:15:04.855Z",
+  "compared": [
+    "horizonpulse.dev",
+    "agensi.opendata.best",
+    "x402.opendata.best",
+    "beggar-bot-demand.beggarbot.workers.dev"
+  ],
+  "judgeRunId": "run-judge:310:own-outside-20261210T131450Z:2026-12-10T13:15:04.855Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "OxiifKt/vwAplzzcSuPfX4NwqQ4VxO+m3GhDQzwtOU/mq8NPUeUDJLTSoRELthMqcsQEmEzoRbnXH4o+Rc/qCw=="
+  }
+}
