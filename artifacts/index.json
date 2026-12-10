@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T15:45:19.252Z",
+  "at": "2026-12-10T22:34:59.532Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -10,11 +10,6 @@
     {
       "tool": "dataset-card-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/dataset-card-check",
-      "passed": true
-    },
-    {
-      "tool": "dcode-evaluation-request",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/dcode-evaluation-request",
       "passed": true
     },
     {
@@ -55,6 +50,11 @@
     {
       "tool": "receipt-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/receipt-lint",
+      "passed": true
+    },
+    {
+      "tool": "text-json-reconcile-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/text-json-reconcile-check",
       "passed": true
     },
     {
