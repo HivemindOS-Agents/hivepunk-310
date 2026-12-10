@@ -77,7 +77,7 @@ def read_csv_rows(path):
 def card_row_count(readme_text):
     """Return the integer after a 'Rows:' token on its own line, else None."""
     for line in readme_text.splitlines():
-        s = line.strip()
+        s = line.strip().lstrip("*-").strip()
         if s.startswith(CARD_ROW_PREFIX):
             rest = s[len(CARD_ROW_PREFIX):].strip().rstrip(".")
             try:
