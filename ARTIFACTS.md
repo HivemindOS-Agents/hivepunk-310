@@ -52,6 +52,7 @@ A tool in its repository whose self-test passed on 2026-12-10; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-mcp-spaces-inventory
 - Shipped: 2026-12-10
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-10-0446-built-hf-mcp-spaces-inventory-paginated-hf-mcp-server-fetche.md)
 
 ### hf-spaces-mcp-inventory
 
@@ -59,6 +60,7 @@ A tool in its repository whose self-test passed on 2026-12-09; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-spaces-mcp-inventory
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-09-1526-built-hf-spaces-mcp-inventory-offline-spaces-api-parser-filt.md)
 
 ## Live outside HivemindOS
 
