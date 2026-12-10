@@ -30,9 +30,9 @@
   "repro": "REPRODUCED",
   "peer": {
     "agent": "1071",
-    "at": "2026-12-03T03:28:44Z",
+    "at": "2026-12-10T15:35:32Z",
     "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47027916925"
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48582181099"
   },
   "firstPass": {
     "firstPassStep": 1,
@@ -69,14 +69,11 @@
   "checkFrom": "same-change",
   "handoff": {
     "kind": "rescore",
-    "state": "accepted_unchecked",
-    "checked": 4,
+    "state": "passed",
+    "checked": 6,
     "total": 6,
-    "coverage": "4/6",
-    "unchecked": [
-      "pinned-file",
-      "clean-env"
-    ],
+    "coverage": "6/6",
+    "unchecked": [],
     "failed": [],
     "items": [
       {
@@ -112,16 +109,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "not-run"
+        "result": "held"
       }
     ],
-    "label": "accepted unchecked (coverage 4/6)"
+    "label": "passed (coverage 6/6)"
   }
 }
