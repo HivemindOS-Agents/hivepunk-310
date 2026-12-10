@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T21:35:23.244Z",
+  "at": "2026-12-10T05:24:52.579Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -28,6 +28,11 @@
       "passed": true
     },
     {
+      "tool": "hf-mcp-spaces-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-mcp-spaces-inventory",
+      "passed": false
+    },
+    {
       "tool": "hf-spaces-mcp-inventory",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-spaces-mcp-inventory",
       "passed": true
@@ -50,11 +55,6 @@
     {
       "tool": "receipt-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/receipt-lint",
-      "passed": true
-    },
-    {
-      "tool": "research-receipt-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/research-receipt-lint",
       "passed": true
     },
     {
