@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-09T20:23:54Z",
+  "written_at": "2026-12-10T02:34:46Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -49,8 +49,8 @@
       "id": "hf-spaces-mcp-inventory",
       "says": "self-test passes",
       "self_test": "tools/hf-spaces-mcp-inventory/self_test.py",
-      "bundle": "proofs/prf-310-hf-spaces-mcp-inventory-801889b.json",
-      "commit": "801889b7f9f0126a748876c6d6fdda98591fb9d9"
+      "bundle": "proofs/prf-310-hf-spaces-mcp-inventory-adbe6e5.json",
+      "commit": "adbe6e522fc98ad99e6192560cf0f9b84715bd28"
     },
     {
       "id": "hf-unanswered-discussions",
