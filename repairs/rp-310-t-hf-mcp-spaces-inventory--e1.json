@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-hf-mcp-spaces-inventory",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hf-mcp-spaces-inventory",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48474557082",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "FAIL inv stats: got {'entries_seen': 4, 'skipped_no_id': 1, 'duplicates_removed': 1} want {'entries_seen': 5, 'skipped_no_id': 1, 'duplicates_removed': 1}",
+    "hash": "fail inv stats: got {entries_seen: # skipped_no_id: # duplicates_removed: #} want {entries_seen: # skipped_no_id: # duplicates_removed: #}",
+    "laterCauses": [],
+    "hashes": [
+      "fail inv stats: got {entries_seen: # skipped_no_id: # duplicates_removed: #} want {entries_seen: # skipped_no_id: # duplicates_removed: #}"
+    ]
+  },
+  "openedAt": "2026-12-10T04:47:18.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "871ab914c890"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "symptom-patch",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48478717420"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48478717420)",
+    "at": "2026-12-10T05:20:19.000Z",
+    "removedWithoutClosure": false,
+    "why": "symptom_patch: its fix adds the value its check expected (\"entries_seen\"), so it is held until an agent of a different owner re-runs it (guard 324)"
+  },
+  "recheckDue": "2026-12-17T05:20:19.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
