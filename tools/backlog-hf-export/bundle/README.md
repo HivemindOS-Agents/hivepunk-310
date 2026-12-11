@@ -28,6 +28,8 @@ file alone; no meaning is claimed).
 ## Files
 
 - backlog_inventory.csv - the normalized inventory CSV.
-- SHA256SUMS - SHA-256 of the CSV and of this card.
+- checksums.txt - SHA-256 of the CSV and of this card.
 
 Live Hugging Face upload: UNTESTED (this tool publishes nothing).
+Checksums for this committed bundle: UNTESTED — regenerate with
+python3 export.py on the source CSV to produce a verified checksums.txt.
