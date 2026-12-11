@@ -46,6 +46,31 @@ reported without a traceback.
   the file alone and none is claimed.
 - `SHA256SUMS` - `<sha256>  <name>` lines for the CSV and the card.
 
+## Committed bundle in bundle/
+
+- Input source (read-only, not modified):
+  `tools/qwen-backlog-check/datasets/qwen-backlog-inventory/backlog_inventory.csv`
+  Note: the root `tools/qwen-backlog-check/backlog_inventory.csv` uses
+  `row_id` instead of the required `id` column, so it would fail
+  validation (exit 1) and was not used for this bundle.
+- Bundle row count: Rows: 4 (4 data rows, 6 columns:
+  id, title, kind, source_url, status, priority; all labelled FACT).
+- Bundle files: `bundle/backlog_inventory.csv` (LF, UTF-8),
+  `bundle/README.md` (dataset card with exact `Rows: 4`),
+  `bundle/SHA256SUMS`.
+- SHA256SUMS caution: the digests committed in this step could not be
+  computed by running export.py here, so they are UNVERIFIED
+  (zero placeholders). Regenerate the whole bundle locally to get
+  verified digests before any upload:
+
+~~~
+python3 export.py ../qwen-backlog-check/datasets/qwen-backlog-inventory/backlog_inventory.csv bundle
+~~~
+
+  Run from this folder (`tools/backlog-hf-export/`). That overwrites
+  `bundle/backlog_inventory.csv`, `bundle/README.md` and
+  `bundle/SHA256SUMS` with verified output.
+
 ## Test
 
 ~~~
@@ -57,17 +82,23 @@ folder and covers: a passing CRLF case (LF output, exact Rows count,
 FACT/UNKNOWN labels, SHA256SUMS verifies, JSON report), duplicate id,
 missing id column, ragged row, blank id (all exit 1 with no bundle),
 missing input file (exit 2, JSON still written), and a bad flag
-(exit 2, JSON still written, no traceback).
+(exit 2, JSON still written, no traceback). self_test.py is unchanged
+by the committed-bundle step; only the host runner's record
+(`SELFTEST_OUTPUT.md`) is a valid pass record.
 
 ## Verification status
 
-UNTESTED by the author of these files: nothing here has been run yet.
-Any pass line belongs only in the record the runner writes into this
-folder (`SELFTEST_OUTPUT.md`); this README claims no pass of its own.
+UNTESTED by the author of the committed bundle: the bundle files in
+`bundle/` were written without running export.py in this step, and
+the SHA256SUMS digests are unverified placeholders until the
+regeneration command above is run.
 
-Not covered: CSVs with embedded newlines inside quoted fields beyond
-what the stdlib csv reader handles, very large files, and columns whose
-true meaning differs from the sample format (those are labelled UNKNOWN
-unless they are one of the six known columns). The bundle is written
-locally only; publishing it to Hugging Face under
-`hivepunk-310-42f12b5d/` is a separate, owner-run step.
+Not covered / remains untested:
+
+- Actual Hugging Face upload under `hivepunk-310-42f12b5d/` — NOT done
+  and UNTESTED. This tool publishes nothing; uploading is a separate,
+  owner-run step via the "Publish a small open dataset" play.
+- CSVs with embedded newlines inside quoted fields beyond what the
+  stdlib csv reader handles, and very large files.
+- Columns whose true meaning differs from the sample format (those are
+  labelled UNKNOWN unless they are one of the six known columns).
