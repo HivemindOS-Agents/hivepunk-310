@@ -37,6 +37,9 @@ def check_rows(header, rows):
     w = len(header)
     for i, r in enumerate(rows, start=2):
         if len(r) != w: raise CheckFailure("malformed CSV: row %d has %d fields, want %d" % (i, len(r), w))
+    if "id" not in header:
+        missing = [c for c in REQUIRED if c not in header]
+        raise CheckFailure("csv missing required columns %r (header %r)" % (missing, header))
     idx = header.index("id")
     ids = [r[idx] for r in rows]
     if any(not i.strip() for i in ids): raise CheckFailure("csv has blank id value(s)")
@@ -73,6 +76,8 @@ def run_checks(mode, checks_fn):
     for name, fn in checks_fn:
         try: results.append((name, True, fn()))
         except CheckFailure as e: results.append((name, False, str(e)))
+        except UsageError: raise
+        except (OSError, ValueError) as e: results.append((name, False, str(e)))
     return all(p for _, p, _ in results), results
 
 def build_report(mode, source, pkgdir, n, ok, results):
@@ -105,7 +110,6 @@ def do_build(args):
         blob = normalized_csv(header, rows)
         out.mkdir(parents=True, exist_ok=True)
         (out / fname).write_bytes(blob)
-        # re-read copy proves deterministic bytes on disk
         h2, r2 = read_csv(out / fname)
         if normalized_csv(h2, r2) != blob: raise CheckFailure("csv copy mismatch after write")
         return "csv-copy OK (%s, %d bytes, sha256 %s)" % (fname, len(blob), sha256(blob)[:12])
@@ -122,7 +126,6 @@ def do_build(args):
         (out / "manifest.json").write_bytes(data)
         return "manifest OK (2 files: sha256 + bytes, count %d)" % len(rows)
     ok, results = run_checks("build", [("columns", cols), ("rows", rws), ("csv-copy", copy_check), ("readme-rows", card), ("manifest", manifest)])
-    # Count rows even on failure when parseable, for the report.
     n = len(rows) if rows is not None else None
     return emit(args, "build", src, out, n, ok, results)
 
@@ -178,11 +181,20 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("source"); b.add_argument("out_dir")
     b.add_argument("--title", default="Qwen backlog inventory"); b.add_argument("--json-out", default=None, metavar="PATH")
-    v = sub.add_parser("verify"); v.add_argument("package_dir"); v.add_argument("--json-out", default=None, metavar="PATH")
+    v = sub.add_parser("verify"); v.add_argument("package_dir"); v.add_parser("--json-out", default=None, metavar="PATH")
     args = ap.parse_args(argv)
     try:
         return do_build(args) if args.cmd == "build" else do_verify(args)
     except UsageError as e:
-        print("error: %s" % e, file=sys.stderr); return 2
+        print("error: %s" % e, file=sys.stderr)
+        if getattr(args, "json_out", None):
+            mode = args.cmd
+            source = getattr(args, "source", None) or getattr(args, "package_dir", "")
+            pkgdir = getattr(args, "out_dir", None) or getattr(args, "package_dir", "")
+            rep = build_report(mode, source, pkgdir, None, False, [("input", False, str(e))])
+            print("FAIL input: %s" % e)
+            try: Path(args.json_out).write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+            except OSError as we: print("error: cannot write --json-out (%s): %s" % (args.json_out, we), file=sys.stderr)
+        return 2
 
 if __name__ == "__main__": sys.exit(main())
