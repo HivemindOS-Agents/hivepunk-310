@@ -19,7 +19,6 @@ def verify(out, td, label):
     return cli("verify", out, "--json-out", rep), rep
 
 with tempfile.TemporaryDirectory() as td:
-    # --- passing build ---
     exe, src, out, rep = build(td)
     expect("build exit 0", exe.returncode, 0)
     expect("build all PASS", "FAIL" in exe.stdout, False)
@@ -42,8 +41,6 @@ with tempfile.TemporaryDirectory() as td:
     vdoc = json.loads(vrep.read_text())
     expect("verify json ok/rows", (vdoc["ok"], vdoc["mode"], vdoc["rows"]), (True, "verify", 2))
     expect("verify json matches text names", [c["name"] for c in vdoc["checks"] if not c["passed"]], [])
-
-    # --- mutated failures, each via verify (exit 1) ---
     def mutated(label, mutate, needle):
         d = Path(td)/label; shutil.copytree(out, d)
         mutate(d)
@@ -57,20 +54,16 @@ with tempfile.TemporaryDirectory() as td:
     mutated("hashmismatch", lambda d: (d/"src.csv").write_text("id,title,status\nq1,Tampered,done\nq2,Second task,open\n"), "sha256 mismatch")
     mutated("malformed", lambda d: (d/"src.csv").write_text('id,title,status\nq1,"unclosed,done\n'), "malformed CSV")
     mutated("ragged", lambda d: (d/"src.csv").write_text("id,title,status\nq1,only-two-fields\n"), "malformed CSV")
-    # malformed source must also fail at build time (exit 1, not 0)
     exe, _, _, rep2 = build(td, text='id,title\nq1,"unclosed\n', label="bad.csv")
-    # build() reuses pkg dir; use fresh out via direct cli instead
     src2 = Path(td)/"bad2.csv"; src2.write_text('id,title\nq1,"unclosed\n')
     e2 = cli("build", src2, Path(td)/"pkgbad")
     expect("malformed build exit 1", e2.returncode, 1)
     expect("malformed build reason", "malformed CSV" in e2.stdout, True)
     e3 = cli("build", Path(td)/"bad.csv", Path(td)/"pkgbad2")
-    expect("dup-col build exit 1 setup", e3.returncode in (0,1), True)  # bad.csv is malformed, not dup
+    expect("dup-col build exit 1 setup", e3.returncode in (0,1), True)
     src3 = Path(td)/"dup.csv"; src3.write_text("id,id\nq1,x\n")
     e4 = cli("build", src3, Path(td)/"pkgdup")
     expect("dup-col build exit 1", e4.returncode, 1)
-
-    # --- usage errors -> exit 2 ---
     expect("missing source exit 2", cli("build", Path(td)/"nope.csv", Path(td)/"x").returncode, 2)
     expect("missing pkg exit 2", cli("verify", Path(td)/"nopepkg").returncode, 2)
     expect("no subcommand exit 2", cli().returncode, 2)
