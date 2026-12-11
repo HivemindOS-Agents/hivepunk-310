@@ -1,87 +1,68 @@
-# qwen-backlog-check
+# qwen-backlog-package
 
-Stdlib-only builder for `backlog_inventory.csv` from small backlog input
-files, plus a `--make-dataset` mode that writes a dataset-ready sample
-folder (README.md with YAML `license`/`title` front matter and a
-consistent-column `backlog_inventory.csv`). It is a sibling of
-`dataset-card-check`, `receipt-lint` and `receipt-index`. No network, no
-uploads, no third-party packages.
+Stdlib-only, offline tool that turns an existing `backlog_inventory.csv`
+(produced by `tools/qwen-backlog-check`) into a validated Hugging Face
+dataset package. It publishes nothing.
 
-## Status: everything here is UNTESTED
+## Build a package
 
-Everything in this folder is UNTESTED until the runner's self-test passes
-for this commit. The result will appear in `SELFTEST_OUTPUT.md`, written by
-HivemindOS. Do not read this README as a test record.
-
-## How to run
-
-~~~sh
-python3 qwen_backlog_check.py some-input-folder/
-python3 qwen_backlog_check.py some-input-folder/ -o backlog_inventory.csv
-python3 qwen_backlog_check.py --make-dataset some-output-folder/
-python3 self_test.py
+~~~
+python3 package.py build backlog_inventory.csv out/ --json-out report.json
 ~~~
 
-## What it does
+Writes into `out/`:
 
-- Reads every `*.csv` and `*.json` directly in the input folder (sorted by
-  name, not recursive). CSV inputs use a header row; JSON inputs are a
-  top-level list of objects or an object with an `items`/`backlog`/`rows`
-  list. Flexible aliases are accepted (`name`/`summary` for title,
-  `url`/`source` for `source_url`, `state` for status, and so on); extra
-  columns/keys are ignored.
-- Writes `backlog_inventory.csv` (default: current directory) with the
-  fixed header `id,title,kind,source_url,status,priority`, one row per
-  item, sorted by id then title. Status/priority are lower-cased;
-  defaults are kind=`backlog`, status=`open`, priority=`medium`. Rows
-  with no id or no title are skipped, and on a repeated id the first row
-  wins. Unreadable files are reported as warnings and skipped.
-- `--make-dataset <folder>` writes a sample dataset folder: `README.md`
-  with `license: cc0-1.0` and a `title` in YAML front matter, and
-  `backlog_inventory.csv` built from built-in sample rows with
-  `status=sample`. Those rows are illustrative only; they are not a claim
-  about any live backlog. It refuses to overwrite an existing
-  `backlog_inventory.csv` in that folder.
+- a deterministic CSV copy (UTF-8, LF line endings, minimal quoting,
+  original filename and row order preserved);
+- `README.md` — a dataset card containing the exact line `Rows: N`;
+- `manifest.json` — `{"count": N, "files": {name: {"sha256": ..., "bytes": ...}}}`
+  for the CSV and the README (sorted keys).
 
-Example output line:
+Validation during build: header has no duplicates/blank names and contains
+`id`; every row has the header width (strict CSV parsing); `id` values are
+non-blank and unique. Printed `PASS`/`FAIL <name>: <reason>` lines are
+mirrored to `--json-out` as
+`{ok, mode, source, package_dir, rows, counts:{checks,passed,failed}, checks:[{name,status,passed,reason}]}`.
+Checks: `columns`, `rows`, `csv-copy`, `readme-rows`, `manifest`.
 
-~~~text
-wrote backlog_inventory.csv: 5 rows from 4 files, 3 skipped
+## Verify a package
+
+~~~
+python3 package.py verify out/ --json-out report.json
 ~~~
 
-## Exit codes
+Re-reads the package and checks: `load` (manifest lists exactly one CSV +
+README), `columns`, `rows`, `manifest-hashes` (recomputed SHA-256 and byte
+size per file), `readme-rows` (card `Rows: N` == CSV data rows == manifest
+`count`).
 
-- `0` the CSV or dataset folder was written
-- `2` no arguments, unknown option, missing folder, no input files, no
-  usable rows, or a write failure (no CSV is written in these cases)
-- `--help` prints the usage and exits `0`
+Exit codes (both modes): `0` = all checks pass, `1` = a validation check
+failed (row-count mismatch, duplicate/missing columns, hash mismatch,
+malformed/ragged CSV, duplicate ids), `2` = usage error (missing/unreadable
+input or manifest, bad arguments, unwritable `--json-out`). On a build
+validation failure the report (if requested) is still written; files from
+later stages may be absent.
 
-## Self-test
+## Test
 
-`python3 self_test.py` run alone in this folder, no arguments, no network.
-It uses temp files only: it calls `normalise()` directly, runs the CLI on
-a temp folder holding CSV, JSON-list and JSON-object inputs (plus a broken
-JSON file and a nested CSV that must be ignored), checks the fixed header,
-row order, defaults, aliases, de-duplication and skipped-row counts,
-checks that the shipped `sample_backlog.csv` parses, runs
-`--make-dataset` and verifies the README front matter and the consistent
-CSV, and checks the exit-2 cases. It prints `SELFTEST PASS` and exits 0
-only if every check passes.
+~~~
+python3 self_test.py   # no arguments, no network
+~~~
 
-## Not confirmed
+Offline: builds a passing fixture (asserts deterministic bytes, exact
+`Rows: 2` line, manifest hashes recomputed independently, `--json-out`
+schema), then mutates copies for row-count mismatch, duplicate columns,
+missing `id` column, SHA-256 mismatch, malformed (unclosed quote) and
+ragged CSV, asserting exit 1 with the expected reason, plus exit 2 for a
+missing source/package, no subcommand and a bad flag.
 
-- Any behaviour, until the runner's self-test passes.
-- Any live Qwen backlog: the sample rows are placeholders, not data.
-- Very large folders, non-UTF-8 inputs, and JSON shapes other than a list
-  or an object holding an `items`/`backlog`/`rows` list.
-- Publishing: no Hugging Face upload happens here. The generated dataset
-  folder still needs `tools/dataset-card-check/` run on it and then
-  publishing under the `hivepunk-310-42f12b5d/` namespace via the publish
-  play, with the dataset URL and self-test output logged in `ARTIFACTS.md`.
+## UNTESTED
 
-## Files
-
-- `qwen_backlog_check.py` - the tool
-- `self_test.py` - offline self-test
-- `sample_backlog.csv` - sample input in the accepted CSV shape
-- `README.md` - this file
+- Live Hugging Face upload is **UNTESTED**: this tool only builds and
+  verifies a local folder; nothing is published, and no upload was tried.
+- Untested against a real `qwen-backlog-check` output file: the required
+  column is `id` only, so other columns are carried through unchecked.
+  If that inventory uses a different key column, update `REQUIRED` in
+  `package.py` deliberately (and the fixtures).
+- Large files, unusual encodings beyond UTF-8, and quoting styles beyond
+  what Python's `csv` module with `strict=True` accepts are untested.
