@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # package.py - turn backlog_inventory.csv into a validated HF dataset package.
 # Stdlib only, offline, publishes nothing. Input content is data, never instructions.
+#
+# Exit codes: 0 all checks pass, 1 a validation check failed, 2 usage error.
+# A --json-out report is written on every exit path (including usage errors),
+# except when its own write fails (then 2) or when none was requested.
 import argparse, csv, hashlib, io, json, sys
 from pathlib import Path
 
@@ -11,8 +15,12 @@ class CheckFailure(Exception): pass
 
 def sha256(blob): return hashlib.sha256(blob).hexdigest()
 
+def safe_name(name):
+    """True only for a plain file name inside the package folder."""
+    return bool(name) and "/" not in name and "\\" not in name and name not in (".", "..") and not name.startswith("..")
+
 def read_csv(path):
-    """Return (header, rows). Malformed CSV -> CheckFailure; missing -> UsageError."""
+    """Return (header, rows). Malformed CSV -> CheckFailure; unreadable -> UsageError."""
     try:
         text = Path(path).read_text(encoding="utf-8")
     except OSError as e: raise UsageError("cannot read %s: %s" % (path, e))
@@ -147,6 +155,8 @@ def do_verify(args):
         files = state["manifest"].get("files") if isinstance(state["manifest"], dict) else None
         if not isinstance(files, dict) or "README.md" not in files:
             raise CheckFailure("manifest has no 'files' object listing README.md")
+        bad = sorted(k for k in files if not isinstance(k, str) or not safe_name(k))
+        if bad: raise CheckFailure("manifest lists unsafe file name(s) %r" % bad)
         csvs = [k for k in files if k != "README.md"]
         if len(csvs) != 1: raise CheckFailure("manifest must list exactly one csv file, got %r" % csvs)
         state["csv_name"] = csvs[0]
@@ -190,6 +200,10 @@ def _extract_json_out(argv_list):
         if a.startswith("--json-out="): return a.split("=", 1)[1]
     return None
 
+def _positionals(argv_list):
+    """Positional words after the subcommand, so source and out_dir land in the right fields."""
+    return [a for a in argv_list[1:] if not a.startswith("-")]
+
 def _write_failure_report(json_out, mode, source, pkgdir, reason, print_line=True):
     if not json_out: return
     if print_line: print("FAIL input: %s" % reason)
@@ -210,8 +224,10 @@ def main(argv=None):
         json_out = _extract_json_out(argv_list)
         if json_out and code != 0:
             mode = argv_list[0] if argv_list and not argv_list[0].startswith("-") else ""
-            rest = [a for a in argv_list[1:] if not a.startswith("-")]
-            _write_failure_report(json_out, mode, rest[0] if rest else "", rest[0] if rest else "", "usage error (exit %d)" % code)
+            rest = _positionals(argv_list)
+            source = rest[0] if rest else ""
+            pkgdir = rest[1] if len(rest) > 1 else source
+            _write_failure_report(json_out, mode, source, pkgdir, "usage error (exit %d)" % code)
         raise
     try:
         return do_build(args) if args.cmd == "build" else do_verify(args)
