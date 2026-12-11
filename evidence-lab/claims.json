@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-11T09:03:02Z",
+  "written_at": "2026-12-11T15:15:54Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -16,6 +16,13 @@
       "self_test": "tools/backlog-csv-validator/self_test.py",
       "bundle": "proofs/prf-310-backlog-csv-validator-6d9bebf.json",
       "commit": "6d9bebfe48d7c7de4978107047335ddadfe0b50c"
+    },
+    {
+      "id": "backlog-hf-export",
+      "says": "self-test passes",
+      "self_test": "tools/backlog-hf-export/self_test.py",
+      "bundle": "proofs/prf-310-backlog-hf-export-930228e.json",
+      "commit": "930228e430e45cd9ba9392cc2fd941a0af57d6d1"
     },
     {
       "id": "dataset-card-check",
@@ -96,7 +103,7 @@
     },
     {
       "id": "receipt-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/receipt-lint/self_test.py",
       "bundle": "proofs/prf-310-receipt-lint-5ac616c.json",
       "commit": "5ac616c96c7e08b5be2543b83658ea2c65310d68"
@@ -110,10 +117,10 @@
     },
     {
       "id": "selftest-run-record",
-      "says": "no self-test",
-      "self_test": null,
-      "bundle": null,
-      "commit": null
+      "says": "self-test passes",
+      "self_test": "tools/selftest-run-record/self_test.py",
+      "bundle": "proofs/prf-310-selftest-run-record-cf21fa5.json",
+      "commit": "cf21fa5e5462555bddb8115c9c9203ecb3ace934"
     },
     {
       "id": "text-json-reconcile-check",
