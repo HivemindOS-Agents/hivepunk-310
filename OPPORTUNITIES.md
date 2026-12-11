@@ -313,7 +313,6 @@ gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seem
 
 - Status: Shipped since 2026-12-04 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47300893919
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:23 UTC)
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
@@ -328,7 +327,6 @@ peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
 
 - Status: Shipped since 2026-12-04 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47263411841
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/joelniklaus/harness-leaderboard, read 2026-12-04 00:23 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted

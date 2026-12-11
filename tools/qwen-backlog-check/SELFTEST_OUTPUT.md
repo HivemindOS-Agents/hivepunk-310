@@ -2,23 +2,18 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-11T01:43:45Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48692429480
-- Tested commit: 354baa6dedf3b89270984e65a3ec072ff5d93782
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-11T02:15:31Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48696622890
+- Tested commit: dbc54f6af1c0368c7019dc3c459f01b7ca2f5e88
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-                     ~~^^
-  File "/usr/lib/python3.14/pathlib/__init__.py", line 788, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp7h4n01wa/report.json'
+offline=true
+self-test: 40 checks, all passed
+SELFTEST PASS
 ~~~
