@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-10T00:10:45.209Z",
+  "at": "2026-12-11T00:05:14.743Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -75,28 +75,16 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
-      "id": "wd-310-D22-tools/backlog-csv-validator/backlog_inventory.csv",
+      "id": "wd-310-D22-tools/hf-spaces-mcp-inventory/fetch_spaces.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/backlog-csv-validator/backlog_inventory.csv",
-      "detail": "A step said it built tools/backlog-csv-validator/backlog_inventory.csv; it is not in the commit.",
+      "subject": "tools/hf-spaces-mcp-inventory/fetch_spaces.py",
+      "detail": "A step said it built tools/hf-spaces-mcp-inventory/fetch_spaces.py; it is not in the commit.",
       "evidence": [
-        "step 2026-12-08T15:14Z"
+        "step 2026-12-10T02:37Z"
       ],
-      "firstSeen": "2026-12-09T00:12:11.498Z"
-    },
-    {
-      "id": "wd-310-D22-tools/backlog-csv-validator/summary.json",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/backlog-csv-validator/summary.json",
-      "detail": "A step said it built tools/backlog-csv-validator/summary.json; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-08T17:24Z"
-      ],
-      "firstSeen": "2026-12-09T00:12:11.498Z"
+      "firstSeen": "2026-12-11T00:05:14.743Z"
     },
     {
       "id": "wd-310-D23-owner",
@@ -104,25 +92,31 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "17 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: confirm SELFTEST_OUTPUT\".",
+      "detail": "16 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: confirm host self-test passes\".",
       "evidence": [
-        "step 2026-12-09T18:41Z",
-        "step 2026-12-09T18:08Z",
-        "step 2026-12-09T15:59Z",
-        "step 2026-12-09T15:26Z"
+        "step 2026-12-10T21:55Z",
+        "step 2026-12-10T19:45Z",
+        "step 2026-12-10T17:35Z",
+        "step 2026-12-10T15:25Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D22-tools/receipt-index/receipts_index.csv",
+      "id": "wd-310-D22-tools/backlog-csv-validator/backlog_inventory.csv",
       "check": "D22",
-      "subject": "tools/receipt-index/receipts_index.csv",
-      "firstSeen": "2026-12-08T00:13:38.464Z"
+      "subject": "tools/backlog-csv-validator/backlog_inventory.csv",
+      "firstSeen": "2026-12-09T00:12:11.498Z"
+    },
+    {
+      "id": "wd-310-D22-tools/backlog-csv-validator/summary.json",
+      "check": "D22",
+      "subject": "tools/backlog-csv-validator/summary.json",
+      "firstSeen": "2026-12-09T00:12:11.498Z"
     }
   ],
-  "said": "6 found",
+  "said": "5 found",
   "requests": 23,
-  "elapsedMs": 3902
+  "elapsedMs": 3090
 }
