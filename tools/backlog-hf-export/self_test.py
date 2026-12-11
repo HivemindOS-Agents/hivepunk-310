@@ -1,7 +1,7 @@
 # self_test.py - no arguments, no network. Exits 0 only if every check passes.
 # Runs export.py as a subprocess on throwaway CSVs in a temp folder.
 # Offline and standalone: only files in this folder are used.
-import csv, hashlib, io, json, subprocess, sys, tempfile
+import csv, hashlib, io, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +45,12 @@ def verify_checksums(out):
     return ok, entries
 
 
+def clone_bundle(root, name, src_out):
+    dst = root / name
+    shutil.copytree(src_out, dst)
+    return dst
+
+
 GOOD_CRLF = ("id,title,kind,source_url,status,priority,extra_col\r\n"
              "a-1,First,model-card,https://example.invalid/a,open,low,x\r\n"
              "a-2,Second,dataset,,open,high,y\r\n")
@@ -76,7 +82,6 @@ with tempfile.TemporaryDirectory() as td:
     expect("checksums verify: 2 entries", len(entries), 2)
     expect("checksums verify: cited files", sorted(e[0] for e in entries),
            ["README.md", "backlog_inventory.csv"])
-    # Tamper check: altered bytes must NOT match the recorded digest.
     tampered = blob + b"x\n"
     csv_digest = dict((e[0], e[1]) for e in entries)["backlog_inventory.csv"]
     expect("checksums verify: tampered csv mismatches",
@@ -87,30 +92,90 @@ with tempfile.TemporaryDirectory() as td:
     expect("pass: json files", rec["files"],
            ["backlog_inventory.csv", "README.md", "checksums.txt"])
 
+    # --- check mode ---
+    # Pass: untouched bundle verifies.
+    rep_c = root / "check_pass.json"
+    p = cli("check", out, "--json-out", rep_c)
+    expect("check pass: exit 0", p.returncode, 0)
+    expect("check pass: stdout says PASS check", "PASS check" in p.stdout, True)
+    expect("check pass: no traceback", "Traceback" in p.stderr, False)
+    expect("check pass: json ok", json.loads(rep_c.read_text())["ok"], True)
+    expect("check pass: json files", json.loads(rep_c.read_text())["files"],
+           ["backlog_inventory.csv", "README.md"])
+
+    # Tampered CSV -> exit 1 naming the CSV.
+    b = clone_bundle(root, "chk_tamper_csv", out)
+    (b / "backlog_inventory.csv").write_bytes((b / "backlog_inventory.csv").read_bytes() + b"x\n")
+    p = cli("check", b)
+    expect("check tampered csv: exit 1", p.returncode, 1)
+    expect("check tampered csv: names csv", "digest mismatch for backlog_inventory.csv" in p.stdout, True)
+    expect("check tampered csv: no traceback", "Traceback" in p.stderr, False)
+
+    # Tampered README -> exit 1 naming README.md.
+    b = clone_bundle(root, "chk_tamper_readme", out)
+    (b / "README.md").write_bytes((b / "README.md").read_bytes() + b"tampered\n")
+    p = cli("check", b)
+    expect("check tampered readme: exit 1", p.returncode, 1)
+    expect("check tampered readme: names readme", "digest mismatch for README.md" in p.stdout, True)
+    expect("check tampered readme: no traceback", "Traceback" in p.stderr, False)
+
+    # Missing checksums entry (README line removed) -> exit 1.
+    b = clone_bundle(root, "chk_missing_entry", out)
+    lines = (b / "checksums.txt").read_text(encoding="utf-8").splitlines()
+    kept = [ln for ln in lines if not ln.rstrip().endswith("README.md")]
+    (b / "checksums.txt").write_text("\n".join(kept) + "\n", encoding="utf-8")
+    p = cli("check", b)
+    expect("check missing entry: exit 1", p.returncode, 1)
+    expect("check missing entry: names readme", "missing checksums entry for README.md" in p.stdout, True)
+    expect("check missing entry: no traceback", "Traceback" in p.stderr, False)
+
+    # Missing file (CSV deleted) -> exit 2, no traceback.
+    b = clone_bundle(root, "chk_missing_file", out)
+    (b / "backlog_inventory.csv").unlink()
+    p = cli("check", b)
+    expect("check missing file: exit 2", p.returncode, 2)
+    expect("check missing file: names missing file", "missing file" in p.stderr, True)
+    expect("check missing file: no traceback", "Traceback" in p.stderr, False)
+
+    # Missing checksums.txt -> exit 2. Missing bundle dir -> exit 2. Bad usage -> 2.
+    b = clone_bundle(root, "chk_missing_sums", out)
+    (b / "checksums.txt").unlink()
+    p = cli("check", b)
+    expect("check missing checksums: exit 2", p.returncode, 2)
+    expect("check missing checksums: no traceback", "Traceback" in p.stderr, False)
+    p = cli("check", root / "no_such_bundle")
+    expect("check missing bundle dir: exit 2", p.returncode, 2)
+    expect("check missing bundle dir: no traceback", "Traceback" in p.stderr, False)
+    p = cli("check")
+    expect("check no arg: exit 2", p.returncode, 2)
+    expect("check no arg: no traceback", "Traceback" in p.stderr, False)
+    p = cli("check", out, "extra")
+    expect("check extra arg: exit 2", p.returncode, 2)
+
     # Duplicate id -> exit 1, no bundle written.
-    p, src, out, rep = run_case(root, "dup", "id,title\na-1,One\na-1,Two\n")
+    p, src, out2, rep = run_case(root, "dup", "id,title\na-1,One\na-1,Two\n")
     expect("duplicate id: exit 1", p.returncode, 1)
     expect("duplicate id: stdout names it", "duplicate id" in p.stdout, True)
-    expect("duplicate id: no bundle csv", (out / "backlog_inventory.csv").exists(), False)
-    expect("duplicate id: no checksums", (out / "checksums.txt").exists(), False)
+    expect("duplicate id: no bundle csv", (out2 / "backlog_inventory.csv").exists(), False)
+    expect("duplicate id: no checksums", (out2 / "checksums.txt").exists(), False)
     expect("duplicate id: json not ok", json.loads(rep.read_text())["ok"], False)
 
     # Missing id column -> exit 1, no bundle written.
-    p, src, out, rep = run_case(root, "noid", "title,status\nOne,open\n")
+    p, src, out2, rep = run_case(root, "noid", "title,status\nOne,open\n")
     expect("missing id: exit 1", p.returncode, 1)
     expect("missing id: stdout names it", "missing required column 'id'" in p.stdout, True)
-    expect("missing id: no bundle csv", (out / "backlog_inventory.csv").exists(), False)
+    expect("missing id: no bundle csv", (out2 / "backlog_inventory.csv").exists(), False)
 
     # Ragged row -> exit 1, no bundle written.
-    p, src, out, rep = run_case(root, "ragged", "id,title,status\na-1,One,open\na-2,Two\n")
+    p, src, out2, rep = run_case(root, "ragged", "id,title,status\na-1,One,open\na-2,Two\n")
     expect("ragged: exit 1", p.returncode, 1)
     expect("ragged: stdout names it", "ragged" in p.stdout, True)
-    expect("ragged: no bundle csv", (out / "backlog_inventory.csv").exists(), False)
+    expect("ragged: no bundle csv", (out2 / "backlog_inventory.csv").exists(), False)
 
     # Blank id -> exit 1.
-    p, src, out, rep = run_case(root, "blank", "id,title\na-1,One\n,Two\n")
+    p, src, out2, rep = run_case(root, "blank", "id,title\na-1,One\n,Two\n")
     expect("blank id: exit 1", p.returncode, 1)
-    expect("blank id: no bundle csv", (out / "backlog_inventory.csv").exists(), False)
+    expect("blank id: no bundle csv", (out2 / "backlog_inventory.csv").exists(), False)
 
     # Missing input file -> usage exit 2, JSON still written, no traceback.
     rep2 = root / "missing.json"
