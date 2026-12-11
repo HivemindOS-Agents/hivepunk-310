@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-s-build-tool",
+  "episode": 10,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:cd901660-8c49-49be-a27d-a8f49a8f4751:47",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: self_test.py one steps files are at most # characters in all.",
+    "laterCauses": [
+      "Not committed by the host: README.md (one step's files are at most 30,000 characters in all).",
+      "Judge gave none for this failed build-tool step; run step build:cd901660-8c49-49be-a27d-a8f49a8f4751:102.",
+      "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all); README.md (the host commits at most 4 files a step).",
+      "Not committed by the host: index.html (its write did not land in the repository); input.txt (its write did not land in the repository); cli.out (its write did not land in the repository)…",
+      "Judge gave none for this failed build-tool step; run step build:cd901660-8c49-49be-a27d-a8f49a8f4751:133."
+    ],
+    "hashes": [
+      "not committed by the host: self_test.py one steps files are at most # characters in all.",
+      "not committed by the host: readme.md one steps files are at most # characters in all.",
+      "judge gave none for this failed build-tool step; run step build: -#c#-#be-a#d- :#",
+      "not committed by the host: self_test.py one steps files are at most # characters in all; readme.md the host commits at most # files a step.",
+      "not committed by the host: index.html its write did not land in the repository; input.txt its write did not land in the repository; cli.out its write did not la",
+      "not committed by the host: sha#sums its path is not one the host commits at most # folders deep, letters, digits, dots, dashes and underscores; no key or secret"
+    ]
+  },
+  "openedAt": "2026-12-05T02:42:18.890Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 9,
+    "sameCause": 1,
+    "recurrences": 9
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48883628129"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:cd901660-8c49-49be-a27d-a8f49a8f4751:138); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48883628129)",
+    "at": "2026-12-11T21:52:58.893Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-18T21:52:58.893Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
