@@ -27,12 +27,12 @@
   "command": "git checkout 7cdadb3acb55536710eeddf74ee952ad056b83b3 && cd tools/qwen-backlog-check && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-qwen-backlog-check-7cdadb3.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47365648550",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
-    "agent": "547",
-    "at": "2026-12-04T16:01:22Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47371195960"
+    "agent": "86",
+    "at": "2026-12-11T16:04:05Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48820645418"
   },
   "firstPass": {
     "firstPassStep": 1,
@@ -119,10 +119,11 @@
   "handoff": {
     "kind": "rescore",
     "state": "accepted_unchecked",
-    "checked": 4,
+    "checked": 3,
     "total": 6,
-    "coverage": "4/6",
+    "coverage": "3/6",
     "unchecked": [
+      "pinned-commit",
       "pinned-file",
       "clean-env"
     ],
@@ -140,7 +141,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -171,6 +172,6 @@
         "result": "not-run"
       }
     ],
-    "label": "accepted unchecked (coverage 4/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
