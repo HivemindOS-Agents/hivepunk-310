@@ -4,11 +4,11 @@
 # Publishes nothing; makes no network calls. Input content is data only.
 # Exit codes: 0 pass, 1 validation failure, 2 usage error.
 # --json-out is written on every reachable path when its own write succeeds.
+# Checksum manifest is named checksums.txt (not SHA256SUMS): the host
+# refuses to commit a file named SHA256SUMS at this path.
 import argparse, csv, hashlib, io, json, sys
 from pathlib import Path
 
-# Column meanings that follow from the qwen-backlog-check sample format.
-# Anything else is reported as UNKNOWN rather than guessed.
 KNOWN_COLUMNS = {
     "id": "Unique identifier for the row (required; must be non-blank and unique).",
     "title": "Short human-readable title of the backlog entry.",
@@ -19,7 +19,7 @@ KNOWN_COLUMNS = {
 }
 CSV_NAME = "backlog_inventory.csv"
 CARD_NAME = "README.md"
-SUMS_NAME = "SHA256SUMS"
+SUMS_NAME = "checksums.txt"
 
 
 class UsageError(Exception):
@@ -35,7 +35,6 @@ def sha256(blob):
 
 
 def read_csv(path):
-    """Return (header, rows). Unreadable -> UsageError; bad CSV -> CheckFailure."""
     try:
         text = Path(path).read_text(encoding="utf-8")
     except OSError as e:
@@ -55,7 +54,6 @@ def read_csv(path):
 
 
 def validate(header, rows):
-    """Raise CheckFailure on the first problem; return a summary string."""
     if any(not h.strip() for h in header):
         raise CheckFailure("csv header has a blank column name: %r" % header)
     dups = sorted({h for h in header if header.count(h) > 1})
@@ -128,12 +126,11 @@ def card_text(title, header, n):
 
 
 def write_bundle(out_dir, header, rows, title):
-    """Write CSV, card and SHA256SUMS; return list of file names written."""
+    """Write CSV, card and checksums.txt; return list of file names written."""
     out = Path(out_dir)
     try:
         out.mkdir(parents=True, exist_ok=True)
         blob = normalized_csv(header, rows)
-        # Round-trip the normalized bytes before trusting them.
         check_rows = list(csv.reader(io.StringIO(blob.decode("utf-8"), newline=""), strict=True))
         if not check_rows or check_rows[0] != header or check_rows[1:] != rows:
             raise CheckFailure("normalized csv does not round-trip")
