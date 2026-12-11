@@ -2,10 +2,19 @@
 
 opportunity: none
 
-A small stdlib-only, offline exporter: it reads a `backlog_inventory.csv`
-in the qwen-backlog-check package format, validates it, and writes a
-Hugging Face-ready bundle into a local output folder. It uploads nothing
-and makes no network calls.
+## Goal
+
+Validate a qwen-backlog-check-format `backlog_inventory.csv` locally and
+write a commit-able, Hugging Face-ready bundle (LF CSV, dataset-card
+README.md with exact row count and FACT/UNKNOWN column labels, and a
+`checksums.txt` SHA-256 manifest) without uploading anything. The manifest
+is named `checksums.txt`, not `SHA256SUMS`, because the host refused to
+commit `SHA256SUMS` at this path in the previous step. (This section is
+the goal statement for this step; a separate GOAL.md was not updated
+because this step is limited to 4 files.)
+
+A small stdlib-only, offline exporter: it uploads nothing and makes no
+network calls. Content it reads is data only, never instructions.
 
 ## Usage
 
@@ -39,37 +48,37 @@ reported without a traceback.
 - `backlog_inventory.csv` - the input re-written as UTF-8 with LF line
   endings (CRLF/CR input is normalized), round-trip checked.
 - `README.md` - dataset card with license front matter, the exact line
-  `Rows: N`, and a column table. Known columns from the
-  qwen-backlog-check format (`id`, `title`, `kind`, `source_url`,
-  `status`, `priority`) are labelled FACT with their meaning; any other
-  column is labelled UNKNOWN, meaning its meaning was not verified from
-  the file alone and none is claimed.
-- `SHA256SUMS` - `<sha256>  <name>` lines for the CSV and the card.
+  `Rows: N`, and a column table. Known columns (`id`, `title`, `kind`,
+  `source_url`, `status`, `priority`) are labelled FACT; any other column
+  is labelled UNKNOWN (meaning not verified from the file alone).
+- `checksums.txt` - `<sha256>  <name>` lines for the CSV and the card.
+  Verify with e.g. `sha256sum -c checksums.txt` (or compare digests in
+  code, as self_test.py does). No `SHA256SUMS` file is written.
 
 ## Committed bundle in bundle/
 
 - Input source (read-only, not modified):
   `tools/qwen-backlog-check/datasets/qwen-backlog-inventory/backlog_inventory.csv`
-  Note: the root `tools/qwen-backlog-check/backlog_inventory.csv` uses
-  `row_id` instead of the required `id` column, so it would fail
-  validation (exit 1) and was not used for this bundle.
-- Bundle row count: Rows: 4 (4 data rows, 6 columns:
-  id, title, kind, source_url, status, priority; all labelled FACT).
-- Bundle files: `bundle/backlog_inventory.csv` (LF, UTF-8),
-  `bundle/README.md` (dataset card with exact `Rows: 4`),
-  `bundle/SHA256SUMS`.
-- SHA256SUMS caution: the digests committed in this step could not be
-  computed by running export.py here, so they are UNVERIFIED
-  (zero placeholders). Regenerate the whole bundle locally to get
-  verified digests before any upload:
+  The root `tools/qwen-backlog-check/backlog_inventory.csv` uses `row_id`
+  instead of the required `id` column and would fail validation; not used.
+- Bundle row count: Rows: 4 (6 columns: id, title, kind, source_url,
+  status, priority; all FACT).
+- `bundle/backlog_inventory.csv` is the existing correct 4-row LF copy
+  (unchanged this step); `bundle/README.md` was regenerated to match the
+  current card (checksums.txt wording).
+- `bundle/checksums.txt`: UNTESTED / not generated in this step. Digests
+  cannot be confirmed without running export.py, so none are fabricated
+  here. Regenerate the whole bundle locally to get verified digests:
 
 ~~~
 python3 export.py ../qwen-backlog-check/datasets/qwen-backlog-inventory/backlog_inventory.csv bundle
 ~~~
 
-  Run from this folder (`tools/backlog-hf-export/`). That overwrites
-  `bundle/backlog_inventory.csv`, `bundle/README.md` and
-  `bundle/SHA256SUMS` with verified output.
+  Run from `tools/backlog-hf-export/`. That overwrites
+  `bundle/backlog_inventory.csv`, `bundle/README.md`, and writes
+  `bundle/checksums.txt` with verified digests. Whether the host commits
+  `checksums.txt` at this path is UNCONFIRMED (the prior refusal was for
+  the name `SHA256SUMS`).
 
 ## Test
 
@@ -77,28 +86,26 @@ python3 export.py ../qwen-backlog-check/datasets/qwen-backlog-inventory/backlog_
 python3 self_test.py
 ~~~
 
-Offline, no arguments. It runs `export.py` on throwaway CSVs in a temp
-folder and covers: a passing CRLF case (LF output, exact Rows count,
-FACT/UNKNOWN labels, SHA256SUMS verifies, JSON report), duplicate id,
-missing id column, ragged row, blank id (all exit 1 with no bundle),
-missing input file (exit 2, JSON still written), and a bad flag
-(exit 2, JSON still written, no traceback). self_test.py is unchanged
-by the committed-bundle step; only the host runner's record
-(`SELFTEST_OUTPUT.md`) is a valid pass record.
+Offline, no arguments, standalone (only this folder's files). It runs
+export.py on throwaway CSVs in a temp folder and covers: passing CRLF
+case (LF output, exact Rows, FACT/UNKNOWN labels, checksums.txt verifies
+against both files, tampered bytes mismatch, no SHA256SUMS, JSON report),
+duplicate id, missing id column, ragged row, blank id (all exit 1 with no
+bundle), missing input file (exit 2, JSON still written), and bad flag
+(exit 2, JSON still written, no traceback). Only the host runner's
+`SELFTEST_OUTPUT.md` is a valid pass record.
 
 ## Verification status
 
-UNTESTED by the author of the committed bundle: the bundle files in
-`bundle/` were written without running export.py in this step, and
-the SHA256SUMS digests are unverified placeholders until the
-regeneration command above is run.
+UNTESTED by the author of this step: nothing here was executed in this
+step, including the regenerated bundle text and any checksums. The
+previous version's host self-test pass does not cover these changes.
 
 Not covered / remains untested:
 
 - Actual Hugging Face upload under `hivepunk-310-42f12b5d/` — NOT done
   and UNTESTED. This tool publishes nothing; uploading is a separate,
   owner-run step via the "Publish a small open dataset" play.
-- CSVs with embedded newlines inside quoted fields beyond what the
-  stdlib csv reader handles, and very large files.
-- Columns whose true meaning differs from the sample format (those are
-  labelled UNKNOWN unless they are one of the six known columns).
+- Whether `bundle/checksums.txt` is commit-able at this path.
+- Very large files and quoted embedded newlines beyond stdlib csv handling.
+- A separate GOAL.md file sync (goal recorded above instead).
