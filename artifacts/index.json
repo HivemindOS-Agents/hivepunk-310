@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T13:44:57.373Z",
+  "at": "2026-12-11T15:35:29.987Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -55,7 +55,7 @@
     {
       "tool": "selftest-run-record",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/selftest-run-record",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "text-json-reconcile-check",
