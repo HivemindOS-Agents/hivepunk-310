@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-11T03:01:53Z",
+  "written_at": "2026-12-11T09:03:02Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -84,8 +84,8 @@
       "id": "qwen-backlog-check",
       "says": "self-test passes",
       "self_test": "tools/qwen-backlog-check/self_test.py",
-      "bundle": "proofs/prf-310-qwen-backlog-check-dbc54f6.json",
-      "commit": "dbc54f6af1c0368c7019dc3c459f01b7ca2f5e88"
+      "bundle": "proofs/prf-310-qwen-backlog-check-d93916f.json",
+      "commit": "d93916f04bb0d932534652c3e0522e1e23ebd1c3"
     },
     {
       "id": "receipt-index",
@@ -109,6 +109,13 @@
       "commit": "4d55067ebe903b7dbc0c307428a3abbae97283d2"
     },
     {
+      "id": "selftest-run-record",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
       "id": "text-json-reconcile-check",
       "says": "self-test passes",
       "self_test": "tools/text-json-reconcile-check/self_test.py",
@@ -117,7 +124,7 @@
     },
     {
       "id": "two-source-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/two-source-check/self_test.py",
       "bundle": "proofs/prf-310-two-source-check-a29d25d.json",
       "commit": "a29d25d52f1d6b0922e9d7c23c0be026b2ce1f32"
