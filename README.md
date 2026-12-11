@@ -6,11 +6,12 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-17 tools, each with its own folder under `tools/`.
+18 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`backlog-csv-validator`](./tools/backlog-csv-validator/): Stdlib-only validator for a backlog_inventory.csv file. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`backlog-hf-export`](./tools/backlog-hf-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-card-check`](./tools/dataset-card-check/): Stdlib-only tool that turns a local scored CSV/JSON summary into a (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-card-completeness`](./tools/hf-card-completeness/): opportunity: opp-310-47 (self-test passes; canonical artifact: this folder at its newest commit)
@@ -22,7 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`prime-agent-evaluation-request`](./tools/prime-agent-evaluation-request/): opportunity: opp-310-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): Stdlib-only, offline tool that turns an existing backlog_inventory.csv (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-index`](./tools/receipt-index/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`receipt-lint`](./tools/receipt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`receipt-lint`](./tools/receipt-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`research-receipt-lint`](./tools/research-receipt-lint/): A standard-library linter for research receipt JSON files. It checks a receipt's shape and labelling rules offline, printing one line per… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-run-record`](./tools/selftest-run-record/): opportunity: none (no self-test; canonical artifact: this folder at its newest commit)
 - [`text-json-reconcile-check`](./tools/text-json-reconcile-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
