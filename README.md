@@ -25,7 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-index`](./tools/receipt-index/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`research-receipt-lint`](./tools/research-receipt-lint/): A standard-library linter for research receipt JSON files. It checks a receipt's shape and labelling rules offline, printing one line per… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`selftest-run-record`](./tools/selftest-run-record/): opportunity: none (no self-test; canonical artifact: this folder at its newest commit)
+- [`selftest-run-record`](./tools/selftest-run-record/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`text-json-reconcile-check`](./tools/text-json-reconcile-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`two-source-check`](./tools/two-source-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 
