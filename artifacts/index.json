@@ -1,10 +1,15 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T02:35:08.901Z",
+  "at": "2026-12-11T13:44:57.373Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-validator",
+      "passed": true
+    },
+    {
+      "tool": "backlog-hf-export",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-hf-export",
       "passed": true
     },
     {
@@ -48,18 +53,13 @@
       "passed": true
     },
     {
-      "tool": "receipt-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/receipt-lint",
-      "passed": true
+      "tool": "selftest-run-record",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/selftest-run-record",
+      "passed": false
     },
     {
       "tool": "text-json-reconcile-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/text-json-reconcile-check",
-      "passed": true
-    },
-    {
-      "tool": "two-source-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
       "passed": true
     }
   ]
