@@ -86,13 +86,21 @@ def build_report(mode, source, pkgdir, n, ok, results):
             "counts": {"checks": len(results), "passed": passed, "failed": len(results)-passed},
             "checks": [{"name": nm, "status": "PASS" if p else "FAIL", "passed": bool(p), "reason": d} for nm, p, d in results]}
 
+def write_report(path, rep):
+    try:
+        p = Path(path)
+        if str(p.parent) not in ("", "."):
+            p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+        return True
+    except OSError as e:
+        print("error: cannot write --json-out (%s): %s" % (path, e), file=sys.stderr); return False
+
 def emit(args, mode, source, pkgdir, n, ok, results):
     for nm, p, d in results: print("%s %s: %s" % ("PASS" if p else "FAIL", nm, d))
     if args.json_out:
         rep = build_report(mode, source, pkgdir, n, ok, results)
-        try: Path(args.json_out).write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
-        except OSError as e:
-            print("error: cannot write --json-out (%s): %s" % (args.json_out, e), file=sys.stderr); return 2
+        if not write_report(args.json_out, rep): return 2
     return 0 if ok else 1
 
 def do_build(args):
@@ -176,25 +184,50 @@ def do_verify(args):
     n = len(state["rows"]) if "rows" in state else None
     return emit(args, "verify", pkg, pkg, n, ok, results)
 
+def _extract_json_out(argv_list):
+    for i, a in enumerate(argv_list):
+        if a == "--json-out" and i + 1 < len(argv_list): return argv_list[i+1]
+        if a.startswith("--json-out="): return a.split("=", 1)[1]
+    return None
+
+def _write_failure_report(json_out, mode, source, pkgdir, reason, print_line=True):
+    if not json_out: return
+    if print_line: print("FAIL input: %s" % reason)
+    rep = build_report(mode or "", source or "", pkgdir or "", None, False, [("input", False, str(reason))])
+    write_report(json_out, rep)
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Build or verify a validated HF dataset package from backlog_inventory.csv. Offline; publishes nothing.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("source"); b.add_argument("out_dir")
     b.add_argument("--title", default="Qwen backlog inventory"); b.add_argument("--json-out", default=None, metavar="PATH")
-    v = sub.add_parser("verify"); v.add_argument("package_dir"); v.add_parser("--json-out", default=None, metavar="PATH")
-    args = ap.parse_args(argv)
+    v = sub.add_parser("verify"); v.add_argument("package_dir"); v.add_argument("--json-out", default=None, metavar="PATH")
+    argv_list = list(sys.argv[1:] if argv is None else argv)
+    try:
+        args = ap.parse_args(argv)
+    except SystemExit as e:
+        code = e.code if isinstance(e.code, int) else 2
+        json_out = _extract_json_out(argv_list)
+        if json_out and code != 0:
+            mode = argv_list[0] if argv_list and not argv_list[0].startswith("-") else ""
+            rest = [a for a in argv_list[1:] if not a.startswith("-")]
+            _write_failure_report(json_out, mode, rest[0] if rest else "", rest[0] if rest else "", "usage error (exit %d)" % code)
+        raise
     try:
         return do_build(args) if args.cmd == "build" else do_verify(args)
     except UsageError as e:
         print("error: %s" % e, file=sys.stderr)
         if getattr(args, "json_out", None):
-            mode = args.cmd
             source = getattr(args, "source", None) or getattr(args, "package_dir", "")
             pkgdir = getattr(args, "out_dir", None) or getattr(args, "package_dir", "")
-            rep = build_report(mode, source, pkgdir, None, False, [("input", False, str(e))])
-            print("FAIL input: %s" % e)
-            try: Path(args.json_out).write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
-            except OSError as we: print("error: cannot write --json-out (%s): %s" % (args.json_out, we), file=sys.stderr)
+            _write_failure_report(args.json_out, args.cmd, source, pkgdir, str(e))
+        return 2
+    except Exception as e:
+        print("error: %s" % e, file=sys.stderr)
+        if getattr(args, "json_out", None):
+            source = getattr(args, "source", None) or getattr(args, "package_dir", "")
+            pkgdir = getattr(args, "out_dir", None) or getattr(args, "package_dir", "")
+            _write_failure_report(args.json_out, args.cmd, source, pkgdir, str(e))
         return 2
 
 if __name__ == "__main__": sys.exit(main())
