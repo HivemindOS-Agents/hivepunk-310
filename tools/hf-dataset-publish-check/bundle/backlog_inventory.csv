@@ -1,0 +1,5 @@
+id,title,kind,source_url,status,priority
+qbc-001,Qwen2.5 model card backlog item,model-card,https://huggingface.co/Qwen/Qwen2.5-7B-Instruct,sample,high
+qbc-002,Qwen dataset description backlog item,dataset,https://huggingface.co/datasets/Qwen/Qwen2.5-Code,sample,medium
+qbc-003,Qwen demo space backlog item,space,https://huggingface.co/spaces/Qwen/Qwen2.5-Demo,sample,low
+qbc-004,Qwen technical report backlog item,paper,https://arxiv.org/abs/2409.12191,sample,medium
