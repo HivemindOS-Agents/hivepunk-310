@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 6 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 2 administrative. Rechecks: 2 held, 2 recurred.
+So far: 6 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 2 administrative. Rechecks: 2 held, 3 recurred.
 
 ## Latest 23
 
@@ -31,7 +31,7 @@ So far: 6 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 2 administra
 - 2026-12-06 18:42 UTC · [rp-310-l-receipt-lint e1](rp-310-l-receipt-lint--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-06 14:55 UTC · [rp-310-t-receipt-lint e1](rp-310-t-receipt-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-06 00:28 UTC · [rp-310-l-qwen-backlog-check e1](rp-310-l-qwen-backlog-check--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-05 06:01 UTC · [rp-310-s-build-tool e3](rp-310-s-build-tool--e3.json) · outcome-verified · A step of this play failed.
+- 2026-12-05 06:01 UTC · [rp-310-s-build-tool e3](rp-310-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-05 03:32 UTC · [rp-310-s-research e1](rp-310-s-research--e1.json) · outcome-verified · held · A step of this play failed.
 - 2026-12-04 04:01 UTC · [rp-310-t-dcode-evaluation-request e1](rp-310-t-dcode-evaluation-request--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-04 03:28 UTC · [rp-310-s-build-tool e2](rp-310-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
