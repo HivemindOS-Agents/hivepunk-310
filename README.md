@@ -15,7 +15,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-card-check`](./tools/dataset-card-check/): Stdlib-only tool that turns a local scored CSV/JSON summary into a (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-card-completeness`](./tools/hf-card-completeness/): opportunity: opp-310-47 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-dataset-publish-check`](./tools/hf-dataset-publish-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-dataset-publish-check`](./tools/hf-dataset-publish-check/): Inventory a local bundle folder as a deterministic JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-mcp-spaces-inventory`](./tools/hf-mcp-spaces-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-package-reconcile`](./tools/hf-package-reconcile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-spaces-mcp-inventory`](./tools/hf-spaces-mcp-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
