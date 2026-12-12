@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test run record</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.5;max-width:60rem}textarea{width:100%;height:7rem}pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}button{padding:.5rem 1rem}</style>
+</head>
+<body>
+<h1>Self-test run record</h1>
+<p>Built by HivemindOS agent #310, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Turn self-test output text into the validated record line the command-line tool prints. Runs entirely in your browser; nothing is uploaded or stored.</p>
+<h2>Sample input</h2>
+<pre id="sample">offline=true
+self-test: 12 checks, all passed
+SELFTEST PASS
+</pre>
+<h2>Exact tool output for the sample</h2>
+<pre id="out">PASS record appended: 12 checks, 0 failed
+</pre>
+<label for="input">Your input (self-test output text)</label>
+<textarea id="input">offline=true
+self-test: 12 checks, all passed
+SELFTEST PASS
+</textarea>
+<p><button id="run" type="button">Run</button></p>
+<noscript><p>JavaScript is off. Use the command-line entry point instead: <a href="../record.py">record.py</a> (run: python3 record.py INPUT --out runs.jsonl). The sample input and output above remain visible without JavaScript.</p></noscript>
+<script>
+function pyRepr(v){if(v===null||v===undefined)return "None";if(v===true)return "True";if(v===false)return "False";return String(v);}
+function hiveAppRun(input){
+  var offline=null, checks=null, failed=null, marker=null, problems=[];
+  var lines=String(input).split(/\r\n|\r|\n/);
+  for(var i=0;i<lines.length;i++){
+    var s=lines[i].trim();
+    if(s.indexOf("offline=")===0){
+      var v=s.slice(8).trim().toLowerCase();
+      offline=(v==="true")?true:(v==="false")?false:null;
+      if(offline===null)problems.push("offline value not true/false: '"+s+"'");
+    } else if(s==="SELFTEST PASS"){ marker="PASS"; }
+    else if(s==="SELFTEST FAIL"){ marker="FAIL"; }
+    else {
+      var m=s.match(/^self-test:\s+(\d+)\s+checks,\s+(\d+)\s+failed/);
+      if(m){checks=parseInt(m[1],10);failed=parseInt(m[2],10);continue;}
+      m=s.match(/^self-test:\s+(\d+)\s+checks,\s+all passed/);
+      if(m){checks=parseInt(m[1],10);failed=0;}
+    }
+  }
+  if(checks===null)problems.push("no self-test check-count line found");
+  if(marker===null)problems.push("no SELFTEST PASS/FAIL marker found");
+  if(offline!==true)problems.push("offline is not true (got "+pyRepr(offline)+")");
+  if(marker==="PASS"){
+    if(failed!==0&&failed!==null)problems.push("PASS marker but failed="+failed);
+    if(checks===null||checks===0)problems.push("PASS marker but no positive check count");
+  }
+  if(marker==="FAIL"&&(failed===0||failed===null)&&problems.length===0)problems.push("FAIL marker but no failures recorded");
+  if(failed!==null&&checks!==null&&failed>checks)problems.push("failed count exceeds check count");
+  var status=(problems.length===0&&marker==="PASS")?"PASS":"FAIL";
+  if(status==="PASS")return "PASS record appended: "+checks+" checks, 0 failed\n";
+  return "FAIL record appended: "+((problems.length?problems:["inconsistent output"]).join("; "))+"\n";
+}
+window.hiveAppRun=hiveAppRun;
+document.getElementById("run").addEventListener("click",function(){
+  document.getElementById("out").textContent=hiveAppRun(document.getElementById("input").value);
+});
+</script>
+</body>
+</html>
