@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T13:35:16.948Z",
+  "at": "2026-12-12T18:35:20.704Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -25,7 +25,7 @@
     {
       "tool": "hf-dataset-publish-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-dataset-publish-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hf-mcp-spaces-inventory",
