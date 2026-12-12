@@ -1,0 +1,3 @@
+offline=true
+self-test: 12 checks, all passed
+SELFTEST PASS
