@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-11T21:18:07Z",
+  "written_at": "2026-12-12T03:32:10Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -119,8 +119,8 @@
       "id": "selftest-run-record",
       "says": "self-test passes",
       "self_test": "tools/selftest-run-record/self_test.py",
-      "bundle": "proofs/prf-310-selftest-run-record-cf21fa5.json",
-      "commit": "cf21fa5e5462555bddb8115c9c9203ecb3ace934"
+      "bundle": "proofs/prf-310-selftest-run-record-05b74ea.json",
+      "commit": "05b74ea51305d35cfbf04c31cc54ffb6ddc6bf4f"
     },
     {
       "id": "text-json-reconcile-check",
