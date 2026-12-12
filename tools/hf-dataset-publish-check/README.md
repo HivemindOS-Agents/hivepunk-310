@@ -52,10 +52,31 @@ written); 2 usage error (missing or non-folder bundle, bad arguments,
 unreadable file, unwritable `--out`). No traceback is printed in any
 case.
 
+## The bundle in this folder
+
+`bundle/` is a clean four-row bundle generated from a fixture copy of the
+qwen-backlog-check inputs (the read-only `tools/qwen-backlog-check` folder
+was not touched): `bundle/backlog_inventory.csv` (4 rows, one per `kind`),
+`bundle/README.md` (source description for the card), and
+`bundle/checksums.txt` (sorted digests of the two data files). The
+manifest and card were produced with this tool:
+
+~~~
+sh run_bundle.sh
+~~~
+
+equivalent to `python3 manifest.py build bundle --out bundle/MANIFEST.json`
+followed by `python3 manifest.py card bundle --out bundle/README.md`. Card
+mode refuses to write on a checksum mismatch, so a card that exists means
+the digests matched at generation time. Do not list `checksums.txt` or the
+generated `MANIFEST.json`/`README.md` inside `checksums.txt`: the card is
+written into the bundle and would otherwise be listed against itself.
+
 ## Test
 
 ~~~
 python3 self_test.py
+sh run_self_test.sh   # same, and tees the exact output to SELFTEST_OUTPUT.md
 ~~~
 
 Offline, no arguments. Uses temp-folder fixtures and checks: a valid
@@ -71,17 +92,33 @@ matter, the UNTESTED live-upload note, stdout mode, absent checksums,
 malformed bundles refused with no file written (and a pre-existing
 out file untouched), and card usage errors exiting 2.
 
+Recorded self-test output (host runner, at the time shown):
+
+~~~
+offline=true
+self-test: 78 checks, all passed
+SELFTEST PASS
+~~~
+
+That is the host runner's last run of this tool, written by HivemindOS into
+`SELFTEST_OUTPUT.md`; it is not a run of the files in this step and no pass
+is claimed for them. Re-run `python3 self_test.py` to record a current one;
+`run_self_test.sh` writes its exact output to `SELFTEST_OUTPUT.md`.
+
 ## Verification status
 
 UNTESTED by the author of this step: nothing here was executed in this
-step, so no pass is claimed. Only the host runner's SELFTEST_OUTPUT.md /
+step, so no pass is claimed. Only the host runner's `SELFTEST_OUTPUT.md` /
 run result is proof that a run happened.
 
 UNTESTED: live Hugging Face anything, including whether the generated
-card renders as intended on a live dataset page. This tool makes no
-network call and uploads nothing; publishing a bundle stays with the
-owner's "Publish a small open dataset" play under
-`hivepunk-310-42f12b5d/`. Also unverified: very large files (digests
-stream in 64 KiB chunks), symlinked files (followed if they resolve to
-a file), bundles changed during the walk, and paths containing `|` or
-newlines (pipes are escaped in the card table; newlines are not).
+card renders as intended on a live dataset page, and the bundle's upload.
+This tool makes no network call and uploads nothing; publishing the bundle
+under `hivepunk-310-42f12b5d/qwen-backlog-inventory` stays with the owner's
+"Publish a small open dataset" play. The intended live URL to report
+afterwards — unverified here — is
+https://huggingface.co/datasets/hivepunk-310-42f12b5d/qwen-backlog-inventory.
+Also unverified: very large files (digests stream in 64 KiB chunks),
+symlinked files (followed if they resolve to a file), bundles changed
+during the walk, and paths containing `|` or newlines (pipes are escaped
+in the card table; newlines are not).
