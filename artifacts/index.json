@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T03:55:11.962Z",
+  "at": "2026-12-12T06:04:12.202Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -48,13 +48,13 @@
       "passed": true
     },
     {
-      "tool": "receipt-index",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/receipt-index",
+      "tool": "selftest-run-record",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/selftest-run-record",
       "passed": true
     },
     {
-      "tool": "selftest-run-record",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/selftest-run-record",
+      "tool": "selftest-summary",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/selftest-summary",
       "passed": true
     },
     {
