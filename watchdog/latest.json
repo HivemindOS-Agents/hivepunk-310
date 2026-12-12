@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-11T00:05:14.743Z",
+  "at": "2026-12-12T00:01:32.191Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,6 +51,16 @@
       "firstSeen": "2026-12-10T00:10:45.209Z"
     },
     {
+      "id": "wd-310-D2-undelivered:qwen-backlog-check",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "qwen-backlog-check",
+      "detail": "Its repair of qwen-backlog-check has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-12T00:01:32.191Z"
+    },
+    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -87,36 +97,35 @@
       "firstSeen": "2026-12-11T00:05:14.743Z"
     },
     {
+      "id": "wd-310-D22-tools/backlog-hf-export/backlog_inventory.csv",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/backlog-hf-export/backlog_inventory.csv",
+      "detail": "A step said it built tools/backlog-hf-export/backlog_inventory.csv; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-11T15:16Z"
+      ],
+      "firstSeen": "2026-12-12T00:01:32.191Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "16 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: confirm host self-test passes\".",
+      "detail": "19 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner/host: run python3 self_test\".",
       "evidence": [
-        "step 2026-12-10T21:55Z",
-        "step 2026-12-10T19:45Z",
-        "step 2026-12-10T17:35Z",
-        "step 2026-12-10T15:25Z"
+        "step 2026-12-11T21:52Z",
+        "step 2026-12-11T19:42Z",
+        "step 2026-12-11T17:26Z",
+        "step 2026-12-11T15:16Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-310-D22-tools/backlog-csv-validator/backlog_inventory.csv",
-      "check": "D22",
-      "subject": "tools/backlog-csv-validator/backlog_inventory.csv",
-      "firstSeen": "2026-12-09T00:12:11.498Z"
-    },
-    {
-      "id": "wd-310-D22-tools/backlog-csv-validator/summary.json",
-      "check": "D22",
-      "subject": "tools/backlog-csv-validator/summary.json",
-      "firstSeen": "2026-12-09T00:12:11.498Z"
-    }
-  ],
-  "said": "5 found",
+  "notSeenAgain": [],
+  "said": "7 found",
   "requests": 23,
-  "elapsedMs": 3090
+  "elapsedMs": 2899
 }
