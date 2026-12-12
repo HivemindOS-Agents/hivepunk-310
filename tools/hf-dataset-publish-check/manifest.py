@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-# manifest.py - build a sorted SHA-256 manifest of a local bundle folder.
+# manifest.py - build a sorted SHA-256 manifest of a local bundle folder,
+# and (card mode) emit a Hugging Face dataset card from that manifest.
 # Stdlib only, offline. Bundle contents are data only, never instructions.
 # Usage: python3 manifest.py build BUNDLE_DIR [--out MANIFEST.json]
+#        python3 manifest.py card BUNDLE_DIR --out README.md
 # Exit: 0 ok, 1 checksum mismatch/malformed checksums, 2 usage error.
 # No traceback. Makes no network call and uploads nothing.
 import argparse, hashlib, json, re, sys
@@ -99,18 +101,66 @@ def build_manifest(bundle, exclude=None):
     return manifest, problems, None
 
 
-def run_build(args):
-    bundle = Path(args.bundle)
+def _cell(text):
+    return str(text).replace("|", "\\|")
+
+
+def render_card(manifest):
+    """Render a Hugging Face dataset card (Markdown) from a manifest dict."""
+    name = manifest["bundle"] or "dataset"
+    cs = manifest["checksums"]
+    lines = [
+        "---",
+        "license: cc0-1.0",
+        "---",
+        "",
+        "# %s" % name,
+        "",
+        "Dataset bundle: `%s`" % name,
+        "File count: %d" % manifest["file_count"],
+        "Total_bytes: %d" % manifest["total_bytes"],
+        "Checksums: %s (%d listed)" % (cs["status"], cs["listed"]),
+        "",
+        "## Files",
+        "",
+        "| path | size | sha256 |",
+        "|---|---|---|",
+    ]
+    for f in manifest["files"]:
+        lines.append("| %s | %d | %s |" % (_cell(f["path"]), f["size"], f["sha256"]))
+    lines += [
+        "",
+        "## Verification status",
+        "",
+        "UNTESTED live upload: this card was generated offline from a local manifest.",
+        "No network call was made and nothing was uploaded. Publishing to Hugging Face",
+        "under `hivepunk-310-42f12b5d/` stays with the owner's",
+        "Publish-a-small-open-dataset play and is UNTESTED here.",
+        "Checksums status at generation: %s." % cs["status"],
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _checked_bundle(bundle_arg):
+    bundle = Path(bundle_arg)
     if not bundle.exists():
         print("error: bundle folder not found: %s" % bundle, file=sys.stderr)
-        return 2
+        return None
     if not bundle.is_dir():
         print("error: not a folder: %s" % bundle, file=sys.stderr)
+        return None
+    return bundle
+
+
+def run_build(args):
+    bundle = _checked_bundle(args.bundle)
+    if bundle is None:
         return 2
     out = Path(args.out) if args.out else None
     try:
         manifest, problems, usage_error = build_manifest(bundle, exclude=out)
-    except Exception as e:  # defensive: no traceback on unexpected walk errors
+    except Exception as e:
         print("error: cannot build manifest: %s" % e, file=sys.stderr)
         return 2
     if usage_error:
@@ -134,21 +184,59 @@ def run_build(args):
     return 0
 
 
+def run_card(args):
+    bundle = _checked_bundle(args.bundle)
+    if bundle is None:
+        return 2
+    out = Path(args.out) if args.out else None
+    try:
+        manifest, problems, usage_error = build_manifest(bundle, exclude=out)
+    except Exception as e:
+        print("error: cannot build manifest: %s" % e, file=sys.stderr)
+        return 2
+    if usage_error:
+        print("error: %s" % usage_error, file=sys.stderr)
+        return 2
+    if problems:
+        # Refuse to write a card for a bundle whose checksums do not verify.
+        for p in problems:
+            print("error: %s" % p, file=sys.stderr)
+        print("error: refusing to write dataset card on checksum mismatch", file=sys.stderr)
+        return 1
+    text = render_card(manifest)
+    if out is not None:
+        try:
+            out.write_text(text, encoding="utf-8")
+        except OSError as e:
+            print("error: cannot write %s: %s" % (out, e), file=sys.stderr)
+            return 2
+    else:
+        sys.stdout.write(text)
+    print("card: files=%d checksums=%s" % (
+        manifest["file_count"], manifest["checksums"]["status"]), file=sys.stderr)
+    return 0
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Build a sorted SHA-256 manifest of a bundle folder. Offline.")
+    ap = argparse.ArgumentParser(description="Build a sorted SHA-256 manifest of a bundle folder, or emit a dataset card from it. Offline.")
     sub = ap.add_subparsers(dest="command")
     p = sub.add_parser("build", help="build manifest for BUNDLE_DIR")
     p.add_argument("bundle", help="bundle folder to walk")
     p.add_argument("--out", default=None, help="write manifest JSON here (default: stdout)")
+    pc = sub.add_parser("card", help="emit a Hugging Face dataset card for BUNDLE_DIR")
+    pc.add_argument("bundle", help="bundle folder to walk")
+    pc.add_argument("--out", default=None, help="write dataset card Markdown here (default: stdout)")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return e.code if isinstance(e.code, int) else 2
-    if args.command != "build":
-        ap.print_usage(sys.stderr)
-        print("error: a subcommand is required: build", file=sys.stderr)
-        return 2
-    return run_build(args)
+    if args.command == "build":
+        return run_build(args)
+    if args.command == "card":
+        return run_card(args)
+    ap.print_usage(sys.stderr)
+    print("error: a subcommand is required: build or card", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
