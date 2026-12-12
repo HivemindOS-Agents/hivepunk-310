@@ -94,7 +94,7 @@ with tempfile.TemporaryDirectory() as td:
     p = cli("build", r / "no-such-folder")
     expect("missing dir: exit 2", p.returncode, 2)
     expect("missing dir: no traceback", "Traceback" in p.stderr, False)
-    p = cli("build", r / "manifest.json")  # a file, not a folder
+    p = cli("build", r / "manifest.json")
     expect("file not dir: exit 2", p.returncode, 2)
     p = cli("build")
     expect("no arg: exit 2", p.returncode, 2)
@@ -106,6 +106,78 @@ with tempfile.TemporaryDirectory() as td:
     p = cli("build", b, "--out", r / "no-such-dir" / "m.json")
     expect("unwritable out: exit 2", p.returncode, 2)
     expect("unwritable out: no traceback", "Traceback" in p.stderr, False)
+    # --- card mode ---
+    bcard = make_bundle(r / "cardbundle")
+    card_out = r / "README-card.md"
+    p = cli("card", bcard, "--out", card_out)
+    expect("card: exit 0", p.returncode, 0)
+    expect("card: no traceback", "Traceback" in (p.stderr + p.stdout), False)
+    expect("card: file exists", card_out.is_file(), True)
+    card = card_out.read_text(encoding="utf-8")
+    expect("card: name heading", "# cardbundle" in card, True)
+    expect("card: file count", "File count: 3" in card, True)
+    expect("card: checksums present", "Checksums: present (2 listed)" in card, True)
+    expect("card: front matter", card.startswith("---\nlicense: cc0-1.0\n---"), True)
+    expect("card: table header", "| path | size | sha256 |" in card, True)
+    expect("card: a row", "| a.txt | 6 | %s |" % sha(b"alpha\n") in card, True)
+    expect("card: b row", "| sub/b.csv |" in card, True)
+    expect("card: checksums row", "| checksums.txt |" in card, True)
+    # Sorted order in table: a.txt before checksums.txt before sub/b.csv
+    expect("card: sorted order", card.index("a.txt") < card.index("checksums.txt") < card.index("sub/b.csv"), True)
+    expect("card: UNTESTED note", "UNTESTED live upload" in card, True)
+    expect("card: owner account", "hivepunk-310-42f12b5d" in card, True)
+    # Stdout card (no --out)
+    p = cli("card", bcard)
+    expect("card stdout: exit 0", p.returncode, 0)
+    expect("card stdout: heading", "# cardbundle" in p.stdout, True)
+    expect("card stdout: no traceback", "Traceback" in p.stderr, False)
+    # Card for bundle without checksums.txt -> exit 0, status absent
+    bcard2 = make_bundle(r / "cardnocheck", with_checksums=False)
+    co2 = r / "README-card2.md"
+    p = cli("card", bcard2, "--out", co2)
+    expect("card absent: exit 0", p.returncode, 0)
+    expect("card absent: status", "Checksums: absent (0 listed)" in co2.read_text(encoding="utf-8"), True)
+    # Card --out inside bundle is excluded from its own table
+    bcard3 = make_bundle(r / "cardinside", with_checksums=False)
+    co3 = bcard3 / "README.md"
+    p = cli("card", bcard3, "--out", co3)
+    expect("card inside-out: exit 0", p.returncode, 0)
+    expect("card inside-out: excluded", "| README.md |" in co3.read_text(encoding="utf-8"), False)
+    expect("card inside-out: still has a.txt", "| a.txt |" in co3.read_text(encoding="utf-8"), True)
+    # Tampered bundle -> card mode refuses, writes nothing, exit 1
+    btamper = make_bundle(r / "cardtamp", tamper=True)
+    ct = r / "README-tamp.md"
+    p = cli("card", btamper, "--out", ct)
+    expect("card tamper: exit 1", p.returncode, 1)
+    expect("card tamper: no file written", ct.exists(), False)
+    expect("card tamper: named", "digest mismatch: a.txt" in p.stderr, True)
+    expect("card tamper: refusal named", "refusing to write" in p.stderr, True)
+    expect("card tamper: no traceback", "Traceback" in (p.stderr + p.stdout), False)
+    # Pre-existing out file is left untouched on mismatch refusal
+    ct.write_text("sentinel\n", encoding="utf-8")
+    p = cli("card", btamper, "--out", ct)
+    expect("card tamper2: exit 1", p.returncode, 1)
+    expect("card tamper2: file untouched", ct.read_text(encoding="utf-8"), "sentinel\n")
+    # Malformed checksums -> card refusal too
+    bbad = make_bundle(r / "cardbad")
+    (bbad / "checksums.txt").write_text("junk\n", encoding="utf-8")
+    cb = r / "README-bad.md"
+    p = cli("card", bbad, "--out", cb)
+    expect("card malformed: exit 1", p.returncode, 1)
+    expect("card malformed: no file", cb.exists(), False)
+    # Card usage errors -> exit 2, no traceback
+    p = cli("card", r / "no-such-folder", "--out", r / "x.md")
+    expect("card missing dir: exit 2", p.returncode, 2)
+    expect("card missing dir: no traceback", "Traceback" in p.stderr, False)
+    expect("card missing dir: no file", (r / "x.md").exists(), False)
+    p = cli("card")
+    expect("card no arg: exit 2", p.returncode, 2)
+    p = cli("card", bcard, "--bogus-flag")
+    expect("card bad flag: exit 2", p.returncode, 2)
+    expect("card bad flag: no traceback", "Traceback" in p.stderr, False)
+    p = cli("card", bcard, "--out", r / "no-such-dir" / "README.md")
+    expect("card unwritable out: exit 2", p.returncode, 2)
+    expect("card unwritable out: no traceback", "Traceback" in p.stderr, False)
 failed = [c for c in checks if not c[1]]
 for n, ok, g, w in checks:
     if not ok: print("FAIL %s: got %r want %r" % (n, g, w))
