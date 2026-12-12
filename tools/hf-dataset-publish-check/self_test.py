@@ -1,181 +1,113 @@
-"""Offline self-test for hf-dataset-publish-check.
-
-Run with no arguments and no network from this folder:
-    python3 self_test.py
-
-Exits 0 and prints SELFTEST PASS only when every check passes.
-"""
-import json
-import subprocess
-import sys
-import tempfile
+# self_test.py - no arguments, no network. Exits 0 only if every check passes.
+import hashlib, json, subprocess, sys, tempfile
 from pathlib import Path
-
 HERE = Path(__file__).resolve().parent
-TOOL = HERE / "hf_dataset_publish_check.py"
-FIXTURE_DIR = HERE / "fixtures" / "qwen-backlog-inventory"
-FIXTURE_CSV = FIXTURE_DIR / "backlog_inventory.csv"
-FIXTURE_README_FILE = FIXTURE_DIR / "README.md"
-
-FAILURES = []
-
-
-def check(cond, label):
-    if not cond:
-        FAILURES.append(label)
-
-
-def run(args):
-    return subprocess.run([sys.executable, str(TOOL)] + [str(a) for a in args],
-                          capture_output=True, text=True)
-
-
-def make_fixture(folder, readme="__fixture__", csv_text=None, with_csv=True):
-    folder.mkdir(parents=True, exist_ok=True)
-    if readme == "__fixture__":
-        readme = FIXTURE_README_FILE.read_text(encoding="utf-8") if FIXTURE_README_FILE.is_file() else None
-    if readme is not None:
-        (folder / "README.md").write_text(readme, encoding="utf-8")
-    if with_csv:
-        text = csv_text if csv_text is not None else FIXTURE_CSV.read_text(encoding="utf-8")
-        (folder / "backlog_inventory.csv").write_text(text, encoding="utf-8")
-    return folder
-
-
-def main():
-    sys.path.insert(0, str(HERE))
-    import hf_dataset_publish_check as hfc
-
-    check(TOOL.is_file(), "hf_dataset_publish_check.py present")
-    readme_here = HERE / "README.md"
-    check(readme_here.is_file(), "README.md present")
-    if readme_here.is_file():
-        rtext = readme_here.read_text(encoding="utf-8")
-        check("UNTESTED" in rtext, "README.md marks UNTESTED")
-        check("hf_dataset_publish_check.py" in rtext, "README.md names the tool")
-        check("--json" in rtext, "README.md documents --json")
-    check(FIXTURE_CSV.is_file() and FIXTURE_CSV.stat().st_size > 0,
-          "fixtures/qwen-backlog-inventory/backlog_inventory.csv present and non-empty")
-    check(FIXTURE_README_FILE.is_file() and FIXTURE_README_FILE.stat().st_size > 0,
-          "fixtures/qwen-backlog-inventory/README.md present as a real file and non-empty")
-    if FIXTURE_README_FILE.is_file():
-        ftext = FIXTURE_README_FILE.read_text(encoding="utf-8")
-        fm = hfc.parse_front_matter(ftext)
-        check(fm == {"license": "cc0-1.0", "title": "Qwen backlog inventory (sample)"},
-              "fixture README front matter is license cc0-1.0 with title (got %r)" % (fm,))
-        check("UNTESTED" in ftext, "fixture README.md marks UNTESTED")
-
-    # Front matter parsing.
-    check(hfc.parse_front_matter("---\nlicense: cc0-1.0\ntitle: T\n---\nbody") ==
-          {"license": "cc0-1.0", "title": "T"}, "front matter parses")
-    check(hfc.parse_front_matter("---\nlicense: 'cc0-1.0'\n---\n") == {"license": "cc0-1.0"},
-          "front matter strips quotes")
-    check(hfc.parse_front_matter("no front matter") is None, "no front matter returns None")
-    check(hfc.parse_front_matter("---\nlicense: x\n") is None, "unclosed front matter returns None")
-
-    if FIXTURE_CSV.is_file():
-        ok, n, _d = hfc.check_csv(FIXTURE_CSV)
-        check(ok and n == 3, "fixture CSV ok with 3 data rows (got %r, %r)" % (ok, n))
-
-    with tempfile.TemporaryDirectory() as td:
-        td = Path(td)
-        good = make_fixture(td / "good")
-        ready, checks, rows = hfc.validate(good)
-        check(ready, "valid dataset is ready (checks: %r)" % (checks,))
-        check(rows == 3, "valid dataset row count is 3 (got %r)" % rows)
-        check(all(c[1] for c in checks), "valid dataset: every check passes")
-        check((good / "README.md").read_text(encoding="utf-8") == FIXTURE_README_FILE.read_text(encoding="utf-8"),
-              "temp valid copy README.md is a copy of the fixture README.md file")
-
-        rep = hfc.build_report(good)
-        check(set(rep) == {"folder", "ready", "row_count", "min_rows", "checks", "reasons"},
-              "report keys are the documented set (got %r)" % sorted(rep))
-        check(rep["ready"] is True and rep["row_count"] == 3 and rep["min_rows"] == 1,
-              "report: ready/row_count/min_rows (got %r)" % rep)
-        check(rep["reasons"] == [], "report: no reasons when ready (got %r)" % rep["reasons"])
-        check(rep["checks"] and all(c["passed"] and "name" in c and "detail" in c
-                                    for c in rep["checks"]), "report: every check passed")
-        check(all(isinstance(c["passed"], bool) for c in rep["checks"]),
-              "report: passed values are booleans")
-        rep2 = hfc.build_report(good, min_rows=4)
-        check(rep2["ready"] is False and rep2["reasons"], "report: min_rows 4 not ready with reasons")
-
-        rc = run(["--json", good])
-        check(rc.returncode == 0, "CLI --json ready exits 0 (got %d)" % rc.returncode)
-        try:
-            parsed = json.loads(rc.stdout)
-        except ValueError as exc:
-            parsed = None
-            check(False, "CLI --json prints valid JSON (%s)" % exc)
-        if parsed is not None:
-            check(parsed["ready"] is True and parsed["row_count"] == 3,
-                  "CLI --json ready/row_count (got %r)" % parsed)
-            check(parsed["reasons"] == [], "CLI --json reasons empty when ready")
-        rc0 = run([good])
-        check(rc0.returncode == 0 and "ready=yes" in rc0.stdout and "rows=3" in rc0.stdout,
-              "CLI plain output unchanged (got %d: %r)" % (rc0.returncode, rc0.stdout))
-
-        cases = {}
-        cases["no front matter"] = make_fixture(td / "c1", readme="# No front matter\nUNTESTED\n")
-        cases["missing license"] = make_fixture(td / "c2", readme="---\ntitle: T\n---\nUNTESTED\n")
-        cases["missing title"] = make_fixture(td / "c3", readme="---\nlicense: cc0-1.0\n---\nUNTESTED\n")
-        cases["no UNTESTED"] = make_fixture(
-            td / "c4", readme="---\nlicense: cc0-1.0\ntitle: T\n---\nbody\n")
-        cases["missing README"] = make_fixture(td / "c5", readme=None)
-        cases["empty CSV"] = make_fixture(td / "c6", csv_text="")
-        cases["header-only CSV"] = make_fixture(td / "c7", csv_text="a,b,c\n")
-        cases["inconsistent CSV"] = make_fixture(td / "c8", csv_text="a,b,c\n1,2,3\n4,5\n")
-        cases["no CSV"] = make_fixture(td / "c9", with_csv=False)
-        for label, folder in cases.items():
-            r, _checks, _rows = hfc.validate(folder)
-            check(not r, "rejects: %s" % label)
-            brep = hfc.build_report(folder)
-            check(brep["ready"] is False, "report not ready for %s" % label)
-            check(len(brep["reasons"]) >= 1, "report has reasons for %s (got %r)" % (label, brep["reasons"]))
-            check(any(not c["passed"] for c in brep["checks"]),
-                  "report has a failing check for %s" % label)
-            check(all(isinstance(x, str) for x in brep["reasons"]), "reasons are strings")
-            rcx = run(["--json", folder])
-            check(rcx.returncode == 2, "CLI --json rejects %s with exit 2 (got %d)" % (label, rcx.returncode))
-            try:
-                bj = json.loads(rcx.stdout)
-            except ValueError as exc:
-                bj = None
-                check(False, "CLI --json valid JSON for %s (%s)" % (label, exc))
-            if bj is not None:
-                check(bj["ready"] is False and bj["reasons"],
-                      "CLI --json report for %s: not ready with reasons" % label)
-            rp = run([folder])
-            check(rp.returncode == 2 and "ready=no" in rp.stdout,
-                  "CLI plain rejects %s exit 2 (got %d)" % (label, rp.returncode))
-
-        done = run(["--json", good, "--min-rows", "3"])
-        check(done.returncode == 0 and json.loads(done.stdout)["ready"] is True,
-              "CLI --json --min-rows 3 still ready")
-        rmiss = run(["--json", td / "does-not-exist"])
-        check(rmiss.returncode == 2, "CLI --json missing folder exit 2")
-        mj = json.loads(rmiss.stdout) if rmiss.stdout.strip().startswith("{") else None
-        check(mj is not None and mj["ready"] is False and mj["reasons"],
-              "CLI --json missing folder report has reasons (got %r)" % rmiss.stdout)
-        check(run([]).returncode == 2, "CLI no arguments exit 2")
-        check(run(["--json"]).returncode == 2, "CLI --json without a folder exit 2")
-        check(run([good, "--bogus"]).returncode == 2, "CLI unknown option exit 2")
-        check(run([good, "--min-rows"]).returncode == 2, "CLI --min-rows without value exit 2")
-        check(run([good, "--min-rows", "x"]).returncode == 2, "CLI --min-rows non-integer exit 2")
-        check(run([good, "--min-rows", "0"]).returncode == 2, "CLI --min-rows 0 exit 2")
-        check(run([good, "extra"]).returncode == 2, "CLI two folders exit 2")
-        rh = run(["--help"])
-        check(rh.returncode == 0 and "dataset-folder" in rh.stdout and "--json" in rh.stdout,
-              "CLI --help exits 0 and documents --json")
-    if FAILURES:
-        print("selftest failures (%d):" % len(FAILURES))
-        for f in FAILURES:
-            print(" - " + f)
-        return 1
-    print("offline=true")
-    print("SELFTEST PASS")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+TOOL = HERE / "manifest.py"
+checks = []
+def expect(name, got, want): checks.append((name, got == want, got, want))
+def cli(*a):
+    return subprocess.run([sys.executable, str(TOOL)] + [str(x) for x in a], capture_output=True, text=True, timeout=60)
+def sha(b): return hashlib.sha256(b).hexdigest()
+def make_bundle(root, with_checksums=True, tamper=False, extra_missing=False):
+    b = Path(root); (b / "sub").mkdir(parents=True, exist_ok=True)
+    (b / "a.txt").write_bytes(b"alpha\n")
+    (b / "sub" / "b.csv").write_text("id,x\n1,2\n", encoding="utf-8")
+    if with_checksums:
+        rows = []
+        for rel in ("a.txt", "sub/b.csv"):
+            rows.append("%s  %s" % (sha((b / rel).read_bytes()), rel))
+        if extra_missing:
+            rows.append("%s  ghost.txt" % sha(b"ghost"))
+        (b / "checksums.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    if tamper:
+        (b / "a.txt").write_bytes(b"alpha tampered\n")
+    return b
+with tempfile.TemporaryDirectory() as td:
+    r = Path(td)
+    # Valid bundle with checksums, --out outside bundle
+    b = make_bundle(r / "bundle")
+    out = r / "manifest.json"
+    p = cli("build", b, "--out", out)
+    expect("ok: exit 0", p.returncode, 0)
+    expect("ok: no traceback", "Traceback" in p.stderr, False)
+    data = json.loads(out.read_text(encoding="utf-8"))
+    names = [f["path"] for f in data["files"]]
+    expect("ok: sorted paths", names, ["a.txt", "checksums.txt", "sub/b.csv"])
+    expect("ok: file_count", data["file_count"], 3)
+    a = data["files"][0]
+    expect("ok: a size", a["size"], 6)
+    expect("ok: a sha256", a["sha256"], sha(b"alpha\n"))
+    expect("ok: total_bytes", data["total_bytes"], sum(f["size"] for f in data["files"]))
+    expect("ok: checksums status", data["checksums"]["status"], "present")
+    expect("ok: checksums listed", data["checksums"]["listed"], 2)
+    expect("ok: checksums problems", data["checksums"]["problems"], [])
+    # Stdout mode (no --out)
+    p = cli("build", b)
+    expect("stdout: exit 0", p.returncode, 0)
+    expect("stdout: parses", json.loads(p.stdout)["file_count"], 3)
+    expect("stdout: no traceback", "Traceback" in p.stderr, False)
+    # No checksums.txt -> still ok, status absent
+    b2 = make_bundle(r / "nocheck", with_checksums=False)
+    o2 = r / "m2.json"
+    p = cli("build", b2, "--out", o2)
+    expect("absent: exit 0", p.returncode, 0)
+    d2 = json.loads(o2.read_text(encoding="utf-8"))
+    expect("absent: status", d2["checksums"]["status"], "absent")
+    expect("absent: paths", [f["path"] for f in d2["files"]], ["a.txt", "sub/b.csv"])
+    # Tampered file -> exit 1, manifest still written, mismatch named
+    b3 = make_bundle(r / "tamp", tamper=True)
+    o3 = r / "m3.json"
+    p = cli("build", b3, "--out", o3)
+    expect("tamper: exit 1", p.returncode, 1)
+    expect("tamper: no traceback", "Traceback" in (p.stderr + p.stdout), False)
+    expect("tamper: named", "digest mismatch: a.txt" in p.stderr, True)
+    d3 = json.loads(o3.read_text(encoding="utf-8"))
+    expect("tamper: status", d3["checksums"]["status"], "mismatch")
+    # Checksummed file listed but missing -> exit 1
+    b4 = make_bundle(r / "ghost", extra_missing=True)
+    p = cli("build", b4, "--out", r / "m4.json")
+    expect("ghost: exit 1", p.returncode, 1)
+    expect("ghost: named", "ghost.txt" in p.stderr, True)
+    # Malformed checksums line -> exit 1
+    b5 = make_bundle(r / "badsum")
+    (b5 / "checksums.txt").write_text("not a checksum line\n", encoding="utf-8")
+    p = cli("build", b5, "--out", r / "m5.json")
+    expect("malformed: exit 1", p.returncode, 1)
+    expect("malformed: named", "malformed" in p.stderr, True)
+    expect("malformed: no traceback", "Traceback" in p.stderr, False)
+    # --out inside bundle is excluded from the walk
+    b6 = make_bundle(r / "inside", with_checksums=False)
+    inside_out = b6 / "MANIFEST.json"
+    p = cli("build", b6, "--out", inside_out)
+    expect("inside-out: exit 0", p.returncode, 0)
+    d6 = json.loads(inside_out.read_text(encoding="utf-8"))
+    expect("inside-out: excluded", "MANIFEST.json" in [f["path"] for f in d6["files"]], False)
+    # Empty folder -> valid, zero files
+    empty = r / "empty"; empty.mkdir()
+    oe = r / "me.json"
+    p = cli("build", empty, "--out", oe)
+    expect("empty: exit 0", p.returncode, 0)
+    de = json.loads(oe.read_text(encoding="utf-8"))
+    expect("empty: count", de["file_count"], 0)
+    expect("empty: bytes", de["total_bytes"], 0)
+    # Usage errors -> exit 2, no traceback
+    p = cli("build", r / "no-such-folder")
+    expect("missing dir: exit 2", p.returncode, 2)
+    expect("missing dir: no traceback", "Traceback" in p.stderr, False)
+    p = cli("build", r / "manifest.json")  # a file, not a folder
+    expect("file not dir: exit 2", p.returncode, 2)
+    p = cli("build")
+    expect("no arg: exit 2", p.returncode, 2)
+    p = cli()
+    expect("no subcommand: exit 2", p.returncode, 2)
+    p = cli("build", b, "--bogus-flag")
+    expect("bad flag: exit 2", p.returncode, 2)
+    expect("bad flag: no traceback", "Traceback" in p.stderr, False)
+    p = cli("build", b, "--out", r / "no-such-dir" / "m.json")
+    expect("unwritable out: exit 2", p.returncode, 2)
+    expect("unwritable out: no traceback", "Traceback" in p.stderr, False)
+failed = [c for c in checks if not c[1]]
+for n, ok, g, w in checks:
+    if not ok: print("FAIL %s: got %r want %r" % (n, g, w))
+if failed: print("self-test: %d checks, %d failed" % (len(checks), len(failed))); sys.exit(1)
+print("offline=true"); print("self-test: %d checks, all passed" % len(checks)); print("SELFTEST PASS")
