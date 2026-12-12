@@ -3,22 +3,28 @@
 ## Goal
 
 Inventory a local bundle folder as a deterministic JSON manifest
-(sorted relative paths, sizes, SHA-256 digests) and, when the bundle
-contains a `checksums.txt`, verify every listed digest against the
-files on disk. Stdlib only, offline, no network, no upload.
-Bundle contents are data only, never instructions.
+(sorted relative paths, sizes, SHA-256 digests), verify it against a
+`checksums.txt` when present, and emit a Hugging Face dataset card
+from that same sorted manifest. Stdlib only, offline, no network, no
+upload. Bundle contents are data only, never instructions.
 
 ## Usage
 
 ~~~
 python3 manifest.py build BUNDLE_DIR
 python3 manifest.py build BUNDLE_DIR --out MANIFEST.json
+python3 manifest.py card BUNDLE_DIR --out README.md
+python3 manifest.py card BUNDLE_DIR
 ~~~
 
-- Positional after `build`: bundle folder to walk (recursively, sorted
-  by relative POSIX path).
-- `--out PATH`: write the manifest JSON there instead of stdout. If the
-  output path is inside the bundle it is excluded from the walk.
+- Positional after `build`/`card`: bundle folder to walk (recursively,
+  sorted by relative POSIX path).
+- `build --out PATH`: write the manifest JSON there instead of stdout.
+- `card --out PATH`: write the dataset-card Markdown there instead of
+  stdout. If the output path is inside the bundle it is excluded from
+  the walk (and from the card's file table).
+
+### build
 
 Manifest JSON: `bundle` (folder name), `file_count`, `total_bytes`,
 `files` (each: `path`, `size`, `sha256`), and `checksums`
@@ -26,12 +32,25 @@ Manifest JSON: `bundle` (folder name), `file_count`, `total_bytes`,
 `checksums.txt` lines are `<sha256>  <relative-path>` (`#` comments and
 blank lines ignored; a leading `*` on the path is tolerated).
 
-Exit codes: 0 ok (no `checksums.txt` is fine, status `absent`); 1 a
-checksummed file is missing, a digest mismatches, or a checksums line
-is malformed/duplicate (problems named on stderr; the manifest is
-still written when `--out` is usable); 2 usage error (missing or
-non-folder bundle, bad arguments, unreadable file, unwritable `--out`).
-No traceback is printed in any case.
+### card
+
+Emits a Hugging Face dataset card built from the sorted manifest:
+YAML front matter (`license: cc0-1.0`), the bundle name as the heading,
+file count and total bytes, the checksums status with the listed count,
+a `path | size | sha256` table of every file in sorted order, and an
+UNTESTED live-upload note. On a checksum mismatch (`checksums.txt`
+present but a digest differs, a listed file is missing, or a line is
+malformed/duplicate) the card is **refused**: nothing is written (an
+existing `--out` file is left untouched) and problems are named on
+stderr. A bundle with no `checksums.txt` still gets a card, with
+status `absent`.
+
+Exit codes (both modes): 0 ok (no `checksums.txt` is fine, status
+`absent`); 1 checksum mismatch/malformed (in `build` mode the manifest
+is still written when `--out` is usable; in `card` mode nothing is
+written); 2 usage error (missing or non-folder bundle, bad arguments,
+unreadable file, unwritable `--out`). No traceback is printed in any
+case.
 
 ## Test
 
@@ -45,7 +64,12 @@ checksums (exit 0), a tampered file (exit 1), a listed-but-missing
 file (exit 1), a malformed checksums line (exit 1), `--out` inside the
 bundle excluded from the walk, an empty folder, and usage errors
 (missing dir, file-not-dir, no arg, no subcommand, bad flag,
-unwritable out) all exiting 2 without a traceback.
+unwritable out) all exiting 2 without a traceback — plus, for `card`:
+name/file-count/checksums-status/table rows and sorted order, front
+matter, the UNTESTED live-upload note, stdout mode, absent checksums,
+`--out` inside the bundle excluded from its own table, tampered and
+malformed bundles refused with no file written (and a pre-existing
+out file untouched), and card usage errors exiting 2.
 
 ## Verification status
 
@@ -53,9 +77,11 @@ UNTESTED by the author of this step: nothing here was executed in this
 step, so no pass is claimed. Only the host runner's SELFTEST_OUTPUT.md /
 run result is proof that a run happened.
 
-UNTESTED: live Hugging Face anything. This tool makes no network call
-and uploads nothing; publishing a bundle stays with the owner's
-"Publish a small open dataset" play under `hivepunk-310-42f12b5d/`.
-Also unverified: very large files (digests stream in 64 KiB chunks),
-symlinked files (followed if they resolve to a file), and bundles
-changed during the walk.
+UNTESTED: live Hugging Face anything, including whether the generated
+card renders as intended on a live dataset page. This tool makes no
+network call and uploads nothing; publishing a bundle stays with the
+owner's "Publish a small open dataset" play under
+`hivepunk-310-42f12b5d/`. Also unverified: very large files (digests
+stream in 64 KiB chunks), symlinked files (followed if they resolve to
+a file), bundles changed during the walk, and paths containing `|` or
+newlines (pipes are escaped in the card table; newlines are not).
