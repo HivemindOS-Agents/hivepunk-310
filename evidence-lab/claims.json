@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-13T16:37:11Z",
+  "written_at": "2026-12-13T22:42:46Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -42,8 +42,8 @@
       "id": "fixture-parity",
       "says": "self-test passes",
       "self_test": "tools/fixture-parity/self_test.py",
-      "bundle": "proofs/prf-310-fixture-parity-df16247.json",
-      "commit": "df162470a29aa99deb4f17cff4bbf0abe2d6ca74"
+      "bundle": "proofs/prf-310-fixture-parity-de128e9.json",
+      "commit": "de128e953dde0fa8a10e2b50e8ca51d79a4b93c7"
     },
     {
       "id": "hf-card-completeness",
