@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-13T04:09:59Z",
+  "written_at": "2026-12-13T10:23:51Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -26,7 +26,7 @@
     },
     {
       "id": "dataset-card-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/dataset-card-check/self_test.py",
       "bundle": "proofs/prf-310-dataset-card-check-343fa6a.json",
       "commit": "343fa6ae65beb54724d25f7331d700ac5601081d"
@@ -79,6 +79,13 @@
       "self_test": "tools/hf-unanswered-discussions/self_test.py",
       "bundle": "proofs/prf-310-hf-unanswered-discussions-15868a9.json",
       "commit": "15868a98addb0518cdb08b490663f6bf6c331b51"
+    },
+    {
+      "id": "inference-license-dataset",
+      "says": "self-test passes",
+      "self_test": "tools/inference-license-dataset/self_test.py",
+      "bundle": "proofs/prf-310-inference-license-dataset-ad58100.json",
+      "commit": "ad581003c1ca62c826d8f7b5e2a9856b881e1dec"
     },
     {
       "id": "prepublish-gate",
