@@ -95,11 +95,23 @@ def format_output(input_text):
 def first_diff(expected, actual):
     if expected == actual:
         return None
-    e = expected.splitlines(keepends=True)
-    a = actual.splitlines(keepends=True)
+    e_raw = expected.splitlines(keepends=True)
+    a_raw = actual.splitlines(keepends=True)
+    e = expected.splitlines()
+    a = actual.splitlines()
+    # Compare line contents first: a file truncated at a line boundary
+    # also loses the newline before the cut, so a raw comparison would
+    # stop at the previous line instead of reporting <end of file>.
     for i in range(max(len(e), len(a))):
-        el = e[i] if i < len(e) else None
-        al = a[i] if i < len(a) else None
+        if i >= len(e) or i >= len(a) or e[i] != a[i]:
+            return (i + 1,
+                    e_raw[i] if i < len(e_raw) else None,
+                    a_raw[i] if i < len(a_raw) else None)
+    # Contents equal but bytes differ (e.g. missing trailing newline):
+    # fall back to the raw keepends comparison.
+    for i in range(max(len(e_raw), len(a_raw))):
+        el = e_raw[i] if i < len(e_raw) else None
+        al = a_raw[i] if i < len(a_raw) else None
         if el != al:
             return (i + 1, el, al)
     return (1, expected, actual)
