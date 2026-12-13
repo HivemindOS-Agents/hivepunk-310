@@ -27,12 +27,12 @@
   "command": "git checkout bf92048ffa4a9f212ae820bf49fd5665f9222cda && cd tools/qwen-backlog-check && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-qwen-backlog-check-bf92048.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47571344885",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
-    "agent": "667",
-    "at": "2026-12-05T21:52:11Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47573585552"
+    "agent": "1071",
+    "at": "2026-12-13T08:37:25Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49088032229"
   },
   "firstPass": {
     "firstPassStep": 1,
@@ -183,11 +183,15 @@
   "checkFrom": "none",
   "handoff": {
     "kind": "rescore",
-    "state": "passed",
-    "checked": 6,
+    "state": "accepted_unchecked",
+    "checked": 3,
     "total": 6,
-    "coverage": "6/6",
-    "unchecked": [],
+    "coverage": "3/6",
+    "unchecked": [
+      "pinned-commit",
+      "pinned-file",
+      "clean-env"
+    ],
     "failed": [],
     "items": [
       {
@@ -202,7 +206,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -223,16 +227,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "held"
+        "result": "not-run"
       }
     ],
-    "label": "passed (coverage 6/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
