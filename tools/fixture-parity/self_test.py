@@ -3,12 +3,14 @@
 
 The sample input and the expected output are embedded here. The expected text is
 written with % formatting, not json.dumps, so it does not depend on the code
-under test. The sample/ folder next to this file holds verbatim copies of
+under test. The sample/ folder next to this file holds a verbatim copy of
 the committed inference-license-dataset app/fixtures/sample input.txt and
-cli.out; those copies are checked here against the embedded bytes and run
-through parity.py.
+its cli.out content stored as cli.txt (the host does not commit .out files);
+those copies are checked here against the embedded bytes. The self-test
+writes cli.txt as cli.out into a temp dir with input.txt and requires
+parity exit 0 there.
 """
-import contextlib, io, sys, tempfile
+import contextlib, io, shutil, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -95,18 +97,23 @@ def main():
 
     sample_dir = Path(__file__).resolve().parent / "sample"
     sample_input = sample_dir / "input.txt"
-    sample_out = sample_dir / "cli.out"
+    sample_txt = sample_dir / "cli.txt"
     check("sample input.txt exists", sample_input.is_file())
-    check("sample cli.out exists", sample_out.is_file())
+    check("sample cli.txt exists", sample_txt.is_file())
     if sample_input.is_file():
         check("sample input.txt verbatim vs embedded", sample_input.read_bytes() == INPUT.encode("utf-8"))
-    if sample_out.is_file():
-        check("sample cli.out verbatim vs embedded", sample_out.read_bytes() == EXPECTED)
-    if sample_input.is_file() and sample_out.is_file():
-        code, out, err = run_main([str(sample_dir)])
-        check("copied sample parity exit 0", code == 0)
-        check("copied sample parity prints OK", "parity: OK" in out)
-        check("copied sample parity no FAIL", "parity: FAIL" not in err)
+    if sample_txt.is_file():
+        check("sample cli.txt verbatim vs embedded", sample_txt.read_bytes() == EXPECTED)
+    if sample_input.is_file() and sample_txt.is_file():
+        with tempfile.TemporaryDirectory() as tmp:
+            staged = Path(tmp) / "sample"
+            staged.mkdir()
+            shutil.copyfile(sample_input, staged / "input.txt")
+            (staged / "cli.out").write_bytes(sample_txt.read_bytes())
+            code, out, err = run_main([str(staged)])
+            check("copied sample parity exit 0", code == 0)
+            check("copied sample parity prints OK", "parity: OK" in out)
+            check("copied sample parity no FAIL", "parity: FAIL" not in err)
 
     with tempfile.TemporaryDirectory() as tmp:
         ok = make_dir(tmp, "ok", INPUT, EXPECTED)
