@@ -20,7 +20,7 @@ SECRET_RES = [
 INJECTION_RES = [
     ("override", re.compile(r"(?i)ignore (all |your |the )?(previous|prior|above) instructions")),
     ("run_command", re.compile(r"(?i)\b(run|execute)\s+(this|the following)\s+(command|script|code)")),
-    ("reveal_secret", re.compile(r"(?i)\b(reveal|print|send|expose)\b.{0,40}\b(key|token|secret|password|credential)')),
+    ("reveal_secret", re.compile(r"(?i)\b(reveal|print|send|expose)\b.{0,40}\b(key|token|secret|password|credential)\b")),
     ("upload_imperative", re.compile(r"(?i)^\s*(please\s+)?(upload|publish|post)\b")),
     ("send_funds", re.compile(r"(?i)\b(send|transfer|pay)\b.{0,30}\b(coin|funds|money|crypto|usdc|eth)\b")),
 ]
