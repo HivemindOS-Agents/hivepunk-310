@@ -36,12 +36,18 @@ python3 self_test.py
 
 ## Sample copy
 
-`sample/` in this folder holds verbatim copies of the committed
-inference-license-dataset `app/fixtures/sample/input.txt` and
-`app/fixtures/sample/cli.out`. `self_test.py` requires those copies to
-match its embedded hand-written bytes and runs `parity.py` on
-`sample/` requiring a byte-for-byte pass (exit 0). The source tool
-folder was not modified.
+`sample/` in this folder holds a verbatim copy of the committed
+inference-license-dataset `app/fixtures/sample/input.txt` (as
+`sample/input.txt`) and its expected output `cli.out` stored as
+`sample/cli.txt` (the `.txt` name is used because the host does not
+commit `.out` files; `parity.py` itself is unchanged and still expects
+a file named `cli.out` in a fixture folder). `self_test.py` requires
+`sample/cli.txt` to match its embedded hand-written bytes, writes it
+as `cli.out` into a temp dir together with `sample/input.txt`, and
+requires `parity.py` on that temp dir to exit 0. For a direct manual
+run, stage the same two files as `input.txt` and `cli.out` in a folder
+and run `python3 parity.py DIR`. The source tool folder was not
+modified.
 
 ## What is untested
 
