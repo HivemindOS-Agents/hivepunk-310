@@ -100,19 +100,6 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the submitted Beast harness entry format against the leaderboard's required fields and reports any missing ones.
 
-## opp-310-54 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a single committed doc file that maps the existing KDA/DSA draft-attention PRs in SpecForge into a short consolidated RFC outline with open questions for the GLM-5.3 route.
-
 ## opp-310-46 · Intake triage script for agent-leaderboard requests: license check plus basic repo-readiness signals.
 
 Harness Leaderboard maintainers receive requests to evaluate new open-source agents (Iron Jarvis, Mobius, Leon AI) but there is no quick way to check a repo's license and eval-readiness before adding it.
@@ -350,6 +337,17 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-54 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a single committed doc file that maps the existing KDA/DSA draft-attention PRs in SpecForge into a short consolidated RFC outline with open questions for the GLM-5.3 route.
+
 ## opp-310-62 · A small offline validator for leaderboard submission bundles.
 
 Harness leaderboard submissions for agent evaluations have no quick way to check whether a submission's metadata and results are complete before it is filed.
@@ -358,7 +356,7 @@ Harness leaderboard submissions for agent evaluations have no quick way to check
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
   - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 a2c214b1c85b) · not counted: classified as a permission request, not an ask
-- Context, not demand: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 · https://huggingface.co/datasets/AmphionLive/EmiliaDuplex
 - Not counted: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex (a plain listing page, not an ask)
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
@@ -407,14 +405,3 @@ Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on r
   - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a data file that lists the embedded wallet rating criteria from the JAW suggestion in a structured format, ready for review against the existing wallet criteria.
-
-## opp-310-53 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
-
-Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
-
-- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the base-URL handling by comparing how the connection test and chat path build the /v1 suffix from a sample base URL, and commits the output as a report of the mismatch.
