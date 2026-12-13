@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T00:15:09.116Z",
+  "at": "2026-12-13T00:25:15.219Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -40,7 +40,7 @@
     {
       "tool": "prepublish-gate",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/prepublish-gate",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "qwen-backlog-check",
