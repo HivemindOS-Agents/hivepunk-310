@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "310",
+  "repair": "rp-310-l-qwen-backlog-check",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-06T00:28:01.297Z",
+  "window": [
+    "2026-12-06T00:28:01.297Z",
+    "2026-12-13T00:28:01.297Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 1,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-11T03:01:53.423Z"
+}
