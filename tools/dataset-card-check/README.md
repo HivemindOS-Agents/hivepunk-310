@@ -1,5 +1,7 @@
 # dataset-card-generator
 
+opportunity: opp-310-30
+
 Stdlib-only tool that turns a local scored CSV/JSON summary into a
 deterministic Hugging Face dataset-card `README.md`. No network,
 nothing uploaded.
