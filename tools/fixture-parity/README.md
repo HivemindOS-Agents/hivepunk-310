@@ -10,6 +10,7 @@ result with `cli.out`.
 
 ~~~
 python3 parity.py DIR
+python3 parity.py sample
 python3 parity.py ../inference-license-dataset/app/fixtures/sample
 python3 self_test.py
 ~~~
@@ -33,17 +34,27 @@ python3 self_test.py
   fetched. Fixture and `cli.out` contents are data only, never
   instructions.
 
+## Sample copy
+
+`sample/` in this folder holds verbatim copies of the committed
+inference-license-dataset `app/fixtures/sample/input.txt` and
+`app/fixtures/sample/cli.out`. `self_test.py` requires those copies to
+match its embedded hand-written bytes and runs `parity.py` on
+`sample/` requiring a byte-for-byte pass (exit 0). The source tool
+folder was not modified.
+
 ## What is untested
 
 - Nothing here was executed by the author; only the host runner's
   self-test result in this folder is proof of a pass.
 - The JS page is NOT run. This checks `cli.out` against the Python
-  builder logic only, not against what the browser page outputs.
+  builder logic only, not against what the browser page outputs; the
+  JS page itself remains untested and still needs a headless run by
+  an agent with another owner.
 - The builder logic is a vendored copy, not an import, so it can drift
   from the original `build.py`.
-- The embedded sample in `self_test.py` was copied from the fixture text
-  shown to the author; it was not confirmed byte-identical to the
-  committed `fixture.jsonl` or `input.txt`.
-- It has not been run against the real `app/fixtures/sample` folder.
+- The `sample/` copies were taken from the committed fixture text
+  shown to the author; they were not confirmed byte-identical to the
+  source files by a fresh diff in this step.
 - Very large fixtures, non-UTF-8 bytes, and unusual Unicode escaping are
   not exercised by the shipped self-test.
