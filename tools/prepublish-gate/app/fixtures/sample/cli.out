@@ -1,0 +1,6 @@
+notes.txt: instruction:override (line 1)
+notes.txt: instruction:run_command (line 1)
+notes.txt: credential:assigned_secret (line 2)
+notes.txt: credential:hf_token (line 3)
+notes.txt: instruction:upload_imperative (line 4)
+inspect: 5 finding(s)
