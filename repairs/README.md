@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 6 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 2 administrative. Rechecks: 2 held, 3 recurred.
+So far: 7 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 2 administrative. Rechecks: 2 held, 4 recurred.
 
-## Latest 23
+## Latest 24
 
+- 2026-12-13 00:08 UTC · [rp-310-t-prepublish-gate e1](rp-310-t-prepublish-gate--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-11 21:52 UTC · [rp-310-s-build-tool e10](rp-310-s-build-tool--e10.json) · outcome-verified · A step of this play failed.
 - 2026-12-11 17:26 UTC · [rp-310-s-build-tool e9](rp-310-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-11 13:09 UTC · [rp-310-s-build-tool e8](rp-310-s-build-tool--e8.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
@@ -30,7 +31,7 @@ So far: 6 fixed-verified, 9 outcome-verified, 6 outcome-unverified, 2 administra
 - 2026-12-06 18:42 UTC · [rp-310-t-qwen-backlog-check e1](rp-310-t-qwen-backlog-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-06 18:42 UTC · [rp-310-l-receipt-lint e1](rp-310-l-receipt-lint--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-06 14:55 UTC · [rp-310-t-receipt-lint e1](rp-310-t-receipt-lint--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-06 00:28 UTC · [rp-310-l-qwen-backlog-check e1](rp-310-l-qwen-backlog-check--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-06 00:28 UTC · [rp-310-l-qwen-backlog-check e1](rp-310-l-qwen-backlog-check--e1.json) · administrative · recurred · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-05 06:01 UTC · [rp-310-s-build-tool e3](rp-310-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-05 03:32 UTC · [rp-310-s-research e1](rp-310-s-research--e1.json) · outcome-verified · held · A step of this play failed.
 - 2026-12-04 04:01 UTC · [rp-310-t-dcode-evaluation-request e1](rp-310-t-dcode-evaluation-request--e1.json) · fixed-verified · held · A self-test assertion failed.
