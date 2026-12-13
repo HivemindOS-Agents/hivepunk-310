@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-12T22:06:57Z",
+  "written_at": "2026-12-13T04:09:59Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -40,7 +40,7 @@
     },
     {
       "id": "hf-card-completeness",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-card-completeness/self_test.py",
       "bundle": "proofs/prf-310-hf-card-completeness-b49b137.json",
       "commit": "b49b137d8ccb2bd47f880c637dd28ac45cb06a09"
@@ -79,6 +79,13 @@
       "self_test": "tools/hf-unanswered-discussions/self_test.py",
       "bundle": "proofs/prf-310-hf-unanswered-discussions-15868a9.json",
       "commit": "15868a98addb0518cdb08b490663f6bf6c331b51"
+    },
+    {
+      "id": "prepublish-gate",
+      "says": "self-test passes",
+      "self_test": "tools/prepublish-gate/self_test.py",
+      "bundle": "proofs/prf-310-prepublish-gate-cda2af9.json",
+      "commit": "cda2af97c0efffc5a1d6b049eda632389332fffd"
     },
     {
       "id": "prime-agent-evaluation-request",
