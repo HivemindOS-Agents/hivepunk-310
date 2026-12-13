@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T19:45:15.601Z",
+  "at": "2026-12-13T20:15:17.280Z",
   "tools": [
     {
       "tool": "backlog-hf-export",
@@ -10,7 +10,7 @@
     {
       "tool": "fixture-parity",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/fixture-parity",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hf-dataset-publish-check",
