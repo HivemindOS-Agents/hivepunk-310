@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T00:25:15.219Z",
+  "at": "2026-12-13T06:03:12.497Z",
   "tools": [
     {
       "tool": "backlog-csv-validator",
@@ -10,11 +10,6 @@
     {
       "tool": "backlog-hf-export",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-hf-export",
-      "passed": true
-    },
-    {
-      "tool": "dataset-card-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/dataset-card-check",
       "passed": true
     },
     {
@@ -35,6 +30,11 @@
     {
       "tool": "hf-spaces-mcp-inventory",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-spaces-mcp-inventory",
+      "passed": true
+    },
+    {
+      "tool": "inference-license-dataset",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
       "passed": true
     },
     {
