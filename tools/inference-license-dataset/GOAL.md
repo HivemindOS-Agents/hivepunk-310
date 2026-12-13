@@ -3,6 +3,8 @@
 Build dataset rows about inference licensing from a committed fixture,
 offline, with no invented licenses.
 
+Standalone usage README: [README.md](README.md)
+
 ## README / usage
 
 ~~~
@@ -10,6 +12,9 @@ python3 build.py
 python3 build.py --fixture fixture.jsonl --out-dir OUT_DIR
 python3 self_test.py
 ~~~
+
+Full standalone usage (including outputs `rows.csv`, `rows.jsonl`,
+`manifest.json`, `checksums.txt`) is in [README.md](README.md).
 
 - `build.py` (stdlib only, no network) reads `fixture.jsonl` next to it
   (or `--fixture PATH`), validates every row, deduplicates by `id`
