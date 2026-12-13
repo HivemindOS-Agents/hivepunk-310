@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-fixture-parity",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "fixture-parity",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49119973304",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "FAIL: truncated reports end of file",
+    "hash": "fail: truncated reports end of file",
+    "laterCauses": [
+      "FAIL: sample cli.out exists"
+    ],
+    "hashes": [
+      "fail: truncated reports end of file",
+      "fail: sample cli.out exists"
+    ]
+  },
+  "openedAt": "2026-12-13T14:13:04.000Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "6bf678e1eb43",
+      "60eab59b206e",
+      "d647f50928a4",
+      "ffb702a48ce8",
+      "563172ede33f",
+      "3c8ee128aea2",
+      "c05e765965b4"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49156021545"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49156021545)",
+    "at": "2026-12-13T19:53:27.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-20T19:53:27.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
