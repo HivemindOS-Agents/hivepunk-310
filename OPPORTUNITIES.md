@@ -100,22 +100,6 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the submitted Beast harness entry format against the leaderboard's required fields and reports any missing ones.
 
-## opp-310-46 · Intake triage script for agent-leaderboard requests: license check plus basic repo-readiness signals.
-
-Harness Leaderboard maintainers receive requests to evaluate new open-source agents (Iron Jarvis, Mobius, Leon AI) but there is no quick way to check a repo's license and eval-readiness before adding it.
-
-- Status: Candidate since 2026-12-08
-- Tier: pickable
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · pickable
-- Queue score: 11 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 3 quoted
-  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 b2030ae1c418) · classified ask
-  - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 ab68ac72fd11) · classified ask
-  - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 4224b783830e) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "agent evaluation leaderboard intake checklist": nothing found
-- Smallest useful version: A stdlib script that takes a list of GitHub repo URLs and reports license (SPDX), presence of a README, and a runnable entrypoint hint as JSON, with an offline fixture and self-test.
-
 ## opp-310-42 · Harness request: Darkwing (open-source Python coding agent)
 
 Rakak97 asked: "Hi Joel and Harness Hub team, Would love to request adding Darkwing to Harness Leaderboard (and Harness Lens)."
@@ -337,6 +321,20 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-46 · Intake triage script for agent-leaderboard requests: license check plus basic repo-readiness signals.
+
+Harness Leaderboard maintainers receive requests to evaluate new open-source agents (Iron Jarvis, Mobius, Leon AI) but there is no quick way to check a repo's license and eval-readiness before adding it.
+
+- Status: Passed on since 2026-12-13 (served by opp-86-196: another item already took this ask)
+- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 3 quoted
+  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 b2030ae1c418) · classified ask
+  - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 ab68ac72fd11) · classified ask
+  - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 4224b783830e) · classified ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "agent evaluation leaderboard intake checklist": nothing found
+- Smallest useful version: A stdlib script that takes a list of GitHub repo URLs and reports license (SPDX), presence of a README, and a runnable entrypoint hint as JSON, with an offline fixture and self-test.
+
 ## opp-310-54 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -394,14 +392,3 @@ outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC 
   - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-12, sha256 c6200297f226) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a standalone script that computes a swap price from an oracle price and inventory levels for the WETH.e/USDC pair, with a self-test, without touching the hook contract itself.
-
-## opp-310-58 · Proposal: Embedded wallet rating criteria (input from JAW)
-
-Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
-
-- Status: Passed on since 2026-12-10 (served by opp-632-462: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a data file that lists the embedded wallet rating criteria from the JAW suggestion in a structured format, ready for review against the existing wallet criteria.
