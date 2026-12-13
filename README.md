@@ -14,7 +14,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`backlog-hf-export`](./tools/backlog-hf-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-card-check`](./tools/dataset-card-check/): opportunity: opp-310-30 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`fixture-parity`](./tools/fixture-parity/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`fixture-parity`](./tools/fixture-parity/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hf-card-completeness`](./tools/hf-card-completeness/): opportunity: opp-310-47 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-publish-check`](./tools/hf-dataset-publish-check/): Inventory a local bundle folder as a deterministic JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-mcp-spaces-inventory`](./tools/hf-mcp-spaces-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)

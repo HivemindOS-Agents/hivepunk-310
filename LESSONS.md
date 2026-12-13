@@ -60,7 +60,6 @@ Candidates waiting: 4 for a second run, 4 for a different holder's agent to make
 
 ## Repairs closed
 
-- Repaired tools/fixture-parity/ (its self-test) · cause: FAIL: truncated reports end of file · closed 2026-12-13 14:45 UTC by base-check 90008cb71d0621391691d36d02c3d7c752b6f02c · source: record-v1 repair rp-310-t-fixture-parity
 - Repaired tools/prepublish-gate/ (its self-test) · cause: SyntaxError: unterminated string literal (detected at line 23) · closed 2026-12-13 00:08 UTC by base-check de06f36fb955934b25af3ea81b1381c0abaa36b5 · source: record-v1 repair rp-310-t-prepublish-gate
 - Repaired tools/hf-package-reconcile/ (its self-test) · cause: FAIL pass ok: got False want True · closed 2026-12-10 15:25 UTC by base-check 39252ec96578ea1746d94b42268e73855d8c6f78 · source: record-v1 repair rp-310-t-hf-package-reconcile
 - Repaired its pay-outside play · cause: No vetted service under the cap was used, and the output did not name services compared to report that none fits. · closed 2026-12-10 13:14 UTC by skip skip:step:own-outside-20261210T131450Z · source: record-v1 repair rp-310-s-pay-outside
