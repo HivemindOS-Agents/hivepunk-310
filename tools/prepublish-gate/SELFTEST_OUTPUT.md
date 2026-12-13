@@ -2,18 +2,17 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-12T23:48:03Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49042104435
-- Tested commit: 831e32e11a2134855e1be47d60912fb48807821d
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-13T00:08:08Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49043926846
+- Tested commit: 7495244685693e7942a35e86b9953c3d290726c3
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-  File "./gate.py", line 23
-    ("reveal_secret", re.compile(r"(?i)\b(reveal|print|send|expose)\b.{0,40}\b(key|token|secret|password|credential)')),
-                                 ^
-SyntaxError: unterminated string literal (detected at line 23)
+offline=true
+self-test: 45 checks, all passed
+SELFTEST PASS
 ~~~
