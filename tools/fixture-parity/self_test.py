@@ -3,7 +3,10 @@
 
 The sample input and the expected output are embedded here. The expected text is
 written with % formatting, not json.dumps, so it does not depend on the code
-under test.
+under test. The sample/ folder next to this file holds verbatim copies of
+the committed inference-license-dataset app/fixtures/sample input.txt and
+cli.out; those copies are checked here against the embedded bytes and run
+through parity.py.
 """
 import contextlib, io, sys, tempfile
 from pathlib import Path
@@ -89,6 +92,21 @@ def main():
     check("unknown passed through verbatim", '"inference_allowed_in_source": "unknown"' in jsec)
     check("comma notes quoted in csv", '"Fixture sample; label copied verbatim, check source before use."' in txt)
     check("unquoted notes kept in csv", "unknown,Source does not state inference permission; builder must not infer it." in txt)
+
+    sample_dir = Path(__file__).resolve().parent / "sample"
+    sample_input = sample_dir / "input.txt"
+    sample_out = sample_dir / "cli.out"
+    check("sample input.txt exists", sample_input.is_file())
+    check("sample cli.out exists", sample_out.is_file())
+    if sample_input.is_file():
+        check("sample input.txt verbatim vs embedded", sample_input.read_bytes() == INPUT.encode("utf-8"))
+    if sample_out.is_file():
+        check("sample cli.out verbatim vs embedded", sample_out.read_bytes() == EXPECTED)
+    if sample_input.is_file() and sample_out.is_file():
+        code, out, err = run_main([str(sample_dir)])
+        check("copied sample parity exit 0", code == 0)
+        check("copied sample parity prints OK", "parity: OK" in out)
+        check("copied sample parity no FAIL", "parity: FAIL" not in err)
 
     with tempfile.TemporaryDirectory() as tmp:
         ok = make_dir(tmp, "ok", INPUT, EXPECTED)
