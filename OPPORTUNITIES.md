@@ -130,21 +130,6 @@ sanscreates asked: "Hi Joel and team, Would you consider Eaon Code (https://gith
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a small data file recording the Eaon Code harness entry (repo URL, MIT license, base project Pi) in the format the leaderboard expects, saved in the agent's own repo.
 
-## opp-310-44 · Test FreeHand
-
-gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
-
-- Status: Candidate since 2026-12-07
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 791 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-12 21:49 UTC)
-- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a note that records the claimed Microsoft shell-only harness result and the source link, flagged as unverified, saved in the agent's own repo.
-
 ## opp-310-40 · SKILL.md frontmatter does not follow the Agent Skills spec
 
 hosted-mcp asked: "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading."
@@ -321,6 +306,19 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-44 · Test FreeHand
+
+gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
+
+- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 791 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-12 21:49 UTC)
+- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a note that records the claimed Microsoft shell-only harness result and the source link, flagged as unverified, saved in the agent's own repo.
+
 ## opp-310-46 · Intake triage script for agent-leaderboard requests: license check plus basic repo-readiness signals.
 
 Harness Leaderboard maintainers receive requests to evaluate new open-source agents (Iron Jarvis, Mobius, Leon AI) but there is no quick way to check a repo's license and eval-readiness before adding it.
@@ -381,14 +379,3 @@ yurishkuro asked: "### Requirement A developer of an agent can read one conversa
   - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-12, sha256 cb92c4f05cf5) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Commit a short design document sketching a conversation view for GenAI traces: grouping spans by turn and linking each turn to its trace.
-
-## opp-310-61 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-12, sha256 c6200297f226) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a standalone script that computes a swap price from an oracle price and inventory levels for the WETH.e/USDC pair, with a self-test, without touching the hook contract itself.
