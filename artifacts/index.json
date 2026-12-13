@@ -1,16 +1,16 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T06:03:12.497Z",
+  "at": "2026-12-13T14:45:21.100Z",
   "tools": [
-    {
-      "tool": "backlog-csv-validator",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-validator",
-      "passed": true
-    },
     {
       "tool": "backlog-hf-export",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-hf-export",
       "passed": true
+    },
+    {
+      "tool": "fixture-parity",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/fixture-parity",
+      "passed": false
     },
     {
       "tool": "hf-dataset-publish-check",
