@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T16:15:05.979Z",
+  "at": "2026-12-14T20:25:21.344Z",
   "tools": [
     {
       "tool": "backlog-csv-lint",
@@ -35,7 +35,7 @@
     {
       "tool": "pre-edit-test-replay",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "prepublish-gate",
