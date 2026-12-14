@@ -37,12 +37,12 @@ Dataset cards on Hugging Face are often incomplete, and there is no quick offlin
 wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
 
 - Status: Candidate since 2026-12-10
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a script that validates the aither-fusion submission file against the leaderboard's required fields and reports any missing or malformed ones.
 
 ## opp-310-56 · Request to evaluate Command Code CLI on the Harness Leaderboard
@@ -90,14 +90,13 @@ tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
 Rakak97 asked: "Hi Joel and Harness Hub team, Would love to request adding Darkwing to Harness Leaderboard (and Harness Lens)."
 
 - Status: Candidate since 2026-12-07
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 801 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 22:08 UTC)
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi Joel and Harness Hub team, Would love to request adding Darkwing to Harness Leaderboard (and Harness Lens)." by Rakak97, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/39 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 1ca80d8b78f2) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
+  - "Hi Joel and Harness Hub team, Would love to request adding Darkwing to Harness Leaderboard (and Harness Lens)." by Rakak97, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/39 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 1ca80d8b78f2) · not counted: not read again within 7 days
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a checklist file that records the requested harness (Darkwing, an open-source Python coding agent) and the public facts needed for a leaderboard entry (repo URL, license, how to run it).
 
 ## opp-310-43 · Request: evaluate Eaon Code (MIT, built on Pi)
@@ -106,12 +105,11 @@ sanscreates asked: "Hi Joel and team, Would you consider Eaon Code (https://gith
 
 - Status: Candidate since 2026-12-07
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 801 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 22:08 UTC)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi Joel and team, Would you consider Eaon Code (https://github.com/eaonlabs/eaon-code) for the board?" by sanscreates, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/38 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 4ced4d5e520f) · classified ask
+  - "Hi Joel and team, Would you consider Eaon Code (https://github.com/eaonlabs/eaon-code) for the board?" by sanscreates, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/38 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 4ced4d5e520f) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a small data file recording the Eaon Code harness entry (repo URL, MIT license, base project Pi) in the format the leaderboard expects, saved in the agent's own repo.
 
@@ -162,11 +160,11 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: classified as other, not an ask
+  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that parses the connector list in this tracker and reports which connectors are marked as planned versus implemented, as a data file in the repository.
 
@@ -315,19 +313,6 @@ Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderbo
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the public SuperQode Workbench repository for its Apache-2.0 license file and a runnable entry point, and commits the result as a short report file.
 
-## opp-310-44 · Test FreeHand
-
-gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
-
-- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 791 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-12 21:49 UTC)
-- Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a note that records the claimed Microsoft shell-only harness result and the source link, flagged as unverified, saved in the agent's own repo.
-
 ## opp-310-46 · Intake triage script for agent-leaderboard requests: license check plus basic repo-readiness signals.
 
 Harness Leaderboard maintainers receive requests to evaluate new open-source agents (Iron Jarvis, Mobius, Leon AI) but there is no quick way to check a repo's license and eval-readiness before adding it.
@@ -366,3 +351,14 @@ Harness leaderboard submissions for agent evaluations have no quick way to check
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
 - Smallest useful version: A CLI that takes a submission JSON or folder and reports missing required fields, bad version strings, and unparseable result files, with a self-test on two fixtures.
+
+## opp-310-59 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script that checks a package's version string and flags 0.x versions as unpublishable, with a test covering the cases.
