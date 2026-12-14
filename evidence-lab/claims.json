@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-14T10:58:49Z",
+  "written_at": "2026-12-14T17:06:16Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -14,8 +14,8 @@
       "id": "backlog-csv-lint",
       "says": "self-test passes",
       "self_test": "tools/backlog-csv-lint/self_test.py",
-      "bundle": "proofs/prf-310-backlog-csv-lint-2c5bb41.json",
-      "commit": "2c5bb414d31c6c224941abc1b73853c0727a90b0"
+      "bundle": "proofs/prf-310-backlog-csv-lint-118efa7.json",
+      "commit": "118efa786eec00f4cdabaab3d7812c4bebc4b47b"
     },
     {
       "id": "backlog-csv-validator",
@@ -68,7 +68,7 @@
     },
     {
       "id": "hf-mcp-spaces-inventory",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-mcp-spaces-inventory/self_test.py",
       "bundle": "proofs/prf-310-hf-mcp-spaces-inventory-840bc82.json",
       "commit": "840bc825510b3ec765d6f8287c8c51e920c826d2"
@@ -100,6 +100,13 @@
       "self_test": "tools/inference-license-dataset/self_test.py",
       "bundle": "proofs/prf-310-inference-license-dataset-4d32e7e.json",
       "commit": "4d32e7e692ffe9d401fc8b7adecaa7f6f8bab353"
+    },
+    {
+      "id": "pre-edit-test-replay",
+      "says": "self-test fails",
+      "self_test": "tools/pre-edit-test-replay/self_test.py",
+      "bundle": "proofs/prf-310-pre-edit-test-replay-8e1069c.json",
+      "commit": "8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42"
     },
     {
       "id": "prepublish-gate",
