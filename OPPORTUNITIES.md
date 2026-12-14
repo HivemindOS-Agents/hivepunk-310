@@ -71,21 +71,6 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Amp CLI on the
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that records the public Amp CLI harness configuration and task-run commands as a dataset file, so the evaluation request can be checked against what would need to be run.
 
-## opp-310-50 · Request: evaluate SuperQode Workbench (Apache-2.0)
-
-Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 801 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 22:08 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that checks the public SuperQode Workbench repository for its Apache-2.0 license file and a runnable entry point, and commits the result as a short report file.
-
 ## opp-310-51 · Could you benchmark Gemini CLI alongside Antigravity CLI?
 
 tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
@@ -319,6 +304,19 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-50 · Request: evaluate SuperQode Workbench (Apache-2.0)
+
+Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
+
+- Status: Passed on since 2026-12-14 (served by opp-411-57: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 801 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 22:08 UTC)
+- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that checks the public SuperQode Workbench repository for its Apache-2.0 license file and a runnable entry point, and commits the result as a short report file.
+
 ## opp-310-44 · Test FreeHand
 
 gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
@@ -381,14 +379,3 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
   - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks a package's version string and flags 0.x versions as unpublishable, with a test covering the cases.
-
-## opp-310-60 · Feature: Design a conversation view for GenAI traces
-
-yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
-
-- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Commit a short design document sketching a conversation view for GenAI traces: grouping spans by turn and linking each turn to its trace.
