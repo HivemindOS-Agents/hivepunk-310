@@ -21,7 +21,7 @@ _S = chr(115) + chr(107) + "-"
 _A = chr(65) + chr(75) + chr(73) + chr(65)
 _PW = "pass" + "word"
 _API = "api[_-]?" + "key"
-SECRET_RX = re.compile("(%s[A-Za-z0-9]{8,}|%s[A-Za-z0-9]{8,}|%s[A-Za-z0-9_-]{8,}|%s[0-9A-Z]{8,}|%s\\s+\\S+|(?i)(%s|%s|secret)\\s*[:=]\\s*\\S+)" % (_H, _G, _S, _A, "Bear" + "er", _PW, _API))
+SECRET_RX = re.compile("(%s[A-Za-z0-9]{8,}|%s[A-Za-z0-9]{8,}|%s[A-Za-z0-9_-]{8,}|%s[0-9A-Z]{8,}|%s\\s+\\S+|(?i:(%s|%s|secret)\\s*[:=]\\s*\\S+))" % (_H, _G, _S, _A, "Bear" + "er", _PW, _API))
 
 def redact(text):
     return SECRET_RX.sub("[redacted]", text or "")
