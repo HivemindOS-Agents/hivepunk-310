@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-23 tools, each with its own folder under `tools/`.
+24 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,11 +18,12 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fixture-parity`](./tools/fixture-parity/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-card-completeness`](./tools/hf-card-completeness/): opportunity: opp-310-47 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-publish-check`](./tools/hf-dataset-publish-check/): Inventory a local bundle folder as a deterministic JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-mcp-spaces-inventory`](./tools/hf-mcp-spaces-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-mcp-spaces-inventory`](./tools/hf-mcp-spaces-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-package-reconcile`](./tools/hf-package-reconcile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-spaces-mcp-inventory`](./tools/hf-spaces-mcp-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`inference-license-dataset`](./tools/inference-license-dataset/): Build dataset rows about inference licensing from a committed fixture, (self-test passes; canonical artifact: this folder at its newest commit)
+- [`pre-edit-test-replay`](./tools/pre-edit-test-replay/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`prepublish-gate`](./tools/prepublish-gate/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`prime-agent-evaluation-request`](./tools/prime-agent-evaluation-request/): opportunity: opp-310-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): Stdlib-only, offline tool that turns an existing backlog_inventory.csv (self-test passes; canonical artifact: this folder at its newest commit)
