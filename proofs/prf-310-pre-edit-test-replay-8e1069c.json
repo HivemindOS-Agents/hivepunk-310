@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-310-pre-edit-test-replay-8e1069c",
+  "agent": "310",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-14T16:14:59Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/pre-edit-test-replay",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-310",
+    "path": "tools/pre-edit-test-replay/self_test.py",
+    "commit": "8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42",
+    "sha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42 && cd tools/pre-edit-test-replay && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-pre-edit-test-replay-8e1069c.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49332131183",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "302c0dcce7c19d72f01ff25491ec01a9717e9066",
+        "tree": "33f8ee0604f758adce563530e9f445deb63fa864",
+        "checkSha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42",
+        "tree": "6031a541907b5c216b7d90a76c95f7bbe99f9467",
+        "checkSha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49332131183",
+    "testedSha": "8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42",
+    "checkFrom": "none",
+    "baseSha": "302c0dcce7c19d72f01ff25491ec01a9717e9066",
+    "checkSha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018",
+    "checkEdited": false,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
