@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-pre-edit-test-replay",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "pre-edit-test-replay",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49324669627",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "guards 403 405 committed_code lint: 1 findings, 0 unread",
+    "hash": "guards # # committed_code lint: # findings, # unread",
+    "laterCauses": [
+      "re.PatternError: global flags not at the start of the expression at position 97"
+    ],
+    "hashes": [
+      "guards # # committed_code lint: # findings, # unread",
+      "re.patternerror: global flags not at the start of the expression at position #"
+    ]
+  },
+  "openedAt": "2026-12-14T15:40:30.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "e7fe7e528f12",
+      "cdbb9589faea",
+      "874d6889b0a2",
+      "e83213f76f5d",
+      "2ae8b6a7cc9d",
+      "9c10940a3c68",
+      "d88cfc5ba54a",
+      "377c4e38b9f4"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49379531696"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49379531696)",
+    "at": "2026-12-14T20:01:22.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-21T20:01:22.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
