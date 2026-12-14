@@ -29,27 +29,37 @@ def scan_credentials(value, line, column, findings):
             findings.append({"line": line, "column": column, "pattern": name})
 
 
+def detect_delimiter(text):
+    first = ""
+    for line in text.splitlines():
+        if line.strip():
+            first = line
+            break
+    counts = {d: first.count(d) for d in (",", ";", "\t")}
+    best = max(counts, key=lambda d: counts[d])
+    return best if counts[best] > 0 else ","
+
+
 def lint_text(text, source="<text>"):
+    if text.startswith("\ufeff"):
+        text = text[1:]
     errors = []
     credentials = []
     empty_rows = []
     duplicate_ids = {}
     header = None
     row_count = 0
-    raw_lines = text.splitlines()
-    reader = csv.reader(io.StringIO(text))
+    reader = csv.reader(io.StringIO(text), delimiter=detect_delimiter(text))
     id_col = None
     seen = {}
-    rows_read = 0
     for row in reader:
         line = reader.line_num
-        rows_read += 1
         if header is None:
             if not row or all(not c.strip() for c in row):
                 errors.append({"line": line, "kind": "missing_header", "detail": "first row is empty"})
                 header = []
                 continue
-            header = [c.strip() for c in row]
+            header = [c.strip().lstrip("\ufeff") for c in row]
             if len(set(header)) != len(header):
                 errors.append({"line": line, "kind": "duplicate_header", "detail": "header names must be unique"})
             lowered = [h.lower() for h in header]
@@ -66,8 +76,7 @@ def lint_text(text, source="<text>"):
             continue
         row_count += 1
         if len(row) != len(header):
-            errors.append({"line": line, "kind": "ragged_row",
-                           "detail": "expected %d columns, got %d" % (len(header), len(row))})
+            errors.append({"line": line, "kind": "ragged_row", "detail": "expected %d columns, got %d" % (len(header), len(row))})
         for j, cell in enumerate(row):
             scan_credentials(cell, line, header[j] if j < len(header) else "column_%d" % (j + 1), credentials)
         if id_col is not None and id_col < len(row):
@@ -84,23 +93,13 @@ def lint_text(text, source="<text>"):
         errors.append({"line": 1, "kind": "missing_header", "detail": "file is empty"})
         header = []
     if credentials:
-        errors.append({"line": credentials[0]["line"], "kind": "credential_like_token",
-                       "detail": "%d credential-like token(s) found (values redacted)" % len(credentials)})
+        errors.append({"line": credentials[0]["line"], "kind": "credential_like_token", "detail": "%d credential-like token(s) found (values redacted)" % len(credentials)})
     errors.sort(key=lambda e: (e["line"], e["kind"]))
-    return {
-        "file": source,
-        "ok": not errors,
-        "header": header,
-        "row_count": row_count,
-        "empty_rows": empty_rows,
-        "duplicate_ids": duplicate_ids,
-        "credentials": credentials,
-        "errors": errors,
-    }
+    return {"file": source, "ok": not errors, "header": header, "row_count": row_count, "empty_rows": empty_rows, "duplicate_ids": duplicate_ids, "credentials": credentials, "errors": errors}
 
 
 def lint_file(path):
-    text = Path(path).read_bytes().decode("utf-8")
+    text = Path(path).read_bytes().decode("utf-8-sig")
     return lint_text(text, source=str(path))
 
 
@@ -114,9 +113,7 @@ def main(argv=None):
     try:
         summary = lint_file(args.csv)
     except (OSError, UnicodeDecodeError) as e:
-        print(json.dumps({"file": args.csv, "ok": False, "header": None, "row_count": 0,
-                          "empty_rows": [], "duplicate_ids": {}, "credentials": [],
-                          "errors": [{"line": 0, "kind": "read_error", "detail": str(e)}]}, indent=2))
+        print(json.dumps({"file": args.csv, "ok": False, "header": None, "row_count": 0, "empty_rows": [], "duplicate_ids": {}, "credentials": [], "errors": [{"line": 0, "kind": "read_error", "detail": str(e)}]}, indent=2))
         return 2
     print(json.dumps(summary, indent=2))
     return 0 if summary["ok"] else 1
