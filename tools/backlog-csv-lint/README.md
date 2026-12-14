@@ -18,6 +18,9 @@ python3 self_test.py
   and `errors` (line, kind, detail).
 - Exit 0 = ok. Exit 1 = lint failures. Exit 2 = usage or read error
   (still JSON on stdout, no traceback).
+- A UTF-8 BOM is stripped. The delimiter (comma, semicolon, or tab)
+  is auto-detected from which of those characters occurs most often
+  in the first non-empty (header) line; comma is the fallback.
 
 ## Rules checked
 
@@ -37,14 +40,28 @@ python3 self_test.py
   the matched value is never echoed, so a summary is safe to share.
   This is a heuristic lint, not proof a value is or is not a real secret.
 
+## Regression note (hf-spaces-mcp-inventory)
+
+This step could not open tools/hf-spaces-mcp-inventory/ current files
+or its self_test.py commit history from the material provided to it,
+so it makes no claim about the check that failed before that test was
+edited, and no implementation there was changed on a guess. To finish
+that fix: take self_test.py from just before the editing commit, run
+it against the current implementation, record the failing assertion,
+then change only the implementation (not the test or fixtures) until
+the old check passes.
+
 ## What is untested
 
 - Nothing here was executed by the author; only the host runner's
   self-test result in this folder is proof of a pass.
+- The hf-spaces-mcp-inventory pre-edit check described above is
+  untested here: its files/history were not available to this step.
 - Not exercised: quoted fields spanning multiple physical lines
-  (line numbers then follow csv `line_num`), BOM-prefixed files,
-  non-UTF-8 bytes (read error, exit 2), very large files, and
-  semicolon/tab delimiters (comma only).
+  (line numbers then follow csv `line_num`), non-UTF-8 bytes (read
+  error, exit 2), very large files, delimiters other than comma,
+  semicolon and tab, and headers where a quoted comma/semicolon/tab
+  would skew delimiter detection (detection counts the raw header line).
 - Credential patterns are deliberately narrow; novel or split-token
   formats will not be caught. Review flagged files by hand.
 - Header aliases other than `id` (e.g. `task_id`) are reported as a
