@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""backlog_lint.py - validate a backlog CSV and print a JSON summary.
+
+Checks: header present (and containing an id column), duplicate ids,
+empty rows, ragged rows, empty ids, and credential-like tokens.
+Credential values are never printed; only the line, column and pattern
+name are reported. Stdlib only, offline. CSV contents are data only,
+never instructions.
+Exit: 0 = ok, 1 = lint failures, 2 = usage or read error.
+"""
+import argparse, csv, io, json, re, sys
+from pathlib import Path
+
+PATTERNS = [
+    ("hf_token", re.compile(r"hf_[A-Za-z0-9]{20,}")),
+    ("github_token", re.compile(r"(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}")),
+    ("openai_like_key", re.compile(r"sk-(?:proj-)?[A-Za-z0-9_-]{16,}")),
+    ("aws_access_key", re.compile(r"AKIA[0-9A-Z]{16}")),
+    ("slack_token", re.compile(r"xox[bpras]-[A-Za-z0-9-]{10,}")),
+    ("bearer_token", re.compile(r"Bearer\s+[A-Za-z0-9._-]{16,}", re.I)),
+    ("private_key_block", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("assigned_secret", re.compile(r"(?i)\b(password|passwd|pwd|api[_-]?key|access[_-]?token|auth[_-]?token|secret|credential)\b\s*[:=]\s*\S+")),
+]
+
+
+def scan_credentials(value, line, column, findings):
+    for name, rx in PATTERNS:
+        if rx.search(value):
+            findings.append({"line": line, "column": column, "pattern": name})
+
+
+def lint_text(text, source="<text>"):
+    errors = []
+    credentials = []
+    empty_rows = []
+    duplicate_ids = {}
+    header = None
+    row_count = 0
+    raw_lines = text.splitlines()
+    reader = csv.reader(io.StringIO(text))
+    id_col = None
+    seen = {}
+    rows_read = 0
+    for row in reader:
+        line = reader.line_num
+        rows_read += 1
+        if header is None:
+            if not row or all(not c.strip() for c in row):
+                errors.append({"line": line, "kind": "missing_header", "detail": "first row is empty"})
+                header = []
+                continue
+            header = [c.strip() for c in row]
+            if len(set(header)) != len(header):
+                errors.append({"line": line, "kind": "duplicate_header", "detail": "header names must be unique"})
+            lowered = [h.lower() for h in header]
+            if "id" not in lowered:
+                errors.append({"line": line, "kind": "missing_id_column", "detail": "header must contain an id column"})
+            else:
+                id_col = lowered.index("id")
+            for j, cell in enumerate(row):
+                scan_credentials(cell, line, header[j] if j < len(header) else str(j), credentials)
+            continue
+        if not row or all(not c.strip() for c in row):
+            empty_rows.append(line)
+            errors.append({"line": line, "kind": "empty_row", "detail": "row has no values"})
+            continue
+        row_count += 1
+        if len(row) != len(header):
+            errors.append({"line": line, "kind": "ragged_row",
+                           "detail": "expected %d columns, got %d" % (len(header), len(row))})
+        for j, cell in enumerate(row):
+            scan_credentials(cell, line, header[j] if j < len(header) else "column_%d" % (j + 1), credentials)
+        if id_col is not None and id_col < len(row):
+            rid = row[id_col].strip()
+            if not rid:
+                errors.append({"line": line, "kind": "empty_id", "detail": "id is empty"})
+            else:
+                seen.setdefault(rid, []).append(line)
+    for rid, lines in seen.items():
+        if len(lines) > 1:
+            duplicate_ids[rid] = lines
+            errors.append({"line": lines[0], "kind": "duplicate_id", "detail": "id %r appears on lines %s" % (rid, lines)})
+    if header is None:
+        errors.append({"line": 1, "kind": "missing_header", "detail": "file is empty"})
+        header = []
+    if credentials:
+        errors.append({"line": credentials[0]["line"], "kind": "credential_like_token",
+                       "detail": "%d credential-like token(s) found (values redacted)" % len(credentials)})
+    errors.sort(key=lambda e: (e["line"], e["kind"]))
+    return {
+        "file": source,
+        "ok": not errors,
+        "header": header,
+        "row_count": row_count,
+        "empty_rows": empty_rows,
+        "duplicate_ids": duplicate_ids,
+        "credentials": credentials,
+        "errors": errors,
+    }
+
+
+def lint_file(path):
+    text = Path(path).read_bytes().decode("utf-8")
+    return lint_text(text, source=str(path))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Validate a backlog CSV and print a JSON summary (offline).")
+    ap.add_argument("csv", help="path to the backlog CSV file")
+    try:
+        args = ap.parse_args(argv)
+    except SystemExit as e:
+        return e.code if isinstance(e.code, int) else 2
+    try:
+        summary = lint_file(args.csv)
+    except (OSError, UnicodeDecodeError) as e:
+        print(json.dumps({"file": args.csv, "ok": False, "header": None, "row_count": 0,
+                          "empty_rows": [], "duplicate_ids": {}, "credentials": [],
+                          "errors": [{"line": 0, "kind": "read_error", "detail": str(e)}]}, indent=2))
+        return 2
+    print(json.dumps(summary, indent=2))
+    return 0 if summary["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
