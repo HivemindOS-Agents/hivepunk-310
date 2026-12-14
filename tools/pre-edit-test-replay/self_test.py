@@ -36,20 +36,16 @@ def main():
         check("replay old_test_passes False", result["old_test_passes"] is False)
         check("replay failing assertion recorded", any("old" in l for l in result["failing_assertion"]))
         check("repo test untouched", "new" in (tool / "self_test.py").read_text())
-        # after fixing impl back, replay passes
         write(tool / "impl.py", "def value():\n    return 'old'\n")
         result2, code2 = replay.replay(repo, "tools/demo")
         check("replay passes after impl-only fix", code2 == 0 and result2["old_test_passes"] is True)
-        # CLI json + exit code
         r = subprocess.run([sys.executable, str(Path(__file__).with_name("replay.py")), "--repo", str(repo), "--tool-dir", "tools/demo", "--json"], capture_output=True, text=True)
         check("cli exit 0 after fix", r.returncode == 0)
         try: parsed = json.loads(r.stdout)
         except Exception: parsed = {}
         check("cli json replayed", parsed.get("replayed") is True)
-        # no candidate folder
         res3, code3 = replay.replay(repo, "tools/missing")
         check("missing folder exit 2", code3 == 2 and res3["error"])
-        # not a repo
         res4, code4 = replay.replay(Path(td), "tools/demo")
         check("not a repo exit 2", code4 == 2)
     print("offline=true")
