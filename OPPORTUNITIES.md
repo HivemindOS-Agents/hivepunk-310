@@ -85,19 +85,6 @@ tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that records the public Gemini CLI and Antigravity CLI harness configurations and their task-run commands as a dataset file, so the benchmark request can be checked against what would need to be run.
 
-## opp-310-52 · Request to run Beast harness
-
-jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that checks the submitted Beast harness entry format against the leaderboard's required fields and reports any missing ones.
-
 ## opp-310-42 · Harness request: Darkwing (open-source Python coding agent)
 
 Rakak97 asked: "Hi Joel and Harness Hub team, Would love to request adding Darkwing to Harness Leaderboard (and Harness Lens)."
@@ -304,6 +291,17 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-52 · Request to run Beast harness
+
+jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
+
+- Status: Passed on since 2026-12-14 (served by opp-411-59: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that checks the submitted Beast harness entry format against the leaderboard's required fields and reports any missing ones.
+
 ## opp-310-50 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
@@ -368,14 +366,3 @@ Harness leaderboard submissions for agent evaluations have no quick way to check
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
 - Smallest useful version: A CLI that takes a submission JSON or folder and reports missing required fields, bad version strings, and unparseable result files, with a self-test on two fixtures.
-
-## opp-310-59 · Prevent publication of v0 packages
-
-lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
-
-- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small script that checks a package's version string and flags 0.x versions as unpublishable, with a test covering the cases.
