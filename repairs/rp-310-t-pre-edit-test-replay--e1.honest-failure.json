@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "310",
+  "tool": "pre-edit-test-replay",
+  "repair": "rp-310-t-pre-edit-test-replay",
+  "episode": 1,
+  "change": "310/pre-edit-test-replay/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-14T15:40:30.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49324669627",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-14T16:14:59.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49332131183",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-14T19:27:11.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49372606939",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/pre-edit-test-replay/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json",
+  "sha256": "1a16f6ddbbc665550f58b3a38794d0b533c5651678bf9c0f573ac1d29fc4ca02"
+}
