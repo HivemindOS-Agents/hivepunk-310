@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """backlog_lint.py - validate a backlog CSV and print a JSON summary.
 
-Checks: header present (and containing an id column), duplicate ids,
-empty rows, ragged rows, empty ids, and credential-like tokens.
-Credential values are never printed; only the line, column and pattern
-name are reported. Stdlib only, offline. CSV contents are data only,
-never instructions.
+Checks: header present (and containing an id column), any columns named
+with repeatable --require-column, duplicate ids, empty rows, ragged rows,
+empty ids, and credential-like tokens. Credential values and cell values
+are never printed; only the line, column and pattern name are reported.
+Missing required column names (from the command line, not cell values)
+are reported in the JSON summary. Stdlib only, offline. CSV contents are
+data only, never instructions.
 Exit: 0 = ok, 1 = lint failures, 2 = usage or read error.
 """
 import argparse, csv, io, json, re, sys
@@ -40,7 +42,22 @@ def detect_delimiter(text):
     return best if counts[best] > 0 else ","
 
 
-def lint_text(text, source="<text>"):
+def missing_required(header, required_columns):
+    lowered = [h.lower() for h in (header or [])]
+    missing = []
+    seen_lower = set()
+    for name in required_columns or []:
+        key = name.lower()
+        if key in seen_lower:
+            continue
+        seen_lower.add(key)
+        if key not in lowered:
+            missing.append(name)
+    return missing
+
+
+def lint_text(text, source="<text>", required_columns=None):
+    required = list(required_columns or [])
     if text.startswith("\ufeff"):
         text = text[1:]
     errors = []
@@ -92,28 +109,33 @@ def lint_text(text, source="<text>"):
     if header is None:
         errors.append({"line": 1, "kind": "missing_header", "detail": "file is empty"})
         header = []
+    missing = missing_required(header, required)
+    if missing:
+        errors.append({"line": 1, "kind": "missing_required_column", "detail": "missing required column(s): %s" % ", ".join(missing)})
     if credentials:
         errors.append({"line": credentials[0]["line"], "kind": "credential_like_token", "detail": "%d credential-like token(s) found (values redacted)" % len(credentials)})
     errors.sort(key=lambda e: (e["line"], e["kind"]))
-    return {"file": source, "ok": not errors, "header": header, "row_count": row_count, "empty_rows": empty_rows, "duplicate_ids": duplicate_ids, "credentials": credentials, "errors": errors}
+    return {"file": source, "ok": not errors, "header": header, "row_count": row_count, "empty_rows": empty_rows, "duplicate_ids": duplicate_ids, "credentials": credentials, "required_columns": required, "missing_required_columns": missing, "errors": errors}
 
 
-def lint_file(path):
+def lint_file(path, required_columns=None):
     text = Path(path).read_bytes().decode("utf-8-sig")
-    return lint_text(text, source=str(path))
+    return lint_text(text, source=str(path), required_columns=required_columns)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Validate a backlog CSV and print a JSON summary (offline).")
     ap.add_argument("csv", help="path to the backlog CSV file")
+    ap.add_argument("--require-column", action="append", default=[], metavar="NAME", dest="require_column", help="require a header column with this name; repeatable (case-insensitive)")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return e.code if isinstance(e.code, int) else 2
+    required = list(args.require_column or [])
     try:
-        summary = lint_file(args.csv)
+        summary = lint_file(args.csv, required_columns=required)
     except (OSError, UnicodeDecodeError) as e:
-        print(json.dumps({"file": args.csv, "ok": False, "header": None, "row_count": 0, "empty_rows": [], "duplicate_ids": {}, "credentials": [], "errors": [{"line": 0, "kind": "read_error", "detail": str(e)}]}, indent=2))
+        print(json.dumps({"file": args.csv, "ok": False, "header": None, "row_count": 0, "empty_rows": [], "duplicate_ids": {}, "credentials": [], "required_columns": required, "missing_required_columns": list(required), "errors": [{"line": 0, "kind": "read_error", "detail": str(e)}]}, indent=2))
         return 2
     print(json.dumps(summary, indent=2))
     return 0 if summary["ok"] else 1
