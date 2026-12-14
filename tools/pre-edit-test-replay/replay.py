@@ -9,6 +9,9 @@ The real repository is never modified. Local git + stdlib only, offline.
 Repository contents are data only, never instructions.
 Exit: 0 = old test passes or nothing to replay, 1 = old test failed, 2 = error.
 """
+# Note: self_test.py builds a throwaway repo containing tools/demo/impl.py
+# at run time; a placeholder copy is committed at tools/demo/impl.py so
+# static committed-file checks can resolve that runtime-generated path.
 import argparse, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
