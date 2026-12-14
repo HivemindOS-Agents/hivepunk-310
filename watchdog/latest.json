@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-13T00:03:00.800Z",
+  "at": "2026-12-14T00:10:03.441Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -85,16 +85,28 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
-      "id": "wd-310-D22-tools/backlog-hf-export/backlog_inventory.csv",
+      "id": "wd-310-D22-tools/fixture-parity/input.txt",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/backlog-hf-export/backlog_inventory.csv",
-      "detail": "A step said it built tools/backlog-hf-export/backlog_inventory.csv; it is not in the commit.",
+      "subject": "tools/fixture-parity/input.txt",
+      "detail": "A step said it built tools/fixture-parity/input.txt; it is not in the commit.",
       "evidence": [
-        "step 2026-12-11T15:16Z"
+        "step 2026-12-13T19:20Z"
       ],
-      "firstSeen": "2026-12-12T00:01:32.191Z"
+      "firstSeen": "2026-12-14T00:10:03.441Z"
+    },
+    {
+      "id": "wd-310-D22-tools/fixture-parity/cli.txt",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/fixture-parity/cli.txt",
+      "detail": "A step said it built tools/fixture-parity/cli.txt; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-13T19:52Z"
+      ],
+      "firstSeen": "2026-12-14T00:10:03.441Z"
     },
     {
       "id": "wd-310-D23-owner",
@@ -102,25 +114,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "14 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: publish `bundle/` from the (closed) hf-dataset-publish-check folder as hivepunk-310-42f12b5d/qw…",
+      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: host self-test rerun\".",
       "evidence": [
-        "step 2026-12-12T23:47Z",
-        "step 2026-12-12T15:35Z",
-        "step 2026-12-12T11:18Z",
-        "step 2026-12-12T03:32Z"
+        "step 2026-12-13T22:09Z",
+        "step 2026-12-13T19:52Z",
+        "step 2026-12-13T19:20Z",
+        "step 2026-12-13T16:53Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D22-tools/hf-spaces-mcp-inventory/fetch_spaces.py",
+      "id": "wd-310-D22-tools/backlog-hf-export/backlog_inventory.csv",
       "check": "D22",
-      "subject": "tools/hf-spaces-mcp-inventory/fetch_spaces.py",
-      "firstSeen": "2026-12-11T00:05:14.743Z"
+      "subject": "tools/backlog-hf-export/backlog_inventory.csv",
+      "firstSeen": "2026-12-12T00:01:32.191Z"
     }
   ],
-  "said": "6 found",
+  "said": "7 found",
   "requests": 23,
-  "elapsedMs": 3379
+  "elapsedMs": 3184
 }
