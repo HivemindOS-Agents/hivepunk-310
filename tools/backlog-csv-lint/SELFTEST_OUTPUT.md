@@ -3,16 +3,16 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-14T01:37:45Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49192933473
-- Tested commit: 693c413f71e2cc715b24cc5aa7870dac04173792
+- Ran: 2026-12-14T06:15:23Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49225510689
+- Tested commit: 474a4184a027b082a3b53250ee1ee3e90b9f49c4
 - Verified by: runner
-- Check from: same-change
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
 offline=true
-self-test: 33 checks, all passed
+self-test: 40 checks, all passed
 SELFTEST PASS
 ~~~
