@@ -38,6 +38,18 @@ def main():
     check("good no errors", s["errors"] == [])
     check("good no credentials", s["credentials"] == [])
 
+    s = backlog_lint.lint_text("\ufeffid,title\n1,Alpha\n", "bom.csv")
+    check("bom header stripped", s["header"] == ["id", "title"] and s["ok"] is True)
+
+    s = backlog_lint.lint_text("id;title\n1;Alpha\n2;Beta\n", "semi.csv")
+    check("semicolon delimiter", s["ok"] is True and s["header"] == ["id", "title"] and s["row_count"] == 2)
+
+    s = backlog_lint.lint_text("id\ttitle\n1\tAlpha\n", "tab.csv")
+    check("tab delimiter", s["ok"] is True and s["header"] == ["id", "title"] and s["row_count"] == 1)
+
+    check("detect comma fallback", backlog_lint.detect_delimiter("id,title\n") == ",")
+    check("detect semicolon", backlog_lint.detect_delimiter("id;title;notes\n") == ";")
+
     dup = "id,title\n1,Alpha\n2,Beta\n1,Again\n"
     s = backlog_lint.lint_text(dup, "dup.csv")
     check("dup not ok", s["ok"] is False)
@@ -79,23 +91,24 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / "backlog.csv"
+        p.write_bytes(b"\xef\xbb\xbf" + b"id;title\n1;Alpha\n")
+        code, out, err = run_main([str(p)])
+        check("cli bom+semicolon exit 0", code == 0)
+        check("cli bom+semicolon json", json.loads(out)["header"] == ["id", "title"])
         p.write_text(good, encoding="utf-8")
         code, out, err = run_main([str(p)])
         check("cli good exit 0", code == 0)
         parsed = json.loads(out)
         check("cli good json ok", parsed["ok"] is True and parsed["row_count"] == 2)
         check("cli good no traceback", "Traceback" not in err)
-
         p.write_text(dup, encoding="utf-8")
         code, out, err = run_main([str(p)])
         check("cli dup exit 1", code == 1)
         check("cli dup json", json.loads(out)["duplicate_ids"] == {"1": [2, 4]})
-
         p.write_text(cred, encoding="utf-8")
         code, out, err = run_main([str(p)])
         check("cli cred exit 1", code == 1)
         check("cli cred value redacted", secret_value not in out and secret_value not in err)
-
         code, out, err = run_main([str(Path(tmp) / "missing.csv")])
         check("cli missing exit 2", code == 2)
         check("cli missing json read_error", json.loads(out)["errors"][0]["kind"] == "read_error")
