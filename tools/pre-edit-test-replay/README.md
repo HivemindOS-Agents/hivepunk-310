@@ -27,6 +27,10 @@ python3 self_test.py
   Exit 2 = usage, not-a-repo, missing folder, extraction or run error.
 - The real repository and its test/fixtures are never modified; fix only
   the implementation file until the replayed old check passes.
+- `tools/demo/impl.py` is a committed placeholder for the demo file
+  `self_test.py` generates at run time in a throwaway temp repo, so
+  static committed-file lint can resolve the `tools/demo/impl.py`
+  reference D1 flagged as missing. The self-test does not import it.
 
 ## What is untested
 
