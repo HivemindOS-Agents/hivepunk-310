@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261215T214359Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was skipped and opened nothing. The trace shows only user and repository lookups, with no issue creation request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 213,
+      "at": "2026-12-15T21:44:03.274Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/UnitVectorY-Labs/datacur8",
+      "status": 200,
+      "error": null,
+      "ms": 340,
+      "at": "2026-12-15T21:44:09.451Z"
+    }
+  ],
+  "at": "2026-12-15T21:44:16.569Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261215T214359Z:2026-12-15T21:44:16.569Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
