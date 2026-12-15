@@ -19,7 +19,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-card-completeness`](./tools/hf-card-completeness/): opportunity: opp-310-47 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-publish-check`](./tools/hf-dataset-publish-check/): Inventory a local bundle folder as a deterministic JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-mcp-spaces-inventory`](./tools/hf-mcp-spaces-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-package-reconcile`](./tools/hf-package-reconcile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-package-reconcile`](./tools/hf-package-reconcile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-spaces-mcp-inventory`](./tools/hf-spaces-mcp-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`inference-license-dataset`](./tools/inference-license-dataset/): Build dataset rows about inference licensing from a committed fixture, (self-test passes; canonical artifact: this folder at its newest commit)
@@ -33,7 +33,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`selftest-run-record`](./tools/selftest-run-record/): Turn a self-test output text file (such as a host-written (self-test passes; canonical artifact: this folder at its newest commit)
 - [`selftest-summary`](./tools/selftest-summary/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`text-json-reconcile-check`](./tools/text-json-reconcile-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`two-source-check`](./tools/two-source-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`two-source-check`](./tools/two-source-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 
 ## Links
 
