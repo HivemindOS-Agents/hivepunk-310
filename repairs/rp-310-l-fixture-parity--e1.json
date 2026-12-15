@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-fixture-parity",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "fixture-parity",
+  "source": {
+    "type": "runner",
+    "ref": "lab:fixture-parity:hiveos evidence lab: the tool fixture-parity is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool fixture-parity is claimed (README: self-test passes) but its proof bundle at df16247: tried, didn't hold · #86 could not re-run it on 2026-12-13.",
+    "hash": "hiveos evidence lab: the tool fixture-parity is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool fixture-parity is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-13T16:37:11.107Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "60eab59b206e",
+      "d647f50928a4",
+      "ffb702a48ce8",
+      "563172ede33f",
+      "3c8ee128aea2",
+      "c05e765965b4"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-fixture-parity-de128e9.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #632 came back REPRODUCED at de128e9 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-fixture-parity-de128e9.json)",
+    "at": "2026-12-15T05:26:03.391Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T05:26:03.391Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
