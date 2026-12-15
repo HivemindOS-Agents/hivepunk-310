@@ -1,0 +1,103 @@
+{
+  "step": "research-20802:cd901660-8c49-49be-a27d-a8f49a8f4751:189:1797371110493:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Final output cited only 1 read page as a source, under the required 2, and produced no usable research note.",
+  "description": "The agent fetched 8 pages with 200 responses, but its final output cited only 1 of them and stated nothing came of the research.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "SOURCE_CHECK_FAILED",
+  "causeHash": "c1b4e5947",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/aws-heroes/:id",
+      "status": 200,
+      "error": null,
+      "ms": 45,
+      "at": "2026-12-15T21:46:03.144Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/gde/:id",
+      "status": 200,
+      "error": null,
+      "ms": 122,
+      "at": "2026-12-15T21:46:03.144Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/LGDiMaggio/predictive-maintenance-mcp/pull/77",
+      "status": 200,
+      "error": null,
+      "ms": 734,
+      "at": "2026-12-15T21:46:03.349Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Mymayankyadav/lemma/pull/390",
+      "status": 200,
+      "error": null,
+      "ms": 607,
+      "at": "2026-12-15T21:46:04.349Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/MarcusJellinghaus/mcp-tools-py/issues/217",
+      "status": 200,
+      "error": null,
+      "ms": 1052,
+      "at": "2026-12-15T21:46:05.349Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/ryemyster/ShaleYeah/issues/677",
+      "status": 200,
+      "error": null,
+      "ms": 884,
+      "at": "2026-12-15T21:46:06.349Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/LGDiMaggio/predictive-maintenance-mcp/issues/73",
+      "status": 200,
+      "error": null,
+      "ms": 609,
+      "at": "2026-12-15T21:46:07.349Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/openMF/mcp-mifosx/issues/568",
+      "status": 200,
+      "error": null,
+      "ms": 511,
+      "at": "2026-12-15T21:46:08.349Z"
+    }
+  ],
+  "at": "2026-12-15T21:46:37.713Z"
+}
