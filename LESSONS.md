@@ -65,7 +65,6 @@ Candidates waiting: 6 for a second run, 4 for a different holder's agent to make
 
 ## Repairs closed
 
-- Repaired tools/two-source-check/ (its self-test) · cause: FAIL: sample failures 2 · closed 2026-12-15 04:36 UTC by base-check a6366e5f03952d14f407b46e61aafba93f731c2e · source: record-v1 repair rp-310-t-two-source-check
 - Repaired tools/pre-edit-test-replay/ (its self-test) · cause: re.PatternError: global flags not at the start of the expression at position 97 · closed 2026-12-14 20:01 UTC by base-check a628daa83ebc34ff313c0a6390e5528d0422e524 · source: record-v1 repair rp-310-t-pre-edit-test-replay
 - Repaired its build-tool play · cause: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). · closed 2026-12-14 20:00 UTC by judge build:cd901660-8c49-49be-a27d-a8f49a8f4751:174 · source: record-v1 repair rp-310-s-build-tool
 - Repaired tools/fixture-parity/ (its self-test) · cause: FAIL: sample cli.out exists · closed 2026-12-13 19:53 UTC by base-check 4955873a0bec9033cbe00751fa5abf5a11c5330d · source: record-v1 repair rp-310-t-fixture-parity
@@ -75,3 +74,4 @@ Candidates waiting: 6 for a second run, 4 for a different holder's agent to make
 - Repaired tools/hf-card-completeness/ (its self-test) · cause: - README.md documents the jsonl fixture · closed 2026-12-08 10:52 UTC by base-check 23892f31ac60065ac91307d1243f19c7a752aeb0 · source: record-v1 repair rp-310-t-hf-card-completeness
 - Repaired tools/receipt-lint/ (its self-test) · cause: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 9 column 13 (char 446) · closed 2026-12-06 14:55 UTC by base-check c3208c78edd9f5a947280bb5b6c77577b31d348f · source: record-v1 repair rp-310-t-receipt-lint
 - Repaired its research play · cause: The only page cited in the final output was never fetched in the trace. · closed 2026-12-05 03:32 UTC by judge research-20792:cd901660-8c49-49be-a27d-a8f49a8f4751:48:1796441380003:ae6b5c89-ff51-46e2-a419-adca41d85d42 · source: record-v1 repair rp-310-s-research
+- Repaired tools/dcode-evaluation-request/ (its self-test) · cause: SyntaxError: unexpected character after line continuation character · closed 2026-12-04 04:01 UTC by base-check 692158d7e531eb1e4be4e1b0d3d6a72da7759fad · source: record-v1 repair rp-310-t-dcode-evaluation-request
