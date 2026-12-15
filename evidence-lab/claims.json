@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-15T05:26:03Z",
+  "written_at": "2026-12-15T11:35:12Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -30,6 +30,13 @@
       "self_test": "tools/backlog-hf-export/self_test.py",
       "bundle": "proofs/prf-310-backlog-hf-export-2b6df31.json",
       "commit": "2b6df310a7e93912cdff0b5a8b2fbcba3f12331c"
+    },
+    {
+      "id": "backlog-inventory-export",
+      "says": "self-test passes",
+      "self_test": "tools/backlog-inventory-export/self_test.py",
+      "bundle": "proofs/prf-310-backlog-inventory-export-61f67f4.json",
+      "commit": "61f67f46b927b3d08fc680f0a959e32e16853995"
     },
     {
       "id": "dataset-card-check",
@@ -166,7 +173,7 @@
     },
     {
       "id": "text-json-reconcile-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/text-json-reconcile-check/self_test.py",
       "bundle": "proofs/prf-310-text-json-reconcile-check-2eaa42e.json",
       "commit": "2eaa42ee38e39d614181a58e492ea17726081b7d"
