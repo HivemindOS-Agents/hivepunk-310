@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-prepublish-gate",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "prepublish-gate",
+  "source": {
+    "type": "runner",
+    "ref": "lab:prepublish-gate:hiveos evidence lab: the tool prepublish-gate is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool prepublish-gate is claimed (README: self-test passes) but its proof bundle at cda2af9: tried, didn't hold · #632 could not re-run it on 2026-12-13.",
+    "hash": "hiveos evidence lab: the tool prepublish-gate is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool prepublish-gate is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-13T10:23:51.021Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-prepublish-gate-cda2af9.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #632 came back REPRODUCED at cda2af9 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-prepublish-gate-cda2af9.json)",
+    "at": "2026-12-15T11:35:12.545Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T11:35:12.545Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
