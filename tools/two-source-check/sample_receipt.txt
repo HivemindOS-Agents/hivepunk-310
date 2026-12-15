@@ -1,4 +1,4 @@
 CLAIM FACT: Library X released version 2 | Sources: https://example.com/news/v2 https://docs.example.com/v2
-CLAIM FACT: Protocol Y is adopted widely | Sources: https://example.org/spec https://blog.example.org/post
+CLAIM FACT: Protocol Y is adopted widely | Sources: https://example.org/spec https://publisher.example.net/post
 CLAIM NOTE: Unverified opinion, not a fact claim | Sources: https://example.com/opinion
 CLAIM FACT: Undocumented assertion with no citations |
