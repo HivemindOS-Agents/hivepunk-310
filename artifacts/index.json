@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T04:45:22.888Z",
+  "at": "2026-12-15T04:55:20.552Z",
   "tools": [
     {
       "tool": "backlog-csv-lint",
@@ -60,7 +60,7 @@
     {
       "tool": "two-source-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-      "passed": false
+      "passed": true
     }
   ]
 }
