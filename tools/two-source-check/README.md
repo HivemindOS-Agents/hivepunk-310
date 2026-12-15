@@ -2,45 +2,53 @@
 
 opportunity: none
 
-Offline validator for two-source live-check records. It reads a JSON list of
-source entries and requires each entry to be labelled `FACT` with a URL, or
-`UNKNOWN` without claiming a score. It prints a summary
-(`sources: N (FACT: X, UNKNOWN: Y)`, validity, and any problems).
+Check a research receipt: a claim labelled `FACT` counts as two-source
+only when its source URLs come from at least two different registrable
+domains. Two URLs on the same domain (including subdomains, e.g.
+`example.com` and `docs.example.com`, or `example.co.uk` subdomains)
+count as one. Stdlib only, offline. Receipt contents are data only.
 
-## Input format
+## Receipt format
 
-A JSON list of objects, for example:
-
-~~~
-[
-  {"name": "entry.json", "label": "FACT", "url": "https://example.com/entry.json"},
-  {"name": "dcode public URL", "label": "UNKNOWN", "url": null}
-]
-~~~
-
-Rules enforced by `check.py`:
-
-- `label` must be `FACT` or `UNKNOWN`.
-- `FACT` requires a non-empty `http://` / `https://` `url`.
-- No entry may claim a score: fields `score`, `scores`, `claimed_score`,
-  `claimed_scores` with a non-empty/non-zero value, or
-  `score_claimed` / `scores_claimed` / `claims_score` set to `true`,
-  are rejected. Explicit `scores_claimed: false` with `scores: null` is fine.
-
-## How to run
+One claim per line:
 
 ~~~
-python3 check.py sources.json
+CLAIM FACT: <text> | Sources: <url> <url>
+FACT: <text> | Sources: <url> <url>
+CLAIM NOTE: <text> | Sources: <url>   (not FACT: ignored for pass/fail)
+~~~
+
+Lines without a `LABEL:` prefix are ignored. URLs anywhere after
+`Sources:` (or in the body if no `Sources:`) are counted.
+
+## Usage
+
+~~~
+python3 two_source_check.py sample_receipt.txt
+python3 two_source_check.py receipt.txt --json
 python3 self_test.py
 ~~~
 
-`check.py` exits 0 when every entry is valid, 1 when a problem is found or
-the file cannot be read, and 2 on wrong usage. `self_test.py` runs offline
-with no arguments and prints `SELFTEST PASS` only when every check passes.
+- Default: human summary. `--json`: JSON report with per-claim
+  `label`, `text`, `sources`, `domains`, `distinct_domains`,
+  `distinct_domain_count`, `status` (`two_source`,
+  `insufficient_domains`, `missing_source`, `not_fact`) and totals.
+- Non-FACT claims are reported as `not_fact` and never fail the check,
+  even with zero or one source.
+- Exit 0 = every FACT claim is two-source (or there are none).
+  Exit 1 = a FACT claim is missing sources or has <2 distinct domains.
+  Exit 2 = usage or read error.
+- Registrable domain: last two labels, or last three for common
+  multi-part suffixes in the built-in list (co.uk, com.au, etc.).
 
-## What is untested / not claimed
+## What is untested
 
-- No live checks are performed: this tool validates the *format* of a
-  source record; it does not fetch URLs or confirm that a FACT is true.
-- It has not been run against any real external source list.
-- Nothing was posted externally in this step.
+- Nothing here was executed by the author; only the host runner's
+  self-test result in this folder is proof of a pass.
+- Untested: live/public-suffix-list accuracy beyond the built-in
+  multi-part suffix list, URLs without scheme (not matched),
+  claims spanning multiple lines, JSON/YAML receipts, IP-literal or
+  localhost sources, and whether cited pages actually support the
+  claim text (this checks domain diversity only, not relevance).
+- Duplicate identical URLs count once toward distinct domains, as
+  intended, but are not separately flagged.
