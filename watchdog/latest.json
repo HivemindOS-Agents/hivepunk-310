@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-14T00:10:03.441Z",
+  "at": "2026-12-15T00:07:42.118Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -109,30 +109,35 @@
       "firstSeen": "2026-12-14T00:10:03.441Z"
     },
     {
+      "id": "wd-310-D22-tools/demo/impl.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/demo/impl.py",
+      "detail": "A step said it built tools/demo/impl.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-14T16:14Z"
+      ],
+      "firstSeen": "2026-12-15T00:07:42.118Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: host self-test rerun\".",
+      "detail": "21 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run replay\".",
       "evidence": [
-        "step 2026-12-13T22:09Z",
-        "step 2026-12-13T19:52Z",
-        "step 2026-12-13T19:20Z",
-        "step 2026-12-13T16:53Z"
+        "step 2026-12-14T22:21Z",
+        "step 2026-12-14T20:00Z",
+        "step 2026-12-14T19:26Z",
+        "step 2026-12-14T16:14Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-310-D22-tools/backlog-hf-export/backlog_inventory.csv",
-      "check": "D22",
-      "subject": "tools/backlog-hf-export/backlog_inventory.csv",
-      "firstSeen": "2026-12-12T00:01:32.191Z"
-    }
-  ],
-  "said": "7 found",
+  "notSeenAgain": [],
+  "said": "8 found",
   "requests": 23,
-  "elapsedMs": 3184
+  "elapsedMs": 3113
 }
