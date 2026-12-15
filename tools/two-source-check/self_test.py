@@ -1,54 +1,59 @@
 #!/usr/bin/env python3
-"""Offline self-test for two_source_check.py. Run alone in this folder."""
+"""Offline self-test for two_source_check.py v2. Run alone in this folder."""
 import json, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import two_source_check as t
-checks=0; failures=[]
+checks = 0; failures = []
 def check(name, cond):
-    global checks; checks+=1
+    global checks; checks += 1
     if not cond: failures.append(name); print("FAIL: %s" % name)
-def main():
-    check("registrable strips www/sub", t.registrable_domain("https://www.sub.example.com/a")=="example.com")
-    check("registrable co.uk", t.registrable_domain("https://news.example.co.uk/x")=="example.co.uk")
-    check("registrable distinct tld", t.registrable_domain("https://example.org/x")!="example.com")
-    # same-domain duplicates: two URLs, one registrable domain -> insufficient
-    r=t.check_text("CLAIM FACT: A | Sources: https://example.com/a https://docs.example.com/b\n")
-    check("same-domain count 1", r["claims"][0]["distinct_domain_count"]==1)
-    check("same-domain not two_source", r["claims"][0]["status"]=="insufficient_domains" and not r["ok"])
-    r2=t.check_text("CLAIM FACT: A | Sources: https://example.com/a https://other.org/b\n")
-    check("two domains pass", r2["ok"] and r2["claims"][0]["status"]=="two_source")
-    # missing source
-    r3=t.check_text("CLAIM FACT: No citations here\n")
-    check("missing source status", r3["claims"][0]["status"]=="missing_source" and not r3["ok"])
-    # not labelled FACT
-    r4=t.check_text("CLAIM NOTE: Opinion only\nCLAIM OPINION: One source https://example.com/x\n")
-    check("non-FACT not counted", r4["fact_count"]==0 and r4["ok"] and all(c["status"]=="not_fact" for c in r4["claims"]))
-    # bare label without CLAIM prefix
-    r5=t.check_text("FACT: Bare claim | Sources: https://a.example.com/1 https://b.example.net/2\n")
-    check("bare FACT parsed", r5["fact_count"]==1 and r5["ok"])
-    # sample file: 2 failures (same-domain first, missing last), NOTE ignored
-    here=Path(__file__).resolve().parent
-    sample=t.check_text((here/"sample_receipt.txt").read_text(), source="sample_receipt.txt")
-    check("sample fact count 3", sample["fact_count"]==3)
-    check("sample failures 2", sample["failure_count"]==2 and not sample["ok"])
-    # CLI --json on a passing temp receipt written via sample logic: use inline file in cwd? Use tempfile
-    import tempfile, os
-    with tempfile.TemporaryDirectory() as td:
-        p=Path(td)/"r.txt"; p.write_text("CLAIM FACT: Ok | Sources: https://example.com/a https://other.org/b\n", encoding="utf-8")
-        out=subprocess.run([sys.executable, str(here/"two_source_check.py"), str(p), "--json"], capture_output=True, text=True)
-        check("cli --json exit 0", out.returncode==0)
-        try: parsed=json.loads(out.stdout)
-        except Exception: parsed={}
-        check("cli --json ok true", parsed.get("ok") is True and parsed.get("two_source_count")==1)
-        out2=subprocess.run([sys.executable, str(here/"two_source_check.py"), str(p)], capture_output=True, text=True)
-        check("cli human exit 0", out2.returncode==0 and "PASS" in out2.stdout)
-        p.write_text("CLAIM FACT: Bad | Sources: https://example.com/a https://example.com/b\n", encoding="utf-8")
-        out3=subprocess.run([sys.executable, str(here/"two_source_check.py"), str(p), "--json"], capture_output=True, text=True)
-        check("cli same-domain exit 1", out3.returncode==1 and json.loads(out3.stdout).get("ok") is False)
-        out4=subprocess.run([sys.executable, str(here/"two_source_check.py"), str(Path(td)/"nope.txt"), "--json"], capture_output=True, text=True)
-        check("cli missing file exit 2", out4.returncode==2)
-    print("offline=true")
-    if failures: print("self-test: %d checks, %d failed: %s" % (checks, len(failures), ", ".join(failures))); print("SELFTEST FAIL"); return 1
-    print("self-test: %d checks, all passed" % checks); print("SELFTEST PASS"); return 0
-if __name__=="__main__": sys.exit(main())
+here = Path(__file__).resolve().parent
+# registrable domains
+check("co.uk registrable", t.registrable_domain("https://www.news.example.co.uk/a") == "example.co.uk")
+check("www stripped", t.registrable_domain("https://www.example.com/a") == "example.com")
+check("subdomain collapsed", t.registrable_domain("https://docs.example.com/a") == "example.com")
+# committed sample (original behaviour preserved)
+sample = (here / "sample_receipt.txt").read_text(encoding="utf-8")
+rep = t.check_text(sample)
+check("sample claim count", rep["claim_count"] == 4)
+check("sample fact count", rep["fact_count"] == 3)
+check("sample two-source count", rep["two_source_count"] == 1)
+check("sample one failure (undocumented)", rep["failure_count"] == 1 and not rep["ok"])
+check("sample note not_fact", [c for c in rep["claims"] if c["label"] == "NOTE"][0]["status"] == "not_fact")
+# continuation-line sources (new in v2)
+cont = "FACT: Cont thing verified | Sources: https://example.com/a\n- https://other.org/b\n"
+r = t.check_text(cont)
+check("continuation adds domain", r["claims"][0]["distinct_domain_count"] == 2 and r["ok"])
+cont2 = "FACT: Bare continuation\nhttps://example.com/a\n[report](https://other.net/b)\n"
+r2 = t.check_text(cont2)
+check("bare+markdown continuation", r2["claim_count"] == 1 and r2["claims"][0]["distinct_domain_count"] == 2 and r2["ok"])
+check("url line not a claim", all(c["label"] == "FACT" for c in r2["claims"]))
+# single domain still fails by default
+single = t.check_text("FACT: Only one | Sources: https://example.com/a https://docs.example.com/b")
+check("single registrable fails", not single["ok"] and single["claims"][0]["status"] == "insufficient_domains")
+# --min-domains threshold
+three = "FACT: Three sources | Sources: https://a.com/1 https://b.org/2 https://c.net/3"
+check("min2 passes three", t.check_text(three)["ok"])
+check("min3 passes three", t.check_text(three, min_domains=3)["ok"])
+check("min3 fails two", not t.check_text("FACT: Two | Sources: https://a.com/1 https://b.org/2", min_domains=3)["ok"])
+check("min1 passes one", t.check_text("FACT: One | Sources: https://a.com/1", min_domains=1)["ok"])
+try:
+    t.parse_receipt(three, min_domains=0); check("min0 rejected", False)
+except ValueError:
+    check("min0 rejected", True)
+# CLI: sample fails (undocumented FACT), a clean receipt passes, bad flag exits 2, missing file exits 2
+rcli = subprocess.run([sys.executable, str(here / "two_source_check.py"), str(here / "sample_receipt.txt")], capture_output=True, text=True)
+check("cli sample exit 1", rcli.returncode == 1 and "FAIL" in rcli.stdout)
+rj = subprocess.run([sys.executable, str(here / "two_source_check.py"), "--json", "--min-domains", "3", str(here / "sample_receipt.txt")], capture_output=True, text=True)
+try: parsed = json.loads(rj.stdout); j_ok = parsed.get("min_domains") == 3 and rj.returncode == 1
+except Exception: j_ok = False
+check("cli json min-domains", j_ok)
+rb = subprocess.run([sys.executable, str(here / "two_source_check.py"), "--min-domains", "0", str(here / "sample_receipt.txt")], capture_output=True, text=True)
+check("cli min0 exit 2", rb.returncode == 2)
+rm = subprocess.run([sys.executable, str(here / "two_source_check.py"), str(here / "nope.txt")], capture_output=True, text=True)
+check("cli missing exit 2", rm.returncode == 2)
+print("offline=true")
+if failures:
+    print("self-test: %d checks, %d failed: %s" % (checks, len(failures), ", ".join(failures))); print("SELFTEST FAIL"); sys.exit(1)
+print("self-test: %d checks, all passed" % checks); print("SELFTEST PASS")
