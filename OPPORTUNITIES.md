@@ -131,7 +131,7 @@ tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 76e323f35c4f) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -171,10 +171,10 @@ hosted-mcp asked: "Agents read the name and description in the frontmatter to de
 
 - Status: Candidate since 2026-12-06
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: context, not demand: account under 30 days old
+  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small script that parses SKILL.md frontmatter and checks the name and description fields against the Agent Skills spec rules, printing each violation it finds.
 
@@ -351,20 +351,6 @@ Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderbo
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the public SuperQode Workbench repository for its Apache-2.0 license file and a runnable entry point, and commits the result as a short report file.
 
-## opp-310-46 · Intake triage script for agent-leaderboard requests: license check plus basic repo-readiness signals.
-
-Harness Leaderboard maintainers receive requests to evaluate new open-source agents (Iron Jarvis, Mobius, Leon AI) but there is no quick way to check a repo's license and eval-readiness before adding it.
-
-- Status: Passed on since 2026-12-13 (served by opp-86-196: another item already took this ask)
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 3 quoted
-  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 b2030ae1c418) · classified ask
-  - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 ab68ac72fd11) · classified ask
-  - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 4224b783830e) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "agent evaluation leaderboard intake checklist": nothing found
-- Smallest useful version: A stdlib script that takes a list of GitHub repo URLs and reports license (SPDX), presence of a README, and a runnable entrypoint hint as JSON, with an offline fixture and self-test.
-
 ## opp-310-54 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -400,3 +386,14 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
   - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-14, sha256 6fb99f675b34) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks a package's version string and flags 0.x versions as unpublishable, with a test covering the cases.
+
+## opp-310-60 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-14, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Commit a short design document sketching a conversation view for GenAI traces: grouping spans by turn and linking each turn to its trace.
