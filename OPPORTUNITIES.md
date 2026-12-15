@@ -47,28 +47,13 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
 
 - Status: Candidate since 2026-12-13
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that checks whether the BluFox Rust CLI's public repository and documented install steps are reachable and state a runnable entry point, then commit the report.
-
-## opp-310-55 · Harness submission request: aither-fusion (multi-tier verification-gated router)
-
-wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
-
-- Status: Candidate since 2026-12-10
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 813 likes, last changed 2026-12-14 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-14 22:20 UTC)
-- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a script that validates the aither-fusion submission file against the leaderboard's required fields and reports any missing or malformed ones.
+- Smallest useful version: Write a script that checks whether the BluFox Rust CLI's public repository and documented install steps are reachable and state a runnable entry point, then commit the report.
 
 ## opp-310-56 · Request to evaluate Command Code CLI on the Harness Leaderboard
 
@@ -302,6 +287,19 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-55 · Harness submission request: aither-fusion (multi-tier verification-gated router)
+
+wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
+
+- Status: Passed on since 2026-12-15 (served by opp-411-63: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 813 likes, last changed 2026-12-14 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-14 22:20 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that validates the aither-fusion submission file against the leaderboard's required fields and reports any missing or malformed ones.
+
 ## opp-310-65 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
 
 abishaiama asked: "Hi, I'm Amariah from Norah Labs."
@@ -357,17 +355,3 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-14, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a single committed doc file that maps the existing KDA/DSA draft-attention PRs in SpecForge into a short consolidated RFC outline with open questions for the GLM-5.3 route.
-
-## opp-310-62 · A small offline validator for leaderboard submission bundles.
-
-Harness leaderboard submissions for agent evaluations have no quick way to check whether a submission's metadata and results are complete before it is filed.
-
-- Status: Passed on since 2026-12-12 (served by opp-411-74: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 a2c214b1c85b) · not counted: classified as a permission request, not an ask
-- Context, not demand: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex
-- Not counted: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
-- Smallest useful version: A CLI that takes a submission JSON or folder and reports missing required fields, bad version strings, and unparseable result files, with a self-test on two fixtures.
