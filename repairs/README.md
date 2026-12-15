@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 16 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 3 administrative. Rechecks: 5 held, 7 recurred.
+So far: 16 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 4 administrative. Rechecks: 5 held, 7 recurred.
 
 ## Latest 30
 
+- 2026-12-15 22:58 UTC · [rp-310-s-pay-outside e2](rp-310-s-pay-outside--e2.json) · administrative · A step of this play failed.
 - 2026-12-15 11:35 UTC · [rp-310-l-qwen-backlog-check e2](rp-310-l-qwen-backlog-check--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 11:35 UTC · [rp-310-l-text-json-reconcile-check e1](rp-310-l-text-json-reconcile-check--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 11:35 UTC · [rp-310-l-prepublish-gate e1](rp-310-l-prepublish-gate--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 16 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 3 administ
 - 2026-12-08 10:51 UTC · [rp-310-s-build-tool e4](rp-310-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-07 12:52 UTC · [rp-310-t-qwen-backlog-check e2](rp-310-t-qwen-backlog-check--e2.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-06 18:42 UTC · [rp-310-t-qwen-backlog-check e1](rp-310-t-qwen-backlog-check--e1.json) · fixed-verified · recurred · A self-test assertion failed.
-- 2026-12-06 18:42 UTC · [rp-310-l-receipt-lint e1](rp-310-l-receipt-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
