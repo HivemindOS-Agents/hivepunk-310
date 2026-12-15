@@ -3,42 +3,47 @@
 opportunity: none
 
 Turn a backlog inventory CSV into HF-ready local files in `out/`: a
-deterministic sorted `backlog_inventory.csv` and a `README.md` dataset
-card. Stdlib only, offline, publishes nothing. Built as a new folder
-because the prior `qwen-backlog-check` folder is closed at its step cap.
+deterministic sorted `backlog_inventory.csv`, a `README.md` dataset
+card, and a deterministic `manifest.json` integrity manifest.
+Stdlib only, offline, publishes nothing.
 
 ## Usage
 
 ~~~
 python3 export_hf.py path/to/backlog.csv
 python3 export_hf.py path/to/backlog.csv --out-dir out --license apache-2.0
+python3 export_hf.py sample_backlog.csv
 python3 self_test.py
 ~~~
 
 - Fixed columns, in order: `id, title, status, priority, owner`.
-  Extra input columns are ignored; missing columns become empty.
-- Sorting is by the total tuple of all five columns, so ties never
-  depend on input order. CSV uses LF endings, minimal quoting,
-  `newline=""`, and no timestamps: identical input gives byte-identical
-  output on rerun.
-- Card row count is computed from the CSV actually written, not the
-  source. Card contains license, row count, column list, and an
-  `## Untested` section.
-- Empty (header-only or zero-byte) input still produces a header-only
-  CSV and a card reporting 0 rows.
-- Missing/unreadable input exits 2 and writes no artifacts (the output
-  directory is not created). Exit 0 = success.
-- Default output dir is `out/` beside `export_hf.py`, regardless of
-  the current working directory.
+- `out/manifest.json`: sorted JSON keys, LF, no timestamps, with
+  `columns`, `row_count` (computed from the written CSV), and `files`
+  entries for `backlog_inventory.csv` and `README.md`, each with
+  `bytes` and `sha256` of the file bytes. The manifest does not hash
+  itself.
+- Sorting is by the total tuple of all five columns. CSV uses LF,
+  minimal quoting, and no timestamps: reruns are byte-identical,
+  including manifest.json.
+- Missing/unreadable input exits 2 and writes no artifacts (the
+  output directory is not created; no manifest either).
+
+## Committed manifest hashes - not confirmed
+
+The author of this step could not compute SHA-256 values offline, so
+the committed `out/manifest.json` hash strings are placeholders.
+Refresh them by rerunning `python3 export_hf.py sample_backlog.csv`
+before relying on the committed manifest. `self_test.py` verifies a
+fresh manifest's hashes and byte sizes against both the fresh files
+and the committed `out/backlog_inventory.csv` / `out/README.md`
+bytes, and verifies the committed manifest's structure, row_count,
+columns, and CSV byte size; it does not trust the committed hash
+strings. This gap is disclosed, not hidden.
 
 ## What is untested
 
 - Nothing here was executed by the author; only the host runner's
-  self-test result in this folder is proof of a pass. No run log is
-  claimed in ARTIFACTS.md.
-- Untested against the original qwen-backlog-check inventory schema
-  (that folder was not read here) and against any live Hugging Face
-  upload; uploading is out of scope and done, if at all, by a separate
-  owner publish step.
-- Untested: very large inputs, non-UTF-8 encodings (exit 2), and
-  duplicate-row semantics beyond preserving them.
+  self-test result in this folder is proof of a pass.
+- Untested against any live Hugging Face upload; uploading is out of
+  scope and done, if at all, by a separate owner publish step.
+- Untested: very large inputs and non-UTF-8 encodings (exit 2).
