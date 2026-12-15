@@ -94,7 +94,6 @@ def main():
         r2 = subprocess.run([sys.executable, str(here / "export_hf.py"), str(src), "--out-dir", str(td / "out6")], capture_output=True, text=True)
         check("cli exit 0", r2.returncode == 0 and (td / "out6" / "backlog_inventory.csv").exists())
         check_manifest("cli", td / "out6", 3)
-        # refresh_manifest: placeholder manifest in a copy -> recomputed hashes/sizes
         rout = td / "refresh_out"
         code7, _ = x.export(src, rout)
         check("refresh setup export 0", code7 == 0)
@@ -171,7 +170,6 @@ def main():
                     check("committed manifest file names", sorted(cfiles.keys()) == ["README.md", "backlog_inventory.csv"])
                     check("committed manifest csv bytes", (cfiles.get("backlog_inventory.csv") or {}).get("bytes") == committed_csv.stat().st_size)
                     check("committed manifest sha format", all(bool(re.fullmatch(r"[0-9a-f]{64}", str((cfiles.get(n) or {}).get("sha256", "")))) for n in ("backlog_inventory.csv", "README.md")))
-            # refresh on a copy of the committed bundle yields the fresh manifest bytes
             copyout = td / "committed_copy"; copyout.mkdir()
             (copyout / "backlog_inventory.csv").write_bytes(committed_csv.read_bytes())
             (copyout / "README.md").write_bytes(committed_card.read_bytes())
