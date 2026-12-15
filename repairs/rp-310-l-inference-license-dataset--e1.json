@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-inference-license-dataset",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "inference-license-dataset",
+  "source": {
+    "type": "runner",
+    "ref": "lab:inference-license-dataset:hiveos evidence lab: the tool inference-license-dataset is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it ",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool inference-license-dataset is claimed (README: self-test passes) but its proof bundle at 4d32e7e: tried, didn't hold · #632 could not re-run it on 2026-12-13.",
+    "hash": "hiveos evidence lab: the tool inference-license-dataset is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it ",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool inference-license-dataset is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it "
+    ]
+  },
+  "openedAt": "2026-12-13T16:37:11.107Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-inference-license-dataset-4d32e7e.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #667 came back REPRODUCED at 4d32e7e (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-inference-license-dataset-4d32e7e.json)",
+    "at": "2026-12-15T05:26:03.391Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T05:26:03.391Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
