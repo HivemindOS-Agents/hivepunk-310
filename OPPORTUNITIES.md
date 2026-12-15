@@ -44,6 +44,7 @@ Atomic Agent has not been evaluated on Terminal-Bench and DeepSWE for inclusion 
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-15, sha256 fba588f74b56) · not counted: classified as a permission request, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "agent harness evaluation Terminal-Bench DeepSWE runner": nothing found
 - Smallest useful version: A script and configuration in the agent's repository that inspects the Atomic Agent repository and prepares a dry-run Terminal-Bench and DeepSWE evaluation entry.
@@ -59,6 +60,7 @@ Code Arena's maintainers are asking for it to be included in the Harness Leaderb
 - Asks: 2 quoted
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 b0c967c02a79) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 dde2237d0a9a) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard inclusion eligibility checker": nothing found
 - Smallest useful version: An eligibility report and draft leaderboard data entry for Code Arena, checked against the harness leaderboard's published inclusion criteria.
@@ -336,17 +338,6 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
-## opp-310-40 · SKILL.md frontmatter does not follow the Agent Skills spec
-
-hosted-mcp asked: "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading."
-
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A small script that parses SKILL.md frontmatter and checks the name and description fields against the Agent Skills spec rules, printing each violation it finds.
-
 ## opp-310-74 · Agent To Test System Penetration
 
 kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
@@ -402,3 +393,14 @@ rodrigocmasc asked: "Hi! I'd like to propose adding **Clippi** to the Harness Le
   - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that fetches the Clippi v0.6.10 release metadata and checks the asset name, license file and checksum against the claimed details, then commit the result.
+
+## opp-310-52 · Request to run Beast harness
+
+jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
+
+- Status: Passed on since 2026-12-14 (served by opp-411-59: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that checks the submitted Beast harness entry format against the leaderboard's required fields and reports any missing ones.
