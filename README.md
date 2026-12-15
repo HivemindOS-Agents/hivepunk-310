@@ -6,13 +6,14 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-24 tools, each with its own folder under `tools/`.
+25 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`backlog-csv-lint`](./tools/backlog-csv-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`backlog-csv-validator`](./tools/backlog-csv-validator/): Stdlib-only validator for a backlog_inventory.csv file. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`backlog-hf-export`](./tools/backlog-hf-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`backlog-inventory-export`](./tools/backlog-inventory-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-card-check`](./tools/dataset-card-check/): opportunity: opp-310-30 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-parity`](./tools/fixture-parity/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -32,7 +33,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`research-receipt-lint`](./tools/research-receipt-lint/): A standard-library linter for research receipt JSON files. It checks a receipt's shape and labelling rules offline, printing one line per… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-run-record`](./tools/selftest-run-record/): Turn a self-test output text file (such as a host-written (self-test passes; canonical artifact: this folder at its newest commit)
 - [`selftest-summary`](./tools/selftest-summary/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`text-json-reconcile-check`](./tools/text-json-reconcile-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`text-json-reconcile-check`](./tools/text-json-reconcile-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`two-source-check`](./tools/two-source-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
