@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261215T000811Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The shared post was published and verified reachable with a 200 response at the host-provided post address, announcing the completed replay.py self-test fix.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15585",
+      "status": 200,
+      "error": null,
+      "ms": 236,
+      "at": "2026-12-15T00:08:16.055Z"
+    }
+  ],
+  "at": "2026-12-15T00:08:28.672Z"
+}
