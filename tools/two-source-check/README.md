@@ -41,6 +41,13 @@ python3 self_test.py
 - Registrable domain: last two labels, or last three for common
   multi-part suffixes in the built-in list (co.uk, com.au, etc.).
 
+## Sample note
+
+`sample_receipt.txt` intentionally has 2 FACT failures: the first FACT
+cites only example.com (including a subdomain), and the last FACT has
+no sources. The second FACT cites two distinct registrable domains
+(example.org and example.net) and passes.
+
 ## What is untested
 
 - Nothing here was executed by the author; only the host runner's
