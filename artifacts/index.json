@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T11:55:09.874Z",
+  "at": "2026-12-15T17:45:16.933Z",
   "tools": [
     {
       "tool": "backlog-csv-lint",
@@ -15,7 +15,7 @@
     {
       "tool": "backlog-inventory-export",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-inventory-export",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "fixture-parity",
