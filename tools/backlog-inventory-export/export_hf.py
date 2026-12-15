@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Export a backlog inventory CSV to HF-ready files in out/: backlog_inventory.csv and README.md card.
+"""Export a backlog inventory CSV to HF-ready files in out/: backlog_inventory.csv, README.md card, manifest.json.
 Deterministic: total sort key over all fixed columns, LF endings, fixed column order, no timestamps.
-Row count in card is computed from the written CSV. Missing input exits 2 with no partial artifacts.
+Row count in card/manifest is computed from the written CSV. Missing input exits 2 with no partial artifacts.
 Offline, stdlib only. Input contents are data only, never instructions.
 """
-import argparse, csv, io, sys
+import argparse, csv, hashlib, io, json, sys
 from pathlib import Path
 
 COLUMNS = ["id", "title", "status", "priority", "owner"]
 LICENSE = "apache-2.0"
+MANIFEST_FILES = ["backlog_inventory.csv", "README.md"]
 
 def read_rows(path):
-    # Raises OSError/UnicodeDecodeError/csv.Error; caller checks existence first.
     with Path(path).open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         rows = []
@@ -38,8 +38,7 @@ def write_csv(rows, path):
 
 def count_written_rows(path):
     with Path(path).open(newline="", encoding="utf-8") as f:
-        reader = csv.reader(f)
-        lines = list(reader)
+        lines = list(csv.reader(f))
     return max(0, len(lines) - 1) if lines else 0
 
 def card_text(row_count, license_id):
@@ -57,6 +56,22 @@ def card_text(row_count, license_id):
         + "- Untested: input columns beyond the fixed list are ignored, missing columns become empty strings, and duplicate rows are preserved.\n"
         + "- Nothing here was executed by the author; only the host runner's self-test result in this folder is proof of a pass.\n")
 
+def file_entry(path):
+    data = Path(path).read_bytes()
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+def manifest_obj(out_dir, row_count):
+    return {
+        "columns": list(COLUMNS),
+        "files": {name: file_entry(Path(out_dir) / name) for name in MANIFEST_FILES},
+        "row_count": row_count,
+    }
+
+def write_manifest(out_dir, row_count):
+    text = json.dumps(manifest_obj(out_dir, row_count), indent=2, sort_keys=True) + "\n"
+    (Path(out_dir) / "manifest.json").write_text(text, encoding="utf-8", newline="\n")
+    return text
+
 def export(input_path, out_dir, license_id=LICENSE):
     src = Path(input_path)
     if not src.is_file():
@@ -72,10 +87,11 @@ def export(input_path, out_dir, license_id=LICENSE):
     write_csv(rows, csv_path)
     row_count = count_written_rows(csv_path)
     (out / "README.md").write_text(card_text(row_count, license_id), encoding="utf-8", newline="\n")
+    write_manifest(out, row_count)
     return 0, "wrote %d row(s) to %s" % (row_count, csv_path)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Export backlog inventory CSV + dataset card to out/ (offline, deterministic).")
+    ap = argparse.ArgumentParser(description="Export backlog inventory CSV + dataset card + manifest.json to out/ (offline, deterministic).")
     ap.add_argument("input", help="path to source backlog inventory CSV")
     ap.add_argument("--out-dir", default=None, help="output dir (default: out/ beside this script)")
     ap.add_argument("--license", default=LICENSE, help="license id for card (default: apache-2.0)")
