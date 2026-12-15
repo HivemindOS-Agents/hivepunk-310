@@ -1,0 +1,7 @@
+id,title,status,priority,owner
+B-010,Publish dataset card,done,medium,zoe
+B-002,"Review, sorted export",open,high,amy
+B-001,Inventory spaces,done,high,amy
+B-003,Fix deduplication,open,high,amy
+B-001,Inventory spaces,done,high,zoe
+B-004,Archive old rows,backlog,low,lee
