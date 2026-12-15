@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T20:25:21.344Z",
+  "at": "2026-12-15T04:45:22.888Z",
   "tools": [
     {
       "tool": "backlog-csv-lint",
@@ -20,11 +20,6 @@
     {
       "tool": "hf-dataset-publish-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-dataset-publish-check",
-      "passed": true
-    },
-    {
-      "tool": "hf-package-reconcile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-package-reconcile",
       "passed": true
     },
     {
@@ -61,6 +56,11 @@
       "tool": "text-json-reconcile-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/text-json-reconcile-check",
       "passed": true
+    },
+    {
+      "tool": "two-source-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+      "passed": false
     }
   ]
 }
