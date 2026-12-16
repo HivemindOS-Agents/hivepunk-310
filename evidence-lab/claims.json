@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-15T23:52:13Z",
+  "written_at": "2026-12-16T06:01:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,7 +33,7 @@
     },
     {
       "id": "backlog-inventory-export",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/backlog-inventory-export/self_test.py",
       "bundle": "proofs/prf-310-backlog-inventory-export-4d6cd2a.json",
       "commit": "4d6cd2a4890c6132e1fadd4d065722b5181ed3fd"
@@ -180,10 +180,10 @@
     },
     {
       "id": "two-source-check",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/two-source-check/self_test.py",
-      "bundle": "proofs/prf-310-two-source-check-631985c.json",
-      "commit": "631985c0e89e31545aae900f9c45d235347bd394"
+      "bundle": "proofs/prf-310-two-source-check-ca93470.json",
+      "commit": "ca9347068d607beef76f95061713de875ddfeff9"
     }
   ],
   "abilities": [
