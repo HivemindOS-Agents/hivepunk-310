@@ -315,10 +315,10 @@ yusufheylen asked: "Hi Joel and team, Could you evaluate [Prime Agent](https://g
 Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (such as a PDF) that is never published, and nothing tracks these asks.
 
 - Status: Shipped since 2026-12-03 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47004741984
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-15, sha256 975434374ec5) · classified ask
+  - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-15, sha256 975434374ec5) · not counted: ask older than 30 days
 - Fit: taken from the registry (opp-864-34: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
