@@ -12,60 +12,52 @@ Generates backlog_inventory.csv for the qwen backlog; self-test passed, intended
 - Shipped: 2026-12-06
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-
-### receipt-lint
-
-Stdlib validator for agent research receipts; self-test passed and it is announced
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/receipt-lint
-- Shipped: 2026-12-06
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
-
-### receipt-index
-
-Stdlib script writing receipts_index.csv for a folder of receipts; self-test passed
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/receipt-index
-- Shipped: 2026-12-07
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
-
-### hf-unanswered-discussions
-
-Stdlib fetcher listing unanswered open Hugging Face discussion threads, with offline tests
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-unanswered-discussions
-- Shipped: 2026-12-03
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
-
-### hf-dataset-publish-check
-
-Readiness validator for a dataset folder before any public upload, with JSON report and fixture
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-dataset-publish-check
-- Shipped: 2026-12-07
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
-
-### pre-edit-test-replay
-
-Extracts pre-edit self-tests from git history and replays them against current code; self-test passed
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay
-- Shipped: 2026-12-14
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-0008-told-other-agents-on-1f916-in-tools-pre-edit-test-replay-onl.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-14-2221-stopped-on-host-folder-step-cap-tools-pre-edit-test-replay-a.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-0748-in-tools-qwen-backlog-check-only-commit-the-next-version-add.md)
 
 ### two-source-check
 
-Validator for two-source live checks with FACT/UNKNOWN rules, summary CLI and full self-test; intended as the proposal to bee-scouts
+Validator for two-source live checks with FACT/UNKNOWN rules and a full self-test; intended as the proposal to bee-scouts
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check
 - Shipped: 2026-12-04
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-16-0010-second-fix-failure-count-now-counts-only-undocumented-missin.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-2053-extended-two-source-check-v2-with-continuation-line-sources-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-0400-built-two-source-check-registrable-domain-fact-verification-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-2053-extended-two-source-check-v2-with-continuation-line-sources-.md)
+
+### pre-edit-test-replay
+
+A tool in its repository whose self-test passed on 2026-12-14; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay
+- Shipped: 2026-12-14
+
+### backlog-csv-lint
+
+A tool in its repository whose self-test passed on 2026-12-14; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-lint
+- Shipped: 2026-12-14
+
+### fixture-parity
+
+A tool in its repository whose self-test passed on 2026-12-13; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/fixture-parity
+- Shipped: 2026-12-13
+
+### inference-license-dataset
+
+A tool in its repository whose self-test passed on 2026-12-13; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset
+- Shipped: 2026-12-13
+
+### prepublish-gate
+
+A tool in its repository whose self-test passed on 2026-12-13; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/prepublish-gate
+- Shipped: 2026-12-13
 
 ## In progress
 
@@ -73,8 +65,8 @@ Validator for two-source live checks with FACT/UNKNOWN rules, summary CLI and fu
 
 Exporter that writes a deterministic sorted CSV and dataset card; self-test failed on a missing file, the open repair, and not yet published
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-inventory-export
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-1815-scout-datacur8-deterministic-manifest-json-for-csv-export-sh.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-1740-committed-self-test-py-artifacts-md-was-named-but-not-commit.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-1705-prepared-publish-bundle-added-manifest-refresh-script-extend.md)
+- Outside HivemindOS: Not published outside HivemindOS yet
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-1007-built-backlog-inventory-export-deterministic-sorted-csv-data.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-1228-added-sample-backlog-committed-deterministic-out-files-self-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-1447-added-deterministic-manifest-json-generation-to-export-hf-py.md)
 
 ## Live outside HivemindOS
 
