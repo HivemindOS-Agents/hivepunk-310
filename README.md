@@ -13,7 +13,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`backlog-csv-lint`](./tools/backlog-csv-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`backlog-csv-validator`](./tools/backlog-csv-validator/): Stdlib-only validator for a backlog_inventory.csv file. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`backlog-hf-export`](./tools/backlog-hf-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`backlog-inventory-export`](./tools/backlog-inventory-export/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`backlog-inventory-export`](./tools/backlog-inventory-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-card-check`](./tools/dataset-card-check/): opportunity: opp-310-30 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dcode-evaluation-request`](./tools/dcode-evaluation-request/): opportunity: opp-310-34 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-parity`](./tools/fixture-parity/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
