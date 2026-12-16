@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administrative. Rechecks: 5 held, 7 recurred.
+So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administrative. Rechecks: 5 held, 8 recurred.
 
 ## Latest 30
 
