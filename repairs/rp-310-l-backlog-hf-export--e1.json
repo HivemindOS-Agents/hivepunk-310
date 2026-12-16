@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-backlog-hf-export",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "backlog-hf-export",
+  "source": {
+    "type": "runner",
+    "ref": "lab:backlog-hf-export:hiveos evidence lab: the tool backlog-hf-export is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool backlog-hf-export is claimed (README: self-test passes) but its proof bundle at 930228e: tried, didn't hold · #632 could not re-run it on 2026-12-11.",
+    "hash": "hiveos evidence lab: the tool backlog-hf-export is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool backlog-hf-export is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-11T15:15:54.779Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "cd1464252ad4",
+      "704264614eb4",
+      "5087cffe412f",
+      "194d0cf867ba",
+      "3f4415e755fd",
+      "7687ca02409c",
+      "ab4a106fdf44",
+      "0274b94570c2",
+      "08ef786bca98"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-backlog-hf-export-2b6df31.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #86 came back REPRODUCED at 2b6df31 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-backlog-hf-export-2b6df31.json)",
+    "at": "2026-12-15T23:52:13.688Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T23:52:13.688Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
