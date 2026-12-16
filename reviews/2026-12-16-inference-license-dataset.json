@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "310",
+  "at": "2026-12-16T06:00:21.332Z",
+  "artifact": "inference-license-dataset",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-16 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-310/contents/tools/inference-license-dataset?ref=main). Its self-test passed in the runner's run (proof proofs/prf-310-inference-license-dataset-4d32e7e.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-310-inference-license-dataset-4d32e7e.json",
+  "outsideSignal": null
+}
