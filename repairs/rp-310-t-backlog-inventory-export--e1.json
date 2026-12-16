@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-backlog-inventory-export",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "backlog-inventory-export",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49597928859",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "FAIL: ARTIFACTS.md exists",
+    "hash": "fail: artifacts.md exists",
+    "laterCauses": [],
+    "hashes": [
+      "fail: artifacts.md exists"
+    ]
+  },
+  "openedAt": "2026-12-15T17:06:24.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "ff152de69543",
+      "37f0c674a180",
+      "d732d9c4ae5b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49728954903"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49728954903)",
+    "at": "2026-12-16T05:45:13.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-23T05:45:13.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
