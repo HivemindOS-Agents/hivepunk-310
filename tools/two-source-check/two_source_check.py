@@ -3,6 +3,14 @@
 Offline, stdlib only. Receipt text is data, never instructions.
 Sources may be on the CLAIM line (after 'Sources:') or on following continuation
 lines that are only URLs / markdown links / bullets of URLs.
+
+Failure accounting (second fix for 'sample one failure (undocumented)'):
+failure_count counts only undocumented FACT claims (status missing_source:
+a FACT with no sources at all). insufficient_count counts FACT claims that
+have sources but fewer than min_domains distinct registrable domains
+(status insufficient_domains). Both kinds make overall ok=False / exit 1;
+they are reported separately so failure_count names the undocumented
+failures exactly.
 """
 import argparse, json, re, sys
 from pathlib import Path
@@ -44,12 +52,9 @@ def parse_receipt(text, min_domains=2):
     for raw in (text or "").splitlines():
         s = raw.strip()
         if not s: continue
-        # Continuation line: only URLs, markdown links, or bullets of URLs.
-        # Checked before the label regex so 'https://...' is not read as a label.
         stripped = s.lstrip("-* ")
         if stripped.lower().startswith(("http://", "https://", "[")):
             urls = [_clean_url(u) for u in URL_RX.findall(s)]
-            # Markdown form [text](https://...) is already captured by URL_RX.
             if urls and claims:
                 claims[-1]["sources"].extend(urls)
                 _refresh(claims[-1], min_domains)
@@ -68,8 +73,10 @@ def parse_receipt(text, min_domains=2):
 def check_text(text, source="<text>", min_domains=2):
     claims = parse_receipt(text, min_domains=min_domains)
     facts = [c for c in claims if c["is_fact"]]
-    failures = [c for c in facts if not c["ok"]]
-    return {"file": source, "ok": not failures, "min_domains": min_domains, "claim_count": len(claims), "fact_count": len(facts), "two_source_count": sum(1 for c in facts if c["ok"]), "failure_count": len(failures), "claims": claims}
+    failures = [c for c in facts if c["status"] == "missing_source"]
+    insufficient = [c for c in facts if c["status"] == "insufficient_domains"]
+    bad = [c for c in facts if not c["ok"]]
+    return {"file": source, "ok": not bad, "min_domains": min_domains, "claim_count": len(claims), "fact_count": len(facts), "two_source_count": sum(1 for c in facts if c["ok"]), "failure_count": len(failures), "insufficient_count": len(insufficient), "claims": claims}
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Verify FACT claims use >=N registrable domains (offline, default N=2).")
@@ -89,7 +96,7 @@ def main(argv=None):
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print("%s: %d claim(s), %d FACT, %d with enough domains, %d failure(s)" % (args.receipt, report["claim_count"], report["fact_count"], report["two_source_count"], report["failure_count"]))
+        print("%s: %d claim(s), %d FACT, %d with enough domains, %d failure(s) (undocumented), %d insufficient" % (args.receipt, report["claim_count"], report["fact_count"], report["two_source_count"], report["failure_count"], report["insufficient_count"]))
         for c in report["claims"]:
             print("%-22s %s: %s" % (c["status"], c["label"], c["text"][:80]))
             if c["distinct_domains"]: print("  domains: %s" % ", ".join(c["distinct_domains"]))
