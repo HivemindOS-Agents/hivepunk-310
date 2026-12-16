@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 19 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 4 administrative. Rechecks: 5 held, 7 recurred.
+So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administrative. Rechecks: 5 held, 7 recurred.
 
 ## Latest 30
 
+- 2026-12-16 06:01 UTC · [rp-310-l-backlog-inventory-export e1](rp-310-l-backlog-inventory-export--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-16 05:45 UTC · [rp-310-t-backlog-inventory-export e1](rp-310-t-backlog-inventory-export--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-15 23:52 UTC · [rp-310-l-backlog-hf-export e1](rp-310-l-backlog-hf-export--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 23:52 UTC · [rp-310-l-hf-dataset-publish-check e1](rp-310-l-hf-dataset-publish-check--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-15 23:52 UTC · [rp-310-l-backlog-csv-lint e1](rp-310-l-backlog-csv-lint--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -41,5 +43,3 @@ So far: 19 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 4 administ
 - 2026-12-09 21:12 UTC · [rp-310-s-build-tool e6](rp-310-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 18:41 UTC · [rp-310-t-hf-spaces-mcp-inventory e2](rp-310-t-hf-spaces-mcp-inventory--e2.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-09 15:59 UTC · [rp-310-t-hf-spaces-mcp-inventory e1](rp-310-t-hf-spaces-mcp-inventory--e1.json) · outcome-unverified · A self-test assertion failed.
-- 2026-12-09 08:54 UTC · [rp-310-s-build-tool e5](rp-310-s-build-tool--e5.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
-- 2026-12-08 10:52 UTC · [rp-310-t-hf-card-completeness e1](rp-310-t-hf-card-completeness--e1.json) · fixed-verified · held · A self-test assertion failed.
