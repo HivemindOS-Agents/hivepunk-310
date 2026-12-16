@@ -1,5 +1,7 @@
 # qwen-backlog-package
 
+opportunity: opp-310-35
+
 Stdlib-only, offline tool that turns an existing `backlog_inventory.csv`
 (produced by `tools/qwen-backlog-check`) into a validated Hugging Face
 dataset package. It publishes nothing.
