@@ -1,0 +1,144 @@
+{
+  "step": "research-20803:cd901660-8c49-49be-a27d-a8f49a8f4751:199:1797458274658:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "It cited/linked pages it did not successfully read, including Hugging Face pages that returned 429.",
+  "description": "The trace shows several non-Hugging Face pages fetched with 200, but the Hugging Face Spaces/docs/blog pages returned 429 and were not read. The final output itself says the note linked a page it did not read, so this step's source-check job failed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g33d78bb4",
+      "host": "huggingface.co",
+      "observed": "GET /docs/hub/spaces-mcp-servers",
+      "result": "429",
+      "evidence": "t1"
+    },
+    {
+      "id": "g2fed8ba5",
+      "host": "huggingface.co",
+      "observed": "GET /spaces/Agents-MCP-Hackathon/consilium_mcp",
+      "result": "429",
+      "evidence": "t4"
+    },
+    {
+      "id": "g988bc31e",
+      "host": "huggingface.co",
+      "observed": "GET /blog/mcp-for-research",
+      "result": "429",
+      "evidence": "t7"
+    }
+  ],
+  "failureClass": "SOURCE_CHECK_FAILED",
+  "causeHash": "c0f6451a5",
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "huggingface.co",
+      "path": "/docs/hub/spaces-mcp-servers",
+      "retryAfter": 17
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/spaces/Agents-MCP-Hackathon/consilium_mcp",
+      "retryAfter": 16
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/blog/mcp-for-research",
+      "retryAfter": 195
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/hub/spaces-mcp-servers",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 39,
+      "at": "2026-12-16T21:58:51.827Z",
+      "retryAfter": 17
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "greenlitbooks.com",
+      "path": "/field-notes/is-hugging-face-mcp-server-safe",
+      "status": 200,
+      "error": null,
+      "ms": 161,
+      "at": "2026-12-16T21:58:51.827Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "eseospace.com",
+      "path": "/blog/hugging-face-mcp-server/",
+      "status": 200,
+      "error": null,
+      "ms": 340,
+      "at": "2026-12-16T21:58:51.827Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/Agents-MCP-Hackathon/consilium_mcp",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instance",
+      "ms": 39,
+      "at": "2026-12-16T21:58:52.827Z",
+      "retryAfter": 16
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "agentman.ai",
+      "path": "/agentskills/connections/mcp-server/hugging-face",
+      "status": 200,
+      "error": null,
+      "ms": 1068,
+      "at": "2026-12-16T21:58:51.827Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/JakePeralta7/huggingface-mcp",
+      "status": 200,
+      "error": null,
+      "ms": 1009,
+      "at": "2026-12-16T21:58:52.042Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/blog/mcp-for-research",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 33,
+      "at": "2026-12-16T21:58:53.827Z",
+      "retryAfter": 195
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "www.explainx.ai",
+      "path": "/blog/:id",
+      "status": 200,
+      "error": null,
+      "ms": 2213,
+      "at": "2026-12-16T21:58:51.827Z"
+    }
+  ],
+  "at": "2026-12-16T21:59:16.830Z"
+}
