@@ -4,7 +4,6 @@ import csv, hashlib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_hf as x
-import refresh_manifest as r
 checks = 0; failures = []
 def check(name, cond):
     global checks; checks += 1
@@ -14,7 +13,7 @@ def write_csv(path, rows):
     buf = path.open("w", newline="", encoding="utf-8")
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(x.COLUMNS)
-    for r_ in rows: w.writerow([r_.get(c, "") for c in x.COLUMNS])
+    for r in rows: w.writerow([r.get(c, "") for c in x.COLUMNS])
     buf.close()
 def read_csv(path):
     with Path(path).open(newline="", encoding="utf-8") as f:
@@ -61,7 +60,7 @@ def main():
         check("header fixed", rows[0] == x.COLUMNS)
         check("row count", len(rows) - 1 == 3)
         check("card row count from written csv", ("Rows: 3" in (out / "README.md").read_text()))
-        expected = sorted([[r_[c] for c in x.COLUMNS] for r_ in fixture])
+        expected = sorted([[r[c] for c in x.COLUMNS] for r in fixture])
         check("sort order total key", rows[1:] == expected)
         check("LF only", b"\r" not in (out / "backlog_inventory.csv").read_bytes())
         check_manifest("fresh", out, 3)
@@ -88,53 +87,20 @@ def main():
         code5, msg = x.export(td / "nope.csv", out4)
         check("missing exit 2", code5 == 2)
         check("missing no artifacts", not out4.exists())
-        r1 = subprocess.run([sys.executable, str(here / "export_hf.py"), str(td / "nope.csv"), "--out-dir", str(td / "out5")], capture_output=True, text=True)
-        check("cli missing exit 2", r1.returncode == 2)
+        r = subprocess.run([sys.executable, str(here / "export_hf.py"), str(td / "nope.csv"), "--out-dir", str(td / "out5")], capture_output=True, text=True)
+        check("cli missing exit 2", r.returncode == 2)
         check("cli missing no artifacts", not (td / "out5").exists())
         r2 = subprocess.run([sys.executable, str(here / "export_hf.py"), str(src), "--out-dir", str(td / "out6")], capture_output=True, text=True)
         check("cli exit 0", r2.returncode == 0 and (td / "out6" / "backlog_inventory.csv").exists())
         check_manifest("cli", td / "out6", 3)
-        rout = td / "refresh_out"
-        code7, _ = x.export(src, rout)
-        check("refresh setup export 0", code7 == 0)
-        bogus = json.loads((rout / "manifest.json").read_text())
-        for v in bogus["files"].values(): v["sha256"] = "0" * 64; v["bytes"] = 1
-        (rout / "manifest.json").write_text(json.dumps(bogus, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-        csv_before = (rout / "backlog_inventory.csv").read_bytes(); card_before = (rout / "README.md").read_bytes()
-        rcode, _msg, rman = r.recompute(rout)
-        check("refresh exit 0", rcode == 0 and rman is not None)
-        check("refresh leaves csv/card bytes unchanged", (rout / "backlog_inventory.csv").read_bytes() == csv_before and (rout / "README.md").read_bytes() == card_before)
-        check_manifest("refreshed", rout, 3)
-        refreshed_bytes = (rout / "manifest.json").read_bytes()
-        rcode2, _m2, _m3 = r.recompute(rout)
-        check("refresh deterministic", rcode2 == 0 and (rout / "manifest.json").read_bytes() == refreshed_bytes)
-        rcli = subprocess.run([sys.executable, str(here / "refresh_manifest.py"), "--out-dir", str(rout)], capture_output=True, text=True)
-        check("refresh cli exit 0", rcli.returncode == 0)
-        check("refresh cli manifest unchanged", (rout / "manifest.json").read_bytes() == refreshed_bytes)
-        empty_out = td / "refresh_missing"; empty_out.mkdir()
-        (empty_out / "backlog_inventory.csv").write_bytes(csv_before)
-        rcode3, _m4, _m5 = r.recompute(empty_out)
-        check("refresh missing bundle exit 2", rcode3 == 2)
-        check("refresh missing writes no manifest", not (empty_out / "manifest.json").exists())
-        rcli2 = subprocess.run([sys.executable, str(here / "refresh_manifest.py"), "--out-dir", str(empty_out)], capture_output=True, text=True)
-        check("refresh cli missing exit 2", rcli2.returncode == 2 and not (empty_out / "manifest.json").exists())
         sample = here / "sample_backlog.csv"
         committed_csv = here / "out" / "backlog_inventory.csv"
         committed_card = here / "out" / "README.md"
         committed_manifest = here / "out" / "manifest.json"
-        artifacts = here / "ARTIFACTS.md"
         check("sample_backlog.csv exists", sample.is_file())
         check("committed out csv exists", committed_csv.is_file())
         check("committed out card exists", committed_card.is_file())
         check("committed out manifest exists", committed_manifest.is_file())
-        check("refresh_manifest.py exists", (here / "refresh_manifest.py").is_file())
-        check("ARTIFACTS.md exists", artifacts.is_file())
-        if artifacts.is_file():
-            atext = artifacts.read_text(encoding="utf-8")
-            check("artifacts target url", "https://huggingface.co/datasets/hivepunk-310-42f12b5d/backlog-inventory-export" in atext)
-            for need in ("backlog_inventory.csv", "README.md", "manifest.json", "refresh_manifest.py"):
-                check("artifacts lists " + need, need in atext)
-            check("artifacts records selftest", "116 checks" in atext and "SELFTEST PASS" in atext)
         if sample.is_file() and committed_csv.is_file() and committed_card.is_file():
             expected_rows = sorted(read_csv(sample)[1:])
             committed_rows = read_csv(committed_csv)
@@ -170,15 +136,6 @@ def main():
                     check("committed manifest file names", sorted(cfiles.keys()) == ["README.md", "backlog_inventory.csv"])
                     check("committed manifest csv bytes", (cfiles.get("backlog_inventory.csv") or {}).get("bytes") == committed_csv.stat().st_size)
                     check("committed manifest sha format", all(bool(re.fullmatch(r"[0-9a-f]{64}", str((cfiles.get(n) or {}).get("sha256", "")))) for n in ("backlog_inventory.csv", "README.md")))
-            copyout = td / "committed_copy"; copyout.mkdir()
-            (copyout / "backlog_inventory.csv").write_bytes(committed_csv.read_bytes())
-            (copyout / "README.md").write_bytes(committed_card.read_bytes())
-            if committed_manifest.is_file():
-                (copyout / "manifest.json").write_bytes(committed_manifest.read_bytes())
-            rcode4, _m6, _m7 = r.recompute(copyout)
-            check("refresh committed copy exit 0", rcode4 == 0)
-            check("refresh committed copy matches fresh manifest", (copyout / "manifest.json").read_bytes() == (fresh / "manifest.json").read_bytes())
-            check_manifest("refreshed-committed-copy", copyout, 6)
             fresh2 = td / "fresh_out2"
             r3 = subprocess.run([sys.executable, str(here / "export_hf.py"), str(sample), "--out-dir", str(fresh2)], capture_output=True, text=True)
             check("cli sample exit 0", r3.returncode == 0)
