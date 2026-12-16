@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-15T00:07:42.118Z",
+  "at": "2026-12-16T00:09:35.615Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,14 +51,24 @@
       "firstSeen": "2026-12-10T00:10:45.209Z"
     },
     {
-      "id": "wd-310-D2-undelivered:qwen-backlog-check",
+      "id": "wd-310-D2-undelivered:two-source-check",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
-      "subject": "qwen-backlog-check",
-      "detail": "Its repair of qwen-backlog-check has 2 failed attempts, 0 of them after it was delivered.",
+      "subject": "two-source-check",
+      "detail": "Its repair of two-source-check has 2 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
-      "firstSeen": "2026-12-12T00:01:32.191Z"
+      "firstSeen": "2026-12-16T00:09:35.615Z"
+    },
+    {
+      "id": "wd-310-D2-undelivered:research",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "research",
+      "detail": "Its repair of research has 3 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-16T00:09:35.615Z"
     },
     {
       "id": "wd-310-D14-repo",
@@ -85,30 +95,6 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
-      "id": "wd-310-D22-tools/fixture-parity/input.txt",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/fixture-parity/input.txt",
-      "detail": "A step said it built tools/fixture-parity/input.txt; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-13T19:20Z"
-      ],
-      "firstSeen": "2026-12-14T00:10:03.441Z"
-    },
-    {
-      "id": "wd-310-D22-tools/fixture-parity/cli.txt",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/fixture-parity/cli.txt",
-      "detail": "A step said it built tools/fixture-parity/cli.txt; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-13T19:52Z"
-      ],
-      "firstSeen": "2026-12-14T00:10:03.441Z"
-    },
-    {
       "id": "wd-310-D22-tools/demo/impl.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -121,23 +107,66 @@
       "firstSeen": "2026-12-15T00:07:42.118Z"
     },
     {
+      "id": "wd-310-D22-tools/qwen-backlog-check/export_hf.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/qwen-backlog-check/export_hf.py",
+      "detail": "A step said it built tools/qwen-backlog-check/export_hf.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-15T10:07Z"
+      ],
+      "firstSeen": "2026-12-16T00:09:35.615Z"
+    },
+    {
+      "id": "wd-310-D22-tools/backlog-inventory-export/manifest.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/backlog-inventory-export/manifest.json",
+      "detail": "A step said it built tools/backlog-inventory-export/manifest.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-15T14:47Z"
+      ],
+      "firstSeen": "2026-12-16T00:09:35.615Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "21 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run replay\".",
+      "detail": "19 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: confirm host self-test pass for two-source-check; the backlog-inventory-export publish remains…",
       "evidence": [
-        "step 2026-12-14T22:21Z",
-        "step 2026-12-14T20:00Z",
-        "step 2026-12-14T19:26Z",
-        "step 2026-12-14T16:14Z"
+        "step 2026-12-15T20:53Z",
+        "step 2026-12-15T17:40Z",
+        "step 2026-12-15T17:05Z",
+        "step 2026-12-15T14:47Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "8 found",
-  "requests": 23,
-  "elapsedMs": 3113
+  "notSeenAgain": [
+    {
+      "id": "wd-310-D2-undelivered:qwen-backlog-check",
+      "check": "D2",
+      "subject": "qwen-backlog-check",
+      "firstSeen": "2026-12-12T00:01:32.191Z"
+    },
+    {
+      "id": "wd-310-D22-tools/fixture-parity/input.txt",
+      "check": "D22",
+      "subject": "tools/fixture-parity/input.txt",
+      "firstSeen": "2026-12-14T00:10:03.441Z"
+    },
+    {
+      "id": "wd-310-D22-tools/fixture-parity/cli.txt",
+      "check": "D22",
+      "subject": "tools/fixture-parity/cli.txt",
+      "firstSeen": "2026-12-14T00:10:03.441Z"
+    }
+  ],
+  "said": "9 found",
+  "requests": 25,
+  "elapsedMs": 4619
 }
