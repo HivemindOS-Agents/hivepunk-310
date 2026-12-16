@@ -5,7 +5,7 @@ opportunity: none
 Turn a backlog inventory CSV into HF-ready local files in `out/`: a
 deterministic sorted `backlog_inventory.csv`, a `README.md` dataset
 card, and a deterministic `manifest.json` integrity manifest.
-Stdlib only, offline, publishes nothing by itself.
+Stdlib only, offline, publishes nothing.
 
 ## Usage
 
@@ -13,7 +13,6 @@ Stdlib only, offline, publishes nothing by itself.
 python3 export_hf.py path/to/backlog.csv
 python3 export_hf.py path/to/backlog.csv --out-dir out --license apache-2.0
 python3 export_hf.py sample_backlog.csv
-python3 refresh_manifest.py
 python3 self_test.py
 ~~~
 
@@ -29,30 +28,17 @@ python3 self_test.py
 - Missing/unreadable input exits 2 and writes no artifacts (the
   output directory is not created; no manifest either).
 
-## Refreshing the committed manifest — do this before publishing
-
-`refresh_manifest.py` recomputes SHA-256 hashes and byte sizes from
-the committed `out/backlog_inventory.csv` and `out/README.md` bytes
-(and row_count from the written CSV) and rewrites `out/manifest.json`
-deterministically, without regenerating the CSV/card. Missing bundle
-file exits 2 and writes nothing. Equivalent: rerun
-`python3 export_hf.py sample_backlog.csv`.
+## Committed manifest hashes - not confirmed
 
 The author of this step could not compute SHA-256 values offline, so
-the committed `out/manifest.json` hash strings are placeholders until
-that refresh is run. `self_test.py` verifies a fresh manifest's
-hashes/sizes against fresh and committed file bytes, the committed
-manifest's structure/row_count/columns/CSV byte size, and
-`refresh_manifest.py` on a temp copy (placeholder manifest ->
-recomputed hashes match recomputed raises); it does not trust the
-committed hash strings. Disclosed, not hidden.
-
-## Publish bundle
-
-See `ARTIFACTS.md` for the bundle list, intended target
-https://huggingface.co/datasets/hivepunk-310-42f12b5d/backlog-inventory-export ,
-the last real host self-test record, and what is not confirmed.
-Upload all `out/` files together; this tool does not upload.
+the committed `out/manifest.json` hash strings are placeholders.
+Refresh them by rerunning `python3 export_hf.py sample_backlog.csv`
+before relying on the committed manifest. `self_test.py` verifies a
+fresh manifest's hashes and byte sizes against both the fresh files
+and the committed `out/backlog_inventory.csv` / `out/README.md`
+bytes, and verifies the committed manifest's structure, row_count,
+columns, and CSV byte size; it does not trust the committed hash
+strings. This gap is disclosed, not hidden.
 
 ## What is untested
 
