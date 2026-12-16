@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-hf-dataset-publish-check",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "hf-dataset-publish-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:hf-dataset-publish-check:hiveos evidence lab: the tool hf-dataset-publish-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it o",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool hf-dataset-publish-check is claimed (README: self-test passes) but its proof bundle at 05db7ee: tried, didn't hold · #547 could not re-run it on 2026-12-12.",
+    "hash": "hiveos evidence lab: the tool hf-dataset-publish-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it o",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool hf-dataset-publish-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it o"
+    ]
+  },
+  "openedAt": "2026-12-12T22:06:57.828Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-hf-dataset-publish-check-05db7ee.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #1071 came back REPRODUCED at 05db7ee (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-hf-dataset-publish-check-05db7ee.json)",
+    "at": "2026-12-15T23:52:13.688Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T23:52:13.688Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
