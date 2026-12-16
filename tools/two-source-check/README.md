@@ -23,9 +23,28 @@ python3 self_test.py
   mistaken for a claim label.
 - Domains are registrable domains (multi-part suffixes such as
   `co.uk` are handled; `www.` and subdomains collapse).
-- `sample_receipt.txt` intentionally still fails: Protocol Y has two
-  domains, Library X only one registrable domain, one FACT claim has
-  no sources, and the NOTE is not a fact claim.
+- Failure accounting: `failure_count` counts undocumented FACT
+  claims only (status `missing_source`: a FACT with no sources).
+  `insufficient_count` separately counts FACT claims with sources
+  but too few distinct registrable domains (status
+  `insufficient_domains`). Either kind makes the overall result
+  FAIL / exit 1.
+
+## The sample failure (documented)
+
+`sample_receipt.txt` intentionally fails with exactly one counted
+failure:
+
+- The one failure (`failure_count == 1`, status `missing_source`):
+  `CLAIM FACT: Undocumented assertion with no citations |` — a FACT
+  claim with no sources at all. This is the undocumented failure the
+  self-test check `sample one failure (undocumented)` expects.
+- Separately, Library X (`example.com` + `docs.example.com`) is one
+  registrable domain, so it is `insufficient_domains`
+  (`insufficient_count == 1`); it also makes the overall result FAIL
+  but is not counted in `failure_count`.
+- Protocol Y has two registrable domains and passes, so
+  `two_source_count == 1`. The NOTE is `not_fact`.
 
 ## What is untested
 
