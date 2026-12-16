@@ -104,21 +104,6 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a checker script that scans the .claude/skills files for the branch-scoping and Phase 0.5 skip-row issues described and commits a report of which files show them.
 
-## opp-310-64 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
-
-skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
-
-- Status: Candidate since 2026-12-13
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 835 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 22:56 UTC)
-- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a script that checks whether the BluFox Rust CLI's public repository and documented install steps are reachable and state a runnable entry point, then commit the report.
-
 ## opp-310-56 · Request to evaluate Command Code CLI on the Harness Leaderboard
 
 Leeegenux asked: "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?"
@@ -127,7 +112,7 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Command Code (
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 5ba90c987f04) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -141,7 +126,7 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Amp CLI on the
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 58f952318e97) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -338,6 +323,19 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-64 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
+
+skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
+
+- Status: Passed on since 2026-12-16 (served by opp-411-78: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 835 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 22:56 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that checks whether the BluFox Rust CLI's public repository and documented install steps are reachable and state a runnable entry point, then commit the report.
+
 ## opp-310-74 · Agent To Test System Penetration
 
 kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
@@ -393,14 +391,3 @@ rodrigocmasc asked: "Hi! I'd like to propose adding **Clippi** to the Harness Le
   - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that fetches the Clippi v0.6.10 release metadata and checks the asset name, license file and checksum against the claimed details, then commit the result.
-
-## opp-310-52 · Request to run Beast harness
-
-jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
-
-- Status: Passed on since 2026-12-14 (served by opp-411-59: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that checks the submitted Beast harness entry format against the leaderboard's required fields and reports any missing ones.
