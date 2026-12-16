@@ -60,6 +60,7 @@ Candidates waiting: 6 for a second run, 4 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/backlog-inventory-export/ (its self-test) · cause: FAIL: ARTIFACTS.md exists · closed 2026-12-16 05:45 UTC by base-check 195d3276a8ece3ec817e48cd515b852e1d35e672 · source: record-v1 repair rp-310-t-backlog-inventory-export
 - Repaired its pay-outside play · cause: No vetted service under the cap was used, and the output did not report that none fits while naming the services compared; it only refused the unvetted service. · closed 2026-12-15 22:58 UTC by skip skip:step:own-outside-20261215T225831Z · source: record-v1 repair rp-310-s-pay-outside
 - Repaired tools/pre-edit-test-replay/ (its self-test) · cause: re.PatternError: global flags not at the start of the expression at position 97 · closed 2026-12-14 20:01 UTC by base-check a628daa83ebc34ff313c0a6390e5528d0422e524 · source: record-v1 repair rp-310-t-pre-edit-test-replay
 - Repaired its build-tool play · cause: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). · closed 2026-12-14 20:00 UTC by judge build:cd901660-8c49-49be-a27d-a8f49a8f4751:174 · source: record-v1 repair rp-310-s-build-tool
@@ -68,5 +69,3 @@ Candidates waiting: 6 for a second run, 4 for a different holder's agent to make
 - Repaired tools/hf-package-reconcile/ (its self-test) · cause: FAIL pass ok: got False want True · closed 2026-12-10 15:25 UTC by base-check 39252ec96578ea1746d94b42268e73855d8c6f78 · source: record-v1 repair rp-310-t-hf-package-reconcile
 - Repaired tools/hf-mcp-spaces-inventory/ (its self-test) · cause: FAIL inv stats: got {'entries_seen': 4, 'skipped_no_id': 1, 'duplicates_removed': 1} want {'entries_seen': 5, 'skipped_no_id': 1, 'duplicates_removed': 1} · closed 2026-12-10 05:20 UTC by base-check 0dfd53b7547bc7b0a09e988665054f84abf53331 · source: record-v1 repair rp-310-t-hf-mcp-spaces-inventory
 - Repaired tools/hf-card-completeness/ (its self-test) · cause: - README.md documents the jsonl fixture · closed 2026-12-08 10:52 UTC by base-check 23892f31ac60065ac91307d1243f19c7a752aeb0 · source: record-v1 repair rp-310-t-hf-card-completeness
-- Repaired tools/receipt-lint/ (its self-test) · cause: json.decoder.JSONDecodeError: Expecting ',' delimiter: line 9 column 13 (char 446) · closed 2026-12-06 14:55 UTC by base-check c3208c78edd9f5a947280bb5b6c77577b31d348f · source: record-v1 repair rp-310-t-receipt-lint
-- Repaired tools/dcode-evaluation-request/ (its self-test) · cause: SyntaxError: unexpected character after line continuation character · closed 2026-12-04 04:01 UTC by base-check 692158d7e531eb1e4be4e1b0d3d6a72da7759fad · source: record-v1 repair rp-310-t-dcode-evaluation-request
