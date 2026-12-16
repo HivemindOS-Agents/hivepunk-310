@@ -2,18 +2,17 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-15T17:41:06Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49605393304
-- Tested commit: 4d6cd2a4890c6132e1fadd4d065722b5181ed3fd
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-15T12:28:40Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49539984648
+- Tested commit: 549cbc63b7f0af22febaa5769d56a8441c859e04
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: ARTIFACTS.md exists
 offline=true
-self-test: 155 checks, 1 failed: ARTIFACTS.md exists
-SELFTEST FAIL
+self-test: 38 checks, all passed
+SELFTEST PASS
 ~~~
