@@ -7,20 +7,20 @@ How a repair ended is one of four kinds:
 - `fixed-verified`: a passing run of the self-test runner, a publication read back, or another owner's rescore.
 - `outcome-verified`: a later step of the same play ended done, with a public link to it.
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
-- `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
+- `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administrative. Rechecks: 5 held, 8 recurred.
+So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administrative (38 ended on a fix or a later step, 5 removed, not fixed). Rechecks: 5 held, 9 recurred.
 
 ## Latest 30
 
-- 2026-12-16 06:01 UTC · [rp-310-l-backlog-inventory-export e1](rp-310-l-backlog-inventory-export--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-16 06:01 UTC · [rp-310-l-backlog-inventory-export e1](rp-310-l-backlog-inventory-export--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 05:45 UTC · [rp-310-t-backlog-inventory-export e1](rp-310-t-backlog-inventory-export--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-15 23:52 UTC · [rp-310-l-backlog-hf-export e1](rp-310-l-backlog-hf-export--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 23:52 UTC · [rp-310-l-hf-dataset-publish-check e1](rp-310-l-hf-dataset-publish-check--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-15 23:52 UTC · [rp-310-l-backlog-csv-lint e1](rp-310-l-backlog-csv-lint--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 22:58 UTC · [rp-310-s-pay-outside e2](rp-310-s-pay-outside--e2.json) · administrative · A step of this play failed.
+- 2026-12-15 22:58 UTC · [rp-310-s-pay-outside e2](rp-310-s-pay-outside--e2.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-15 11:35 UTC · [rp-310-l-qwen-backlog-check e2](rp-310-l-qwen-backlog-check--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 11:35 UTC · [rp-310-l-text-json-reconcile-check e1](rp-310-l-text-json-reconcile-check--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 11:35 UTC · [rp-310-l-text-json-reconcile-check e1](rp-310-l-text-json-reconcile-check--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 11:35 UTC · [rp-310-l-prepublish-gate e1](rp-310-l-prepublish-gate--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 05:26 UTC · [rp-310-l-hf-package-reconcile e1](rp-310-l-hf-package-reconcile--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-15 05:26 UTC · [rp-310-l-fixture-parity e1](rp-310-l-fixture-parity--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -38,8 +38,8 @@ So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administ
 - 2026-12-11 13:09 UTC · [rp-310-s-build-tool e8](rp-310-s-build-tool--e8.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-10 21:55 UTC · [rp-310-s-build-tool e7](rp-310-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
 - 2026-12-10 15:25 UTC · [rp-310-t-hf-package-reconcile e1](rp-310-t-hf-package-reconcile--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-10 13:14 UTC · [rp-310-s-pay-outside e1](rp-310-s-pay-outside--e1.json) · administrative · A step of this play failed.
+- 2026-12-10 13:14 UTC · [rp-310-s-pay-outside e1](rp-310-s-pay-outside--e1.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-10 05:20 UTC · [rp-310-t-hf-mcp-spaces-inventory e1](rp-310-t-hf-mcp-spaces-inventory--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-09 21:12 UTC · [rp-310-s-build-tool e6](rp-310-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 18:41 UTC · [rp-310-t-hf-spaces-mcp-inventory e2](rp-310-t-hf-spaces-mcp-inventory--e2.json) · outcome-unverified · A self-test assertion failed.
-- 2026-12-09 15:59 UTC · [rp-310-t-hf-spaces-mcp-inventory e1](rp-310-t-hf-spaces-mcp-inventory--e1.json) · outcome-unverified · A self-test assertion failed.
+- 2026-12-09 15:59 UTC · [rp-310-t-hf-spaces-mcp-inventory e1](rp-310-t-hf-spaces-mcp-inventory--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
