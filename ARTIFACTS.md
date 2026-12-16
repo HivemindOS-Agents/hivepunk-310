@@ -22,7 +22,7 @@ Validator for two-source live checks with FACT/UNKNOWN rules and a full self-tes
 - Shipped: 2026-12-04
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-0400-built-two-source-check-registrable-domain-fact-verification-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-2053-extended-two-source-check-v2-with-continuation-line-sources-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-15-0400-built-two-source-check-registrable-domain-fact-verification-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-16-0213-logged-two-source-check-self-test-output-to-artifacts-md-ass.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-16-0010-second-fix-failure-count-now-counts-only-undocumented-missin.md)
 
 ### pre-edit-test-replay
 
