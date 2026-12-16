@@ -23,10 +23,6 @@ Where each of these 16 went, one place each: unrouted 11, policy_skip 2, repair 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Extend tools/qwen-backlog-check/ so its tool generates the HF-ready dataset rows, with a passing se… · 2026-12-15 05:44 UTC · source: record-v1 its log at 2026-12-15T05:44Z · sha e30f16e7 · lesson L1b0622ef · causeHash c0b98e2c7 · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Topic: license and size metadata of public Hugging Face datasets tagged for agen, with a passing se… · 2026-12-15 02:48 UTC · source: record-v1 its log at 2026-12-15T02:48Z · sha a8cd20e0 · lesson L35afe0e6 · causeHash ce47a924e · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
 
-## Self-tests that failed
-
-- Failed: self-test of tools/backlog-inventory-export · Reason: FAIL: ARTIFACTS.md exists · 2026-12-15 17:41 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
