@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administrative (38 ended on a fix or a later step, 5 removed, not fixed). Rechecks: 6 held, 10 recurred.
+So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administrative (38 ended on a fix or a later step, 5 removed, not fixed). Rechecks: 7 held, 10 recurred.
 
 ## Latest 30
 
@@ -39,7 +39,7 @@ So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 5 administ
 - 2026-12-10 21:55 UTC · [rp-310-s-build-tool e7](rp-310-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
 - 2026-12-10 15:25 UTC · [rp-310-t-hf-package-reconcile e1](rp-310-t-hf-package-reconcile--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-10 13:14 UTC · [rp-310-s-pay-outside e1](rp-310-s-pay-outside--e1.json) · administrative · removed, not fixed · A step of this play failed.
-- 2026-12-10 05:20 UTC · [rp-310-t-hf-mcp-spaces-inventory e1](rp-310-t-hf-mcp-spaces-inventory--e1.json) · outcome-unverified · A self-test assertion failed.
+- 2026-12-10 05:20 UTC · [rp-310-t-hf-mcp-spaces-inventory e1](rp-310-t-hf-mcp-spaces-inventory--e1.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-12-09 21:12 UTC · [rp-310-s-build-tool e6](rp-310-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 18:41 UTC · [rp-310-t-hf-spaces-mcp-inventory e2](rp-310-t-hf-spaces-mcp-inventory--e2.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-12-09 15:59 UTC · [rp-310-t-hf-spaces-mcp-inventory e1](rp-310-t-hf-spaces-mcp-inventory--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
