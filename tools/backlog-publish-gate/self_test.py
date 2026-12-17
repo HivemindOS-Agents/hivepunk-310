@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline self-test for backlog_publish_gate.py. Run alone in this folder."""
+"""Offline self-test for backlog_publish_gate.py v2. Run alone in this folder."""
 import csv, hashlib, json, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -47,6 +47,24 @@ with tempfile.TemporaryDirectory() as td:
     check("cli blocked exit 1", blocked_cli.returncode == 1 and "BLOCKED" in blocked_cli.stdout)
     miss_cli = subprocess.run([sys.executable, str(here/"backlog_publish_gate.py"), str(Path(td)/"nope")], capture_output=True, text=True)
     check("cli missing exit 2", miss_cli.returncode == 2)
+    # v2: --report writes report.json for READY and BLOCKED, none for missing input
+    report_ok = Path(td)/"out"/"report.json"
+    rc = subprocess.run([sys.executable, str(here/"backlog_publish_gate.py"), str(good), "--report", str(report_ok)], capture_output=True, text=True)
+    ok_report = report_ok.is_file()
+    check("report ready exit 0 and file", rc.returncode == 0 and ok_report)
+    if ok_report:
+        data = json.loads(report_ok.read_text(encoding="utf-8"))
+        check("report ready content", data["ready"] is True and data["verdict"] == "READY_TO_PUBLISH" and data["row_count"] == 2)
+    report_blocked = Path(td)/"report_blocked.json"
+    rb = subprocess.run([sys.executable, str(here/"backlog_publish_gate.py"), str(fail_ev), "--report", str(report_blocked)], capture_output=True, text=True)
+    bb = report_blocked.is_file()
+    check("report blocked exit 1 and file", rb.returncode == 1 and bb)
+    if bb:
+        data = json.loads(report_blocked.read_text(encoding="utf-8"))
+        check("report blocked content", data["ready"] is False and data["verdict"] == "BLOCKED" and len(data["reasons"]) > 0)
+    report_missing = Path(td)/"report_missing.json"
+    rm = subprocess.run([sys.executable, str(here/"backlog_publish_gate.py"), str(Path(td)/"nope"), "--report", str(report_missing)], capture_output=True, text=True)
+    check("missing input exit 2 no report", rm.returncode == 2 and not report_missing.exists() and "error:" in rm.stderr)
 print("offline=true")
 if failures:
     print("self-test: %d checks, %d failed: %s" % (checks, len(failures), ", ".join(failures))); print("SELFTEST FAIL"); sys.exit(1)
