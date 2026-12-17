@@ -7,6 +7,9 @@ MCP endpoint candidates, and classifies it as mcp_ready / mcp_candidate /
 no_mcp. Stdlib only; no network is used by default. Input is data only.
 UNTESTED until the host runner passes the unchanged self_test.py in this
 folder alone.
+
+v2 adds offline filtering/sorting: --status, --min-likes, --min-downloads,
+--limit and --sort name|likes|downloads.
 """
 import argparse, csv, json, re, sys
 from pathlib import Path
@@ -16,7 +19,7 @@ __all__ = ["parse_spaces", "inventory_spaces", "evaluate_space", "check_space",
            "discover_mcp_endpoint", "endpoint_candidates", "summarize_inventory",
            "summarize", "write_inventory", "load_inventory", "space_name",
            "space_subdomain", "hf_space_url", "normalize_space", "parse_text",
-           "parse_csv", "parse_json", "main"]
+           "parse_csv", "parse_json", "filter_inventory", "main"]
 
 SPACE_RX = re.compile(r"https?://([A-Za-z0-9_\-]+)\.hf\.space(?:/[^\s\])\"'<>]*)?", re.I)
 URL_RX = re.compile(r"https?://[^\s\])\"'<>]+")
@@ -46,7 +49,6 @@ def space_name(record):
         m = SPACE_RX.search(s)
         if m:
             sub = m.group(1)
-            # owner--name subdomain form
             if "--" in sub:
                 owner, name = sub.split("--", 1)
                 return "%s/%s" % (owner, name)
@@ -151,13 +153,10 @@ def normalize_space(record):
     has_mcp_field = any(k in record for k in ("mcp", "has_mcp", "mcp_ready", "mcp_endpoint", "mcp_url"))
     mcp_flag = _truthy(_first(record, "mcp", "has_mcp", "mcp_ready"))
     endpoint = discover_mcp_endpoint(record) if (explicit or name or mcp_flag) else ""
-    # If a URL was given but it is the space home page, endpoint is /mcp form.
     if explicit and "/mcp" not in explicit and "/sse" not in explicit:
         endpoint = endpoint_candidates(record)[0] if endpoint_candidates(record) else explicit
     stage = _runtime(record, "stage") or str(record.get("stage") or record.get("status") or "")
-    # status classification
     if "/mcp" in endpoint and (mcp_flag or explicit or has_mcp_field or _truthy(record.get("running")) or stage.lower() in ("running", "live", "ready", "") or sdk in ("gradio", "docker", "static", "streamlit")):
-        # Explicit MCP evidence, or a gradio-style space with canonical /mcp endpoint.
         if mcp_flag or (explicit and "/mcp" in explicit) or has_mcp_field:
             status = "mcp_ready"
         elif sdk in ("gradio", "docker", "static", "streamlit") or stage.lower() in ("running", "live", "ready"):
@@ -189,6 +188,25 @@ def evaluate_space(record):
 
 def check_space(record):
     return normalize_space(record)
+
+def filter_inventory(items, status=None, min_likes=None, min_downloads=None, sort=None, limit=None):
+    """v2: filter/sort/limit normalised items. Invalid sort/status is ignored by callers that validate earlier; here unknown values simply match nothing / preserve order."""
+    out = list(items)
+    if status:
+        out = [i for i in out if i.get("status") == status]
+    if min_likes is not None:
+        out = [i for i in out if _as_int(i.get("likes")) >= min_likes]
+    if min_downloads is not None:
+        out = [i for i in out if _as_int(i.get("downloads")) >= min_downloads]
+    if sort == "name":
+        out.sort(key=lambda i: str(i.get("name", "")).lower())
+    elif sort == "likes":
+        out.sort(key=lambda i: (-_as_int(i.get("likes")), str(i.get("name", "")).lower()))
+    elif sort == "downloads":
+        out.sort(key=lambda i: (-_as_int(i.get("downloads")), str(i.get("name", "")).lower()))
+    if limit is not None:
+        out = out[:limit]
+    return out
 
 def _records_from_data(data):
     if isinstance(data, list):
@@ -234,7 +252,6 @@ def parse_text(text):
             for u in urls:
                 if "huggingface.co/spaces/" in u:
                     records.append({"url": _clean(u)})
-    # de-duplicate by name, preserving order
     seen, out = set(), []
     for r in records:
         n = space_name(r)
@@ -334,17 +351,25 @@ def main(argv=None):
     ap.add_argument("--mcp-only", action="store_true")
     ap.add_argument("--check-mcp", action="store_true", help="classify MCP readiness offline (no network)")
     ap.add_argument("--sample", action="store_true", help="use a small built-in sample")
+    ap.add_argument("--status", default=None, choices=["mcp_ready", "mcp_candidate", "no_mcp"], help="v2: keep only this status")
+    ap.add_argument("--min-likes", type=int, default=None, help="v2: keep only spaces with at least N likes")
+    ap.add_argument("--min-downloads", type=int, default=None, help="v2: keep only spaces with at least N downloads")
+    ap.add_argument("--sort", default=None, choices=["name", "likes", "downloads"], help="v2: sort output (default: input order)")
+    ap.add_argument("--limit", type=int, default=None, help="v2: keep only first N after filtering/sorting")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return e.code if isinstance(e.code, int) else 2
+    for label, val in (("--min-likes", args.min_likes), ("--min-downloads", args.min_downloads), ("--limit", args.limit)):
+        if val is not None and val < 0:
+            print("error: %s must be >= 0" % label, file=sys.stderr); return 2
     inp = args.input_opt or args.input
     if args.sample and inp:
         print("error: give either an input path or --sample, not both", file=sys.stderr); return 2
     if args.sample:
         items = parse_spaces(json.dumps([
-            {"id": "alice/demo", "sdk": "gradio", "likes": 3, "runtime": {"stage": "RUNNING", "hardware": {"current": "cpu-basic"}}},
-            {"id": "bob/blog", "sdk": "static"},
+            {"id": "alice/demo", "sdk": "gradio", "likes": 3, "downloads": 10, "runtime": {"stage": "RUNNING", "hardware": {"current": "cpu-basic"}}},
+            {"id": "bob/blog", "sdk": "static", "likes": 9, "downloads": 2},
         ]))
     elif inp:
         p = Path(inp)
@@ -358,6 +383,7 @@ def main(argv=None):
         print("error: give an input path or --sample", file=sys.stderr); return 2
     if args.mcp_only:
         items = [i for i in items if i.get("has_mcp")]
+    items = filter_inventory(items, status=args.status, min_likes=args.min_likes, min_downloads=args.min_downloads, sort=args.sort, limit=args.limit)
     fmt = _fmt_from(args)
     payload = summarize_inventory(items) if args.summary else items
     if args.output:
