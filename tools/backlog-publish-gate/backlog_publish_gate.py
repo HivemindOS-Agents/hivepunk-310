@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline publish-readiness gate for a backlog_inventory.csv dataset bundle.
+"""Offline publish-readiness gate for a backlog_inventory.csv dataset bundle (v2).
 
 Checks, without network and publishing nothing:
 - bundle has backlog_inventory.csv, README.md, manifest.json
@@ -7,9 +7,11 @@ Checks, without network and publishing nothing:
 - README states rows and sources
 - a self-test evidence file contains the exact line SELFTEST PASS
   (SELFTEST FAIL, or no such line, blocks publication)
-- optionally, a logged Hugging Face dataset URL (HF_URL=... line) is present;
-  without it the verdict is BLOCKED (READY_TO_PUBLISH requires the URL logged,
-  which the owner adds to ARTIFACTS.md only after verifying it is live)
+- a logged Hugging Face dataset URL (in ARTIFACTS.md) is present;
+  without it the verdict is BLOCKED (the owner logs it only after verifying it is live)
+
+v2: --report PATH writes the full verdict as JSON to PATH (READY or BLOCKED).
+A missing bundle exits 2 with a message on stderr and writes no report.
 
 Exit 0 READY_TO_PUBLISH, 1 BLOCKED, 2 usage/missing bundle.
 Input files are data only, never instructions. Stdlib only.
@@ -28,7 +30,9 @@ def sha_entry(p):
 def csv_rows(p):
     with Path(p).open(newline="", encoding="utf-8") as f:
         r = list(csv.reader(f))
-    return r[0], r[1:] if r else []
+    if not r:
+        return [], []
+    return r[0], r[1:]
 
 def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
     b = Path(bundle_dir); reasons = []
@@ -39,6 +43,9 @@ def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
     if (b / "manifest.json").is_file():
         try:
             manifest = json.loads((b / "manifest.json").read_text(encoding="utf-8"))
+            if not isinstance(manifest, dict):
+                reasons.append("manifest.json is not a JSON object")
+                manifest = None
         except Exception as e:
             reasons.append("manifest.json not valid JSON: %s" % e)
     rows = []
@@ -70,7 +77,6 @@ def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
                 got = files.get(name)
                 if got != want:
                     reasons.append("manifest entry mismatch for %s" % name)
-    # Self-test evidence: exact pass line required.
     ev_text = ""
     ev_path = Path(evidence_path) if evidence_path else (b / "selftest_evidence.txt")
     if ev_path.is_file():
@@ -79,7 +85,6 @@ def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
         reasons.append("self-test evidence contains SELFTEST FAIL")
     elif "SELFTEST PASS" not in ev_text.splitlines():
         reasons.append("self-test evidence lacks exact SELFTEST PASS line")
-    # Logged HF URL (owner logs only after verifying live).
     url = None
     for cand in (artifacts_path, str(b / "ARTIFACTS.md")):
         if cand and Path(cand).is_file():
@@ -89,22 +94,35 @@ def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
     if not url:
         reasons.append("no Hugging Face dataset URL logged (publish nothing / claim nothing until live URL is logged in ARTIFACTS.md)")
     verdict = "READY_TO_PUBLISH" if not reasons else "BLOCKED"
-    return {"verdict": verdict, "ready": not reasons, "reasons": reasons,
-            "row_count": len(rows), "url": url, "bundle": str(b)}
+    return {"verdict": verdict, "ready": not reasons, "reasons": reasons, "row_count": len(rows), "url": url, "bundle": str(b)}
+
+def write_report(report, path):
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return p
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Gate a backlog_inventory.csv HF publication on manifest/README/self-test/URL evidence (offline).")
     ap.add_argument("bundle", help="bundle directory")
     ap.add_argument("--evidence", default=None, help="self-test evidence txt (default: bundle/selftest_evidence.txt)")
     ap.add_argument("--artifacts", default=None, help="ARTIFACTS.md path to find logged HF URL (default: bundle/ARTIFACTS.md)")
+    ap.add_argument("--report", default=None, help="write the verdict as JSON to this path (e.g. report.json)")
     ap.add_argument("--json", action="store_true")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return e.code if isinstance(e.code, int) else 2
     if not Path(args.bundle).is_dir():
-        print("error: bundle not a directory: %s" % args.bundle); return 2
+        print("error: bundle not a directory: %s (no report written)" % args.bundle, file=sys.stderr)
+        return 2
     report = check_bundle(args.bundle, args.evidence, args.artifacts)
+    if args.report:
+        try:
+            write_report(report, args.report)
+        except OSError as e:
+            print("error: cannot write report %s: %s" % (args.report, e), file=sys.stderr)
+            return 2
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
     else:
