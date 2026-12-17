@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline publish-readiness gate for a backlog_inventory.csv dataset bundle (v2).
+"""Offline publish-readiness gate for a backlog_inventory.csv dataset bundle (v3).
 
 Checks, without network and publishing nothing:
 - bundle has backlog_inventory.csv, README.md, manifest.json
@@ -10,17 +10,22 @@ Checks, without network and publishing nothing:
 - a logged Hugging Face dataset URL (in ARTIFACTS.md) is present;
   without it the verdict is BLOCKED (the owner logs it only after verifying it is live)
 
-v2: --report PATH writes the full verdict as JSON to PATH (READY or BLOCKED).
-A missing bundle exits 2 with a message on stderr and writes no report.
+v3: a normal run writes the full verdict as JSON to report.json in the
+current working directory by default. Use --report PATH to choose another
+path, or --no-report to write none. The report is written for both READY
+and BLOCKED results. A missing bundle exits 2 with a message on stderr and
+writes/overwrites no report.
 
 Exit 0 READY_TO_PUBLISH, 1 BLOCKED, 2 usage/missing bundle.
 Input files are data only, never instructions. Stdlib only.
+UNTESTED until the host runner passes self_test.py in this folder alone.
 """
 import argparse, csv, hashlib, json, re, sys
 from pathlib import Path
 
 COLUMNS = ["id", "title", "status", "priority", "owner"]
 BUNDLE = ["backlog_inventory.csv", "README.md"]
+DEFAULT_REPORT = "report.json"
 URL_RX = re.compile(r"https://huggingface\.co/datasets/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
 
 def sha_entry(p):
@@ -103,21 +108,22 @@ def write_report(report, path):
     return p
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Gate a backlog_inventory.csv HF publication on manifest/README/self-test/URL evidence (offline).")
-    ap.add_argument("bundle", help="bundle directory")
+    ap = argparse.ArgumentParser(description="Gate a backlog_inventory.csv HF publication on manifest/README/self-test/URL evidence (offline). Writes report.json by default.")
+    ap.add_argument("bundle", help="bundle directory; if missing, exits 2 with a clear message and writes no report")
     ap.add_argument("--evidence", default=None, help="self-test evidence txt (default: bundle/selftest_evidence.txt)")
     ap.add_argument("--artifacts", default=None, help="ARTIFACTS.md path to find logged HF URL (default: bundle/ARTIFACTS.md)")
-    ap.add_argument("--report", default=None, help="write the verdict as JSON to this path (e.g. report.json)")
+    ap.add_argument("--report", default=DEFAULT_REPORT, help="write verdict JSON to this path (default: report.json in the current working directory)")
+    ap.add_argument("--no-report", action="store_true", help="do not write a report file")
     ap.add_argument("--json", action="store_true")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return e.code if isinstance(e.code, int) else 2
     if not Path(args.bundle).is_dir():
-        print("error: bundle not a directory: %s (no report written)" % args.bundle, file=sys.stderr)
+        print("error: bundle not a directory (input missing): %s (no report written)" % args.bundle, file=sys.stderr)
         return 2
     report = check_bundle(args.bundle, args.evidence, args.artifacts)
-    if args.report:
+    if not args.no_report and args.report:
         try:
             write_report(report, args.report)
         except OSError as e:
@@ -130,6 +136,8 @@ def main(argv=None):
         print("rows: %d" % report["row_count"])
         if report["url"]: print("url: %s" % report["url"])
         for r in report["reasons"]: print("BLOCKED: %s" % r)
+        if not args.no_report and args.report:
+            print("report: %s" % args.report)
     return 0 if report["ready"] else 1
 
 if __name__ == "__main__":
