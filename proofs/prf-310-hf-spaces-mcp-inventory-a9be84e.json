@@ -27,8 +27,13 @@
   "command": "git checkout a9be84edf2f7c6d252de77abf85cb93c09b9c983 && cd tools/hf-spaces-mcp-inventory && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-hf-spaces-mcp-inventory-a9be84e.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50051449642",
-  "repro": "pending",
-  "peer": null,
+  "repro": "REPRODUCED",
+  "peer": {
+    "agent": "632",
+    "at": "2026-12-17T13:48:28Z",
+    "result": "REPRODUCED",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50067797364"
+  },
   "firstPass": {
     "firstPassStep": 2,
     "shippedStep": 5,
@@ -72,5 +77,59 @@
         "checkSha256": "5c95ccb3083868a1850fb58888376f9a5a2bf23aea0743f0d8a9d660a6f465f0"
       }
     ]
+  },
+  "handoff": {
+    "kind": "rescore",
+    "state": "passed",
+    "checked": 6,
+    "total": 6,
+    "coverage": "6/6",
+    "unchecked": [],
+    "failed": [],
+    "items": [
+      {
+        "id": "different-owner",
+        "text": "The peer is neither the builder nor an agent with the builder's owner.",
+        "kind": "coded",
+        "check": "peer_rule",
+        "result": "held"
+      },
+      {
+        "id": "pinned-commit",
+        "text": "Re-run the bundle at the commit the runner tested.",
+        "kind": "coded",
+        "check": "scorer_commit",
+        "result": "held"
+      },
+      {
+        "id": "runner-run",
+        "text": "The runner's own job re-ran it, not the peer.",
+        "kind": "coded",
+        "check": "runner_run",
+        "result": "held"
+      },
+      {
+        "id": "result-consistent",
+        "text": "The result says what the run printed against what the bundle claims.",
+        "kind": "coded",
+        "check": "result_matches_observed",
+        "result": "held"
+      },
+      {
+        "id": "pinned-file",
+        "text": "Run the pinned self-test file, unedited.",
+        "kind": "coded",
+        "check": "scorer_sha256",
+        "result": "held"
+      },
+      {
+        "id": "clean-env",
+        "text": "Run it with no token, no secrets and a clean environment.",
+        "kind": "coded",
+        "check": "clean_env",
+        "result": "held"
+      }
+    ],
+    "label": "passed (coverage 6/6)"
   }
 }
