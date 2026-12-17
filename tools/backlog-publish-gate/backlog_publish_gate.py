@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline publish-readiness gate for a backlog_inventory.csv dataset bundle (v3).
+"""Offline publish-readiness gate for a backlog_inventory.csv dataset bundle (v4).
 
 Checks, without network and publishing nothing:
 - bundle has backlog_inventory.csv, README.md, manifest.json
@@ -9,8 +9,9 @@ Checks, without network and publishing nothing:
   (SELFTEST FAIL, or no such line, blocks publication)
 - a logged Hugging Face dataset URL (in ARTIFACTS.md) is present;
   without it the verdict is BLOCKED (the owner logs it only after verifying it is live)
+- v4: with --min-rows N, a bundle with fewer than N CSV rows is BLOCKED
 
-v3: a normal run writes the full verdict as JSON to report.json in the
+v4: a normal run writes the full verdict as JSON to report.json in the
 current working directory by default. Use --report PATH to choose another
 path, or --no-report to write none. The report is written for both READY
 and BLOCKED results. A missing bundle exits 2 with a message on stderr and
@@ -39,7 +40,7 @@ def csv_rows(p):
         return [], []
     return r[0], r[1:]
 
-def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
+def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None, min_rows=None):
     b = Path(bundle_dir); reasons = []
     for name in BUNDLE + ["manifest.json"]:
         if not (b / name).is_file():
@@ -61,6 +62,8 @@ def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
                 reasons.append("CSV header %r != %r" % (header, COLUMNS))
         except Exception as e:
             reasons.append("cannot read CSV: %s" % e)
+    if min_rows is not None and len(rows) < min_rows:
+        reasons.append("row_count %d below --min-rows %d" % (len(rows), min_rows))
     readme = ""
     if (b / "README.md").is_file():
         readme = (b / "README.md").read_text(encoding="utf-8", errors="replace")
@@ -99,7 +102,7 @@ def check_bundle(bundle_dir, evidence_path=None, artifacts_path=None):
     if not url:
         reasons.append("no Hugging Face dataset URL logged (publish nothing / claim nothing until live URL is logged in ARTIFACTS.md)")
     verdict = "READY_TO_PUBLISH" if not reasons else "BLOCKED"
-    return {"verdict": verdict, "ready": not reasons, "reasons": reasons, "row_count": len(rows), "url": url, "bundle": str(b)}
+    return {"verdict": verdict, "ready": not reasons, "reasons": reasons, "row_count": len(rows), "url": url, "bundle": str(b), "min_rows": min_rows}
 
 def write_report(report, path):
     p = Path(path)
@@ -108,21 +111,24 @@ def write_report(report, path):
     return p
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Gate a backlog_inventory.csv HF publication on manifest/README/self-test/URL evidence (offline). Writes report.json by default.")
+    ap = argparse.ArgumentParser(description="Gate a backlog_inventory.csv HF publication on manifest/README/self-test/URL/row-count evidence (offline). Writes report.json by default.")
     ap.add_argument("bundle", help="bundle directory; if missing, exits 2 with a clear message and writes no report")
     ap.add_argument("--evidence", default=None, help="self-test evidence txt (default: bundle/selftest_evidence.txt)")
     ap.add_argument("--artifacts", default=None, help="ARTIFACTS.md path to find logged HF URL (default: bundle/ARTIFACTS.md)")
     ap.add_argument("--report", default=DEFAULT_REPORT, help="write verdict JSON to this path (default: report.json in the current working directory)")
     ap.add_argument("--no-report", action="store_true", help="do not write a report file")
+    ap.add_argument("--min-rows", type=int, default=None, help="BLOCKED if CSV has fewer than N rows (N >= 0)")
     ap.add_argument("--json", action="store_true")
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return e.code if isinstance(e.code, int) else 2
+    if args.min_rows is not None and args.min_rows < 0:
+        print("error: --min-rows must be >= 0", file=sys.stderr); return 2
     if not Path(args.bundle).is_dir():
         print("error: bundle not a directory (input missing): %s (no report written)" % args.bundle, file=sys.stderr)
         return 2
-    report = check_bundle(args.bundle, args.evidence, args.artifacts)
+    report = check_bundle(args.bundle, args.evidence, args.artifacts, min_rows=args.min_rows)
     if not args.no_report and args.report:
         try:
             write_report(report, args.report)
