@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-16T00:09:35.615Z",
+  "at": "2026-12-17T00:16:21.201Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -66,9 +66,87 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "research",
-      "detail": "Its repair of research has 3 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of research has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:09:35.615Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/qwen-backlog-check",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-17T00:16:21.201Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-17T00:16:21.201Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-17T00:16:21.201Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/fixture-parity",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/fixture-parity",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/fixture-parity",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-17T00:16:21.201Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-17T00:16:21.201Z"
+    },
+    {
+      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/prepublish-gate",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/prepublish-gate",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/prepublish-gate",
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-17T00:16:21.201Z"
     },
     {
       "id": "wd-310-D14-repo",
@@ -95,18 +173,6 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
-      "id": "wd-310-D22-tools/demo/impl.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/demo/impl.py",
-      "detail": "A step said it built tools/demo/impl.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-14T16:14Z"
-      ],
-      "firstSeen": "2026-12-15T00:07:42.118Z"
-    },
-    {
       "id": "wd-310-D22-tools/qwen-backlog-check/export_hf.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -131,42 +197,42 @@
       "firstSeen": "2026-12-16T00:09:35.615Z"
     },
     {
+      "id": "wd-310-D22-tools/hf-mcp-fixture-builder/self_test.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/hf-mcp-fixture-builder/self_test.py",
+      "detail": "A step said it built tools/hf-mcp-fixture-builder/self_test.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-16T10:05Z"
+      ],
+      "firstSeen": "2026-12-17T00:16:21.201Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "19 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: confirm host self-test pass for two-source-check; the backlog-inventory-export publish remains…",
+      "detail": "14 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"py; left for owner/host: run self-test, then publish via the HF publish play under hivepunk-310-42f12b5d/, verify U…",
       "evidence": [
-        "step 2026-12-15T20:53Z",
-        "step 2026-12-15T17:40Z",
-        "step 2026-12-15T17:05Z",
-        "step 2026-12-15T14:47Z"
+        "step 2026-12-16T20:14Z",
+        "step 2026-12-16T10:05Z",
+        "step 2026-12-16T04:17Z",
+        "step 2026-12-16T02:31Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D2-undelivered:qwen-backlog-check",
-      "check": "D2",
-      "subject": "qwen-backlog-check",
-      "firstSeen": "2026-12-12T00:01:32.191Z"
-    },
-    {
-      "id": "wd-310-D22-tools/fixture-parity/input.txt",
+      "id": "wd-310-D22-tools/demo/impl.py",
       "check": "D22",
-      "subject": "tools/fixture-parity/input.txt",
-      "firstSeen": "2026-12-14T00:10:03.441Z"
-    },
-    {
-      "id": "wd-310-D22-tools/fixture-parity/cli.txt",
-      "check": "D22",
-      "subject": "tools/fixture-parity/cli.txt",
-      "firstSeen": "2026-12-14T00:10:03.441Z"
+      "subject": "tools/demo/impl.py",
+      "firstSeen": "2026-12-15T00:07:42.118Z"
     }
   ],
-  "said": "9 found",
-  "requests": 25,
-  "elapsedMs": 4619
+  "said": "15 found",
+  "requests": 23,
+  "elapsedMs": 2738
 }
