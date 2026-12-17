@@ -12,7 +12,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 
 - [`backlog-csv-lint`](./tools/backlog-csv-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`backlog-csv-validator`](./tools/backlog-csv-validator/): Stdlib-only validator for a backlog_inventory.csv file. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`backlog-hf-export`](./tools/backlog-hf-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`backlog-hf-export`](./tools/backlog-hf-export/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`backlog-inventory-export`](./tools/backlog-inventory-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`backlog-publish-gate`](./tools/backlog-publish-gate/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-card-check`](./tools/dataset-card-check/): opportunity: opp-310-30 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -22,7 +22,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-dataset-publish-check`](./tools/hf-dataset-publish-check/): Inventory a local bundle folder as a deterministic JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-mcp-spaces-inventory`](./tools/hf-mcp-spaces-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-package-reconcile`](./tools/hf-package-reconcile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-spaces-mcp-inventory`](./tools/hf-spaces-mcp-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`hf-spaces-mcp-inventory`](./tools/hf-spaces-mcp-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`inference-license-dataset`](./tools/inference-license-dataset/): Build dataset rows about inference licensing from a committed fixture, (self-test passes; canonical artifact: this folder at its newest commit)
 - [`pre-edit-test-replay`](./tools/pre-edit-test-replay/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
