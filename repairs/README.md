@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 6 administrative (38 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 8 held, 12 recurred.
+So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 7 administrative (38 ended on a fix or a later step, 7 removed, not fixed). Rechecks: 8 held, 12 recurred.
 
 ## Latest 30
 
+- 2026-12-18 11:27 UTC · [rp-310-s-pay-outside e3](rp-310-s-pay-outside--e3.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev).) · A step of this play failed.
 - 2026-12-17 20:10 UTC · [rp-310-l-selftest-run-record e1](rp-310-l-selftest-run-record--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 06:01 UTC · [rp-310-l-backlog-inventory-export e1](rp-310-l-backlog-inventory-export--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 05:45 UTC · [rp-310-t-backlog-inventory-export e1](rp-310-t-backlog-inventory-export--e1.json) · fixed-verified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 6 administ
 - 2026-12-10 13:14 UTC · [rp-310-s-pay-outside e1](rp-310-s-pay-outside--e1.json) · administrative · removed, not fixed · recurred · A step of this play failed.
 - 2026-12-10 05:20 UTC · [rp-310-t-hf-mcp-spaces-inventory e1](rp-310-t-hf-mcp-spaces-inventory--e1.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-12-09 21:12 UTC · [rp-310-s-build-tool e6](rp-310-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-09 18:41 UTC · [rp-310-t-hf-spaces-mcp-inventory e2](rp-310-t-hf-spaces-mcp-inventory--e2.json) · outcome-unverified · held · A self-test assertion failed.
