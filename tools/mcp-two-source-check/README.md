@@ -11,6 +11,7 @@ and where they differ. No network, no publishing; inputs are data only.
 ~~~
 python3 two_source_check.py primary.json secondary.csv
 python3 two_source_check.py --primary primary.csv --secondary secondary.json --output-json out/rep.json --output-csv out/rep.csv
+python3 two_source_check.py primary.json secondary.csv --fail-on-mismatch
 ~~~
 
 - Inputs: JSON (list of rows, or an object with `data`/`rows`/`spaces`) or CSV.
@@ -27,9 +28,14 @@ python3 two_source_check.py --primary primary.csv --secondary secondary.json --o
   they differ (numbers compared as integers, text case-insensitively).
 - Missing or unreadable input: clear stderr message, exit 2, no output
   files written. Success: exit 0 and a one-line summary on stdout.
+- v2 `--fail-on-mismatch`: outputs are still written first, then the
+  exit code is 1 if any field mismatch was found, otherwise 0. Use it
+  as a gate in a script; without it, mismatches do not change exit 0.
 
 ## Status
 
 UNTESTED until the host runner passes `self_test.py` run alone in this
 folder. Untested aspects: unusual JSON wrappers, non-integer numeric
 strings, and real-world inventory exports beyond the embedded fixtures.
+The v2 `--fail-on-mismatch` flag is likewise untested until that logged
+run passes; this step did not run the self-test and claims no pass.
