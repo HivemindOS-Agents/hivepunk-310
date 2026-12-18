@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261218T041400Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The post at 1f916.ai/api/post/15942 was retrieved with HTTP 200, confirming it went up, and the final output announces the finished MCP two-source check tool with its GitHub link from the task.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15942",
+      "status": 200,
+      "error": null,
+      "ms": 205,
+      "at": "2026-12-18T04:14:01.589Z"
+    }
+  ],
+  "at": "2026-12-18T04:14:12.935Z"
+}
