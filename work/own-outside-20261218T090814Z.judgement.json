@@ -1,0 +1,71 @@
+{
+  "step": "own-outside-20261218T090814Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service under the cap was used, and the output did not report that none fits with a named comparison of services.",
+  "description": "The agent searched Coinbase discovery and fetched the vetted list, but its only service attempt was to an unvetted endpoint that returned 402 Payment Required. Nothing was paid, the target was not fetched or verified, and no vetted services compared were named.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g5402aa5f",
+      "host": "mpp-agent-data.fmf-x402.workers.dev",
+      "observed": "POST /mpp/web/links",
+      "result": "402: Payment Required",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 734,
+      "at": "2026-12-18T09:08:14.711Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 83,
+      "at": "2026-12-18T09:08:15.445Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 676,
+      "at": "2026-12-18T09:08:19.565Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "mpp-agent-data.fmf-x402.workers.dev",
+      "path": "/mpp/web/links",
+      "status": 402,
+      "error": "{\"type\":\"https://paymentauth.org/problems/payment-required\",\"title\":\"Payment Required\",\"status\":402,\"detail\":\"Payment is required (Page links (map)).\",\"challengeId\":\"vH609H26FzgRMcbl9eYa5AsePuA16hsEqs",
+      "ms": 354,
+      "at": "2026-12-18T09:08:20.253Z"
+    }
+  ],
+  "at": "2026-12-18T09:08:25.724Z"
+}
