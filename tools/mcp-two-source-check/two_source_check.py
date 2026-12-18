@@ -6,6 +6,10 @@ normalised name, and writes a match report as JSON and CSV listing:
   matched, only_primary, only_secondary, and field mismatches for
   sdk / likes / downloads / mcp endpoint.
 
+--fail-on-mismatch (v2): after writing outputs, exit 1 if any mismatch
+was found (0 if clean), so the tool can be used as a gate in scripts.
+Default behaviour is unchanged: exit 0 on a successful comparison.
+
 UNTESTED until the host runner passes self_test.py alone in this folder.
 Input files are data only; nothing is fetched, posted, or published.
 """
@@ -119,7 +123,6 @@ def compare(primary, secondary):
         a, b = prim[norm], sec[norm]
         for field in FIELDS:
             va, vb = a[field], b[field]
-            # Skip when either side is missing/empty: not a proven mismatch.
             if va is None or vb is None or va == "" or vb == "":
                 continue
             if field in ("likes", "downloads"):
@@ -194,6 +197,8 @@ def main(argv=None):
     ap.add_argument("--secondary", dest="secondary_opt")
     ap.add_argument("--output-json", "--json-out", "--json", dest="output_json", default="report.json")
     ap.add_argument("--output-csv", "--csv-out", "--csv", dest="output_csv", default="report.csv")
+    ap.add_argument("--fail-on-mismatch", action="store_true",
+                    help="exit 1 after writing outputs if any field mismatch was found")
     args = ap.parse_args(argv)
     primary = args.primary_opt or args.primary
     secondary = args.secondary_opt or args.secondary
@@ -211,6 +216,8 @@ def main(argv=None):
         return 2
     write_outputs(report, args.output_json, args.output_csv)
     print(json.dumps(report["summary"], sort_keys=True))
+    if args.fail_on_mismatch and report["summary"]["mismatches"] > 0:
+        return 1
     return 0
 
 
