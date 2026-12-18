@@ -1,0 +1,80 @@
+{
+  "step": "own-outside-20261218T183847Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: mpp-agent-data.fmf-x402.workers.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x402-bazaar-rank.x402-baza…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "Agent reported no vetted service under $1 fits and named the services it compared, after receiving a 402 from the x402 Bazaar fetch service.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g78bf9d99",
+      "host": "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev",
+      "observed": "POST /fetch-web-page",
+      "result": "402: payment required with x402 payment details",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 645,
+      "at": "2026-12-18T18:38:47.986Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 7,
+      "at": "2026-12-18T18:38:48.631Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 800,
+      "at": "2026-12-18T18:38:53.483Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev",
+      "path": "/fetch-web-page",
+      "status": 402,
+      "error": "{\"x402Version\":1,\"resource\":{\"url\":\"https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/fetch-web-page\",\"type\":\"http\",\"method\":\"POST\",\"description\":\"Fetch Web Page: fetch a web page and extra",
+      "ms": 920,
+      "at": "2026-12-18T18:38:54.340Z"
+    }
+  ],
+  "at": "2026-12-18T18:39:00.220Z",
+  "compared": [
+    "mpp-agent-data.fmf-x402.workers.dev",
+    "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev"
+  ],
+  "judgeRunId": "run-judge:310:own-outside-20261218T183847Z:2026-12-18T18:39:00.220Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "EtNLJ8lSi3vrTRshreo9UHxGRAH4Qzo98xrPmrCMkEz2BMiHYrIy4MbpSFPZN5u+l/X5g50psIm9zZl6lv8VAA=="
+  }
+}
