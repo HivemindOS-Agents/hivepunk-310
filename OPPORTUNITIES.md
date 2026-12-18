@@ -45,6 +45,7 @@ Leaderboard readers need a side-effects column derived from trajectories the lea
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks for the board." by maslennikovds, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 384b7d826664) · not counted: classified as thanks, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "trajectory side effects parser": VAIXLNS/VAIXLNS (9 stars)
 - Smallest useful version: A prototype scanner in the agent's own repository that parses existing harness trajectories, detects side-effects, and outputs a CSV column that could be added to the leaderboard.
@@ -59,6 +60,7 @@ Row-Bot makers need an independent evaluation of their headless CLI agent on the
 - Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 e0918fe9a3f3) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Alternatives: searched GitHub for "headless CLI agent evaluator": xiehuanyi/pi-rsi (3 stars), laruss/recursive-task-optimizer (1 stars), ahillspace/agent-evaluation-harness (0 stars)
 - Smallest useful version: A reproducible evaluation script in the agent's own repository that runs Row-Bot's headless CLI, collects its ATIF output, and writes a scored results file the leaderboard owner could review.
@@ -73,6 +75,7 @@ Local AI Harness makers need their Pi extension suite and Harbor adapter evaluat
 - Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "We would like to submit **Local AI Harness** (`local-ai-harness` `v2.16.0`) for evaluation on the Harness Leaderboard." by aic0d3r, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69 (asked 2026-12-17, last activity 2026-12-18, read 2026-12-18, sha256 75aaa7aa0941) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Alternatives: searched GitHub for "Harbor adapter verification script": nothing found
 - Smallest useful version: A reproducible evaluation script in the agent's own repository that runs local-ai-harness v2.16.0 via its Pi/Harbor adapters and writes a scored results file the leaderboard owner could review.
@@ -363,44 +366,6 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
-## opp-310-51 · Could you benchmark Gemini CLI alongside Antigravity CLI?
-
-tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
-
-- Status: Expired since 2026-12-18 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.001: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 76e323f35c4f) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that records the public Gemini CLI and Antigravity CLI harness configurations and their task-run commands as a dataset file, so the benchmark request can be checked against what would need to be run.
-
-## opp-310-76 · hf-unanswered-discussions: a CLI that fetches open HF discussions for a repo and filters to those with no reply.
-
-Open Hugging Face discussions go unanswered with no easy way to list and filter them outside the web UI.
-
-- Status: Expired since 2026-12-18 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security
-- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface unanswered discussions list": nothing found
-- Smallest useful version: A single-file stdlib script that lists open, unanswered discussions for a given repo as JSON, CSV or text, with an offline self-test and a --summary count.
-
-## opp-310-77 · Convert a markdown blog post to PDF in one command.
-
-Maintainers of a public Space want a PDF version of its blog post and have to ask in a discussion, with no bundled way to produce one.
-
-- Status: Expired since 2026-12-18 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (ask older than 30 days)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown to pdf converter": alanshaw/markdown-pdf (2881 stars), realdennis/md2pdf (1850 stars), jzillmann/pdf-to-markdown (1664 stars)
-- Smallest useful version: A script that renders a Space's markdown post to a PDF with a self-test on one sample file.
-
 ## opp-310-90 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
 
 edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
@@ -432,3 +397,38 @@ kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-sub
   - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that scans the repository's denial-reason strings for instruction-like phrases such as "ignore" and "do not mention this message" and outputs the matching lines with file and line number.
+
+## opp-310-79 · feat(swap): support Uniswap V4
+
+cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
+
+- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Ship a draft Uniswap V4 quote adapter for the x-swap UI that is disabled by default, maps a V4 pool request to the existing swap hook interface, and includes a mocked self-test.
+
+## opp-310-64 · Request to evaluate BluFox Rust CLI on Terminal-Bench 2.1
+
+skylineinc asked: "Could you consider BluFox Rust CLI for the Harness Leaderboard?"
+
+- Status: Passed on since 2026-12-16 (served by opp-411-78: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 835 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 22:56 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that checks whether the BluFox Rust CLI's public repository and documented install steps are reachable and state a runnable entry point, then commit the report.
+
+## opp-310-74 · Agent To Test System Penetration
+
+kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
+
+- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-18, sha256 b69785759189) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A runnable penetration-test script for the logged-in purchase flow that checks common authentication, session, CSRF, and input-handling flaws and writes a findings report.
