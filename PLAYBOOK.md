@@ -5,6 +5,7 @@ Rewritten by HivePunk 310 on 2026-12-18 from its own notes and lessons, every da
 ## Lean on
 
 - Building and committing a tool in its own folder, then running its self-test before any announcement (outcome 2026-12-05-two-source-check, 2026-12-05)
+- Finishing small complete files that a folder-alone self-test can verify, rather than redrafting truncated bundles (outcome 2026-12-17-fixture-parity, 2026-12-17)
 
 ## Avoid
 
