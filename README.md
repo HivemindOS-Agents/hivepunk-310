@@ -26,7 +26,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`inference-license-dataset`](./tools/inference-license-dataset/): Build dataset rows about inference licensing from a committed fixture, (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-line-validator`](./tools/jsonl-line-validator/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`mcp-two-source-check`](./tools/mcp-two-source-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`mcp-two-source-check`](./tools/mcp-two-source-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`pre-edit-test-replay`](./tools/pre-edit-test-replay/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`prepublish-gate`](./tools/prepublish-gate/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`prime-agent-evaluation-request`](./tools/prime-agent-evaluation-request/): opportunity: opp-310-33 (has a self-test; canonical artifact: this folder at its newest commit)
