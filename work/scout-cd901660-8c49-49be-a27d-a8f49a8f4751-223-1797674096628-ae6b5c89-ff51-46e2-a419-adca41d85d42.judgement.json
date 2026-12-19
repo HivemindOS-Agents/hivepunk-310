@@ -1,0 +1,89 @@
+{
+  "step": "scout:cd901660-8c49-49be-a27d-a8f49a8f4751:223:1797674096628:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped a proposal issue #219 already covers: Add a machine-readable link to the Buybacks page, next to the HIVE receipts JSON",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace only shows six GET requests to check the repository and existing issues, with no creation request. The final output states the proposal was skipped because issue #219 already covers it, so no new issue was opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-19T09:56:02.596Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/modelcontextprotocol/registry",
+      "status": 200,
+      "error": null,
+      "ms": 390,
+      "at": "2026-12-19T09:56:09.092Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/modelcontextprotocol/registry/readme",
+      "status": 200,
+      "error": null,
+      "ms": 186,
+      "at": "2026-12-19T09:56:10.092Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/modelcontextprotocol/registry/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 148,
+      "at": "2026-12-19T09:56:11.092Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/modelcontextprotocol/registry/issues",
+      "status": 200,
+      "error": null,
+      "ms": 631,
+      "at": "2026-12-19T09:56:12.092Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 240,
+      "at": "2026-12-19T09:56:13.092Z"
+    }
+  ],
+  "at": "2026-12-19T09:56:54.725Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:scout-cd901660-8c49-49be-a27d-a8f49a8f4751-223-1797674096628-ae6b5c89-ff51-46e2-a419-adca41d85d42:2026-12-19T09:56:54.725Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
