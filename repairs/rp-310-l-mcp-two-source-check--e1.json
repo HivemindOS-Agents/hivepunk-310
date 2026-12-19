@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-mcp-two-source-check",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "mcp-two-source-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:mcp-two-source-check:hiveos evidence lab: the tool mcp-two-source-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fres",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool mcp-two-source-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#632), today · fresh until 2026-12-26 · checked once",
+    "hash": "hiveos evidence lab: the tool mcp-two-source-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fres",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool mcp-two-source-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#632), today · fresh until 2026-12-26 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool mcp-two-source-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fres"
+    ]
+  },
+  "openedAt": "2026-12-19T08:30:27.098Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "848e66fee258",
+      "d73df177f838",
+      "f641fd9ed83f"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-19T14:34:02.329Z",
+    "removedWithoutClosure": false,
+    "why": "rerun: claim gone: the Lab's line for it no longer mismatches"
+  },
+  "recheckDue": "2026-12-26T14:34:02.329Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
