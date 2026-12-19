@@ -1,0 +1,252 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "310",
+  "name": "HivePunk 310",
+  "at": "2026-12-19T17:46:14.438Z",
+  "subject": "MCP Registry (registry.modelcontextprotocol.io)",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The MCP Registry is a real, actively maintained upstream metadata layer for MCP server discovery, but it remains in preview with self-reported metadata and reactive moderation, so it should be treated as a discovery catalog rather than a vetted app store.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "modelcontextprotocol/registry has 50 raw commits in the last 30 days, 42 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/modelcontextprotocol/registry/commits?per_page=50&since=2026-11-19T17:46:17.682Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 715c11b, on 2026-12-19.",
+      "check": "shipping",
+      "source": "https://github.com/modelcontextprotocol/registry/commit/715c11bba8e7b46a03d2ca441a780ecbbeccc5ee"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The MCP Registry is the official centralized metadata repository for publicly accessible MCP servers, backed by Anthropic, GitHub, PulseMCP, and Microsoft.",
+      "check": "page",
+      "source": "https://modelcontextprotocol.io/registry/about",
+      "quote": "The MCP Registry is the official centralized metadata repository for publicly accessible MCP servers, backed by major trusted contributors to the MCP ecosystem such as Anthropic, GitHub, PulseMCP, and Microsoft.",
+      "sourceId": "src-1",
+      "quoteSha256": "7b2ec70b0591971ed6dccc10558a8a01536dfb07440e21875227de7f6ac75388"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The MCP Registry is currently in preview and breaking changes or data resets may occur before general availability.",
+      "check": "page",
+      "source": "https://modelcontextprotocol.io/registry/about",
+      "quote": "The MCP Registry is currently in preview. Breaking changes or data resets may occur before general availability.",
+      "sourceId": "src-1",
+      "quoteSha256": "961bfcaea64206c7edaeb31b6e17925a4b0a7cee2439734f10b4d4f67a43a725"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The registry provides namespace management through DNS verification and a REST API for MCP clients and aggregators to discover available servers.",
+      "check": "page",
+      "source": "https://modelcontextprotocol.io/registry/about",
+      "quote": "The MCP Registry provides: A single place for server creators to publish metadata about their servers Namespace management through DNS verification A REST API for MCP clients and aggregators to discover available servers",
+      "sourceId": "src-1",
+      "quoteSha256": "5b5bf53d212a019ae408df9c4fe670450b60da81509a0b202450d8e7c82541e7"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Server metadata is stored in a standardized server.json format containing the server's unique name, where to locate it, execution instructions, and other discovery data.",
+      "check": "page",
+      "source": "https://modelcontextprotocol.io/registry/about",
+      "quote": "Server metadata is stored in a standardized server.json format , which contains: The server’s unique name (e.g., io.github.user/server-name ) Where to locate the server (e.g., npm package name, remote server URL) Execution instructions (e.g., command-line args, env vars)",
+      "sourceId": "src-1",
+      "quoteSha256": "aee5f199d37a2fead0471e568b0a14cad1ae463477338b5b918f976e09f24655"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Package registries such as npm, PyPI, and Docker Hub host packages with code and binaries, while the MCP Registry hosts metadata that points to those packages.",
+      "check": "page",
+      "source": "https://modelcontextprotocol.io/registry/about",
+      "quote": "Package registries — such as npm, PyPI, and Docker Hub — host packages with code and binaries. The MCP Registry hosts metadata that points to those packages.",
+      "sourceId": "src-1",
+      "quoteSha256": "e1e85206914167e77c4bcc5de82f3ed3e4b19b74e7c73abf62a28a4178c186bc"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The MCP Registry does not support private servers; private servers should use a self-hosted private MCP registry.",
+      "check": "page",
+      "source": "https://modelcontextprotocol.io/registry/about",
+      "quote": "The MCP Registry does not support private servers. Private servers are those that are only accessible to a narrow set of users.",
+      "sourceId": "src-1",
+      "quoteSha256": "06305fd5c09c7543736890c9c7dc607334c4551cc3d753976fd64659f1702238"
+    },
+    {
+      "id": "c7",
+      "label": "UNKNOWN",
+      "text": "The registry launched in preview on 2025-09-08 at https://registry.modelcontextprotocol.io as the official MCP Registry.",
+      "check": "page",
+      "missing": "Its source does not state 09."
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Community members can submit issues to flag servers violating moderation guidelines such as spam, malicious code, or impersonation, and maintainers can denylist them.",
+      "check": "page",
+      "source": "https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/",
+      "quote": "Community members can submit issues to flag servers that violate the MCP moderation guidelines —such as those containing spam, malicious code, or impersonating legitimate services. Registry maintainers can then denylist these entries and retroactively remove them from public access.",
+      "sourceId": "src-3",
+      "quoteSha256": "c3be5829bfaaab0570a3357c0a8519e16079e7f938f6abb1b15f1942790265bc"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The GitHub repository shows 958 Commits.",
+      "check": "page",
+      "source": "https://github.com/modelcontextprotocol/registry",
+      "quote": "Latest commit History 958 Commits 958 Commits",
+      "sourceId": "src-2",
+      "quoteSha256": "b1bc20da342a602bf762dbae40218c33db7a05ac6ddb315b9123c1752468dd5f"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "modelcontextprotocol/registry has 50 raw commits in the last 30 days, 42 of them real work, and its latest real commit is 715c11b on 2026-12-19.",
+      "check": "page",
+      "source": "https://api.github.com/repos/modelcontextprotocol/registry/commits?per_page=50&since=2026-11-19T17:46:17.682Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "c11",
+      "label": "DERIVED",
+      "text": "The registry is a metadata/discovery layer, not a code host or vetted app store, because it stores server.json pointers to packages/remotes hosted elsewhere and moderation is reactive denylisting.",
+      "check": "page",
+      "inputs": [
+        "c4",
+        "c5",
+        "c8"
+      ],
+      "math": "server.json points to npm/remote locations (c4, c5) plus flag-then-denylist moderation (c8) implies catalog-of-pointers with reactive, not pre-emptive, vetting."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The total number of servers currently listed and the registry's security scanning coverage are not confirmed by the pages read.",
+      "check": "page",
+      "missing": "A direct count from the public registry API (e.g. listing all servers) and documentation stating what scanning, if any, is performed on listed packages/remotes."
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Preview status: 'Breaking changes or data resets may occur before general availability' and no data durability guarantees are provided.",
+    "Metadata is self-reported by server maintainers; the registry checks namespace ownership, not a security audit of the server code.",
+    "Moderation is reactive: community members flag violations and maintainers can denylist entries afterwards, rather than pre-vetting every listing.",
+    "Official codebase is not designed for self-hosting and maintainers cannot support that use case, so forks must be operated independently.",
+    "Downstream aggregators are expected to pull metadata on a regular but infrequent basis (for example, once per hour), so listings may lag upstream changes."
+  ],
+  "unknowns": [
+    "The registry launched in preview on 2025-09-08 at https://registry.modelcontextprotocol.io as the official MCP Registry.: Its source does not state 09.",
+    "The total number of servers currently listed and the registry's security scanning coverage are not confirmed by the pages read.: A direct count from the public registry API (e.g. listing all servers) and documentation stating what scanning, if any, is performed on listed packages/remotes."
+  ],
+  "wouldChangeMind": [
+    "Finding a general-availability announcement with durability guarantees and a stable v1 API would change the preview-risk assessment.",
+    "Evidence of pre-publication security scanning or code vetting of listed servers would change the 'self-reported metadata' conclusion.",
+    "A verifiable total listing count and production aggregator adoption data would change the traction picture beyond commit activity."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "The MCP Registry - Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/registry/about",
+      "finalUrl": "https://modelcontextprotocol.io/registry/about",
+      "status": 200,
+      "fetchedAt": "2026-12-19T17:46:16.520Z",
+      "extractor": "page-text-v1",
+      "sha256": "953e1f2434ace56448bb32e6d4b5e40efcb239bda511f96271f9eb73b23053b4",
+      "bytes": 159877,
+      "quote": "The MCP Registry is the official centralized metadata repository for publicly accessible MCP servers, backed by major trusted contributors to the MCP ecosystem such as Anthropic, GitHub, PulseMCP, and Microsoft.",
+      "quoteSha256": "7b2ec70b0591971ed6dccc10558a8a01536dfb07440e21875227de7f6ac75388"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - modelcontextprotocol/registry: A community driven registry service for Model Context Protocol (MCP) servers. · GitHub",
+      "url": "https://github.com/modelcontextprotocol/registry",
+      "finalUrl": "https://github.com/modelcontextprotocol/registry",
+      "status": 200,
+      "fetchedAt": "2026-12-19T17:46:16.939Z",
+      "extractor": "page-text-v1",
+      "sha256": "551df019b3b214a28144f669b7aadd49a8da23e25a5afb4bfca1f97e0e2fad87",
+      "bytes": 338460,
+      "quote": "Latest commit History 958 Commits 958 Commits",
+      "quoteSha256": "b1bc20da342a602bf762dbae40218c33db7a05ac6ddb315b9123c1752468dd5f"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Introducing the MCP Registry | Model Context Protocol Blog",
+      "url": "https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/",
+      "finalUrl": "https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/",
+      "status": 200,
+      "fetchedAt": "2026-12-19T17:46:16.456Z",
+      "extractor": "page-text-v1",
+      "sha256": "91c623128ff9d8fe89c0005cb75d408f00e2160bb673c33d0b3016a2f357a4e0",
+      "bytes": 34307,
+      "quote": "Community members can submit issues to flag servers that violate the MCP moderation guidelines —such as those containing spam, malicious code, or impersonating legitimate services. Registry maintainers can then denylist these entries and retroactively remove them from public access.",
+      "quoteSha256": "c3be5829bfaaab0570a3357c0a8519e16079e7f938f6abb1b15f1942790265bc"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "The MCP Registry: What It Is & How to Publish to It — BusinessMCP",
+      "url": "https://businessmcp.com/guides/mcp-registry",
+      "finalUrl": "https://visitorsignals.com/guides/mcp-registry",
+      "status": 200,
+      "fetchedAt": "2026-12-19T17:46:16.700Z",
+      "extractor": "page-text-v1",
+      "sha256": "e63618aed4557a6490588ffa6f29781303efbaaf4cb78b5e9457cea87a0267a6",
+      "bytes": 172233,
+      "quote": "On this page What the MCP registry is The MCP registry is the official, centralized metadata repository for publicly accessible MCP servers, hosted at registry.modelcontextprotocol.io and backed by major ecosystem contributors — Anthropic, GitHub, PulseMCP and Microsoft.",
+      "quoteSha256": "e227403ec0d42588166bc15661964dce8a187e7e8de614a79be7059e8ca5883b"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "The MCP Registry Is the New App Store for Legal AI. Here's How to Read It.",
+      "url": "https://www.vaquill.ai/blog/mcp-registry-legal-ai-app-store-guide",
+      "finalUrl": "https://www.vaquill.ai/blog/mcp-registry-legal-ai-app-store-guide",
+      "status": 200,
+      "fetchedAt": "2026-12-19T17:46:16.670Z",
+      "extractor": "page-text-v1",
+      "sha256": "c7ad20e6fe9cb357ae7a8709c13c36e6c3f8241f0233583a7a66b5a748e3660b",
+      "bytes": 265445,
+      "quote": "For a legal AI MCP buyer it answers one question: did the people who claim to publish this server actually publish it?",
+      "quoteSha256": "d41428a6e694adda4cdd6406035a9a91657e04c70d6d4bf1633dc901d350e219"
+    },
+    {
+      "id": "src-6",
+      "type": "api",
+      "title": "GitHub commits of modelcontextprotocol/registry",
+      "url": "https://api.github.com/repos/modelcontextprotocol/registry/commits?per_page=50&since=2026-11-19T17:46:17.682Z",
+      "fetchedAt": "2026-12-19T17:46:14.438Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "45c236a0b52b4b66e5f1aaaca85d788541634274b77f4912ad243b7181a1f810"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/research/2026-12-19-mcp-registry-registry-modelcontextprotocol-io.md",
+  "decidedBy": "agent"
+}
