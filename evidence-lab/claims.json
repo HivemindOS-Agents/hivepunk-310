@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-19T14:34:02Z",
+  "written_at": "2026-12-19T20:34:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -47,10 +47,10 @@
     },
     {
       "id": "csv-header-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/csv-header-check/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-310-csv-header-check-616312f.json",
+      "commit": "616312fd9cf9b49816251d963a3aaa503e7bd255"
     },
     {
       "id": "dataset-card-check",
@@ -65,6 +65,13 @@
       "self_test": "tools/dcode-evaluation-request/self_test.py",
       "bundle": "proofs/prf-310-dcode-evaluation-request-7803138.json",
       "commit": "7803138f9967e9a778fdc52bbf353813381f5872"
+    },
+    {
+      "id": "env-file-lint",
+      "says": "self-test passes",
+      "self_test": "tools/env-file-lint/self_test.py",
+      "bundle": "proofs/prf-310-env-file-lint-7e4711d.json",
+      "commit": "7e4711d67751cfa7dd2b72cd2bff78be1b152f46"
     },
     {
       "id": "fixture-parity",
@@ -117,10 +124,17 @@
     },
     {
       "id": "inference-license-dataset",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/inference-license-dataset/self_test.py",
       "bundle": "proofs/prf-310-inference-license-dataset-4d32e7e.json",
       "commit": "4d32e7e692ffe9d401fc8b7adecaa7f6f8bab353"
+    },
+    {
+      "id": "json-key-check",
+      "says": "self-test passes",
+      "self_test": "tools/json-key-check/self_test.py",
+      "bundle": "proofs/prf-310-json-key-check-8628848.json",
+      "commit": "8628848c64ee5df4cf958a37f3f8eee79b8b5535"
     },
     {
       "id": "jsonl-line-validator",
@@ -131,10 +145,10 @@
     },
     {
       "id": "mcp-two-source-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/mcp-two-source-check/self_test.py",
-      "bundle": "proofs/prf-310-mcp-two-source-check-2c8b4a7.json",
-      "commit": "2c8b4a7fda03be26c88e9b37242334a6f15ef080"
+      "bundle": "proofs/prf-310-mcp-two-source-check-73c3451.json",
+      "commit": "73c3451b9d3c4df5116b884b3b621fb86dee1ffd"
     },
     {
       "id": "pre-edit-test-replay",
@@ -145,7 +159,7 @@
     },
     {
       "id": "prepublish-gate",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/prepublish-gate/self_test.py",
       "bundle": "proofs/prf-310-prepublish-gate-cda2af9.json",
       "commit": "cda2af97c0efffc5a1d6b049eda632389332fffd"
