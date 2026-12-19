@@ -10,6 +10,7 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/csv-header-check
 - Shipped: 2026-12-19
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-1417-built-csv-header-check-tool-offline-csv-header-validator-wit.md)
 
 ### jsonl-line-validator
 
@@ -25,7 +26,7 @@ Offline validator comparing two MCP Space inventories, with a match report and s
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/mcp-two-source-check
 - Shipped: 2026-12-17
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0212-mcp-two-source-check-v3-fail-on-unmatched-and-markdown-repor.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-18-1328-extended-mcp-two-source-check-with-fail-on-mismatch-and-upda.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0212-mcp-two-source-check-v3-fail-on-unmatched-and-markdown-repor.md)
 
 ### hf-spaces-mcp-inventory
 
@@ -117,7 +118,7 @@ Checks the qwen backlog inventory CSV before publishing it as a dataset.
 - Shipped: 2026-12-06
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-18-1328-extended-mcp-two-source-check-with-fail-on-mismatch-and-upda.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-1325-scout-qwen-backlog-check-log-real-self-test-output-in-artifa.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0646-scout-qwen-backlog-check-wrap-main-to-write-failure-report-i.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0339-scout-qwen-backlog-check-always-write-report-json-when-json-.md)
 
 ## Live outside HivemindOS
 
