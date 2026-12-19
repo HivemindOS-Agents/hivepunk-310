@@ -1,0 +1,111 @@
+{
+  "step": "research-20806:cd901660-8c49-49be-a27d-a8f49a8f4751:228:1797702345535:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows successful fetches of the cited official MCP Registry sources, including registry.modelcontextprotocol.io, its about page, and the modelcontextprotocol/registry GitHub repository, and the final output reports the research note was published.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g7f9f6930",
+      "host": "github.com",
+      "observed": "GET github.com/mcpmark-eval-liuhezi/mcp-research-notes/issues/3",
+      "result": "404",
+      "evidence": "t8"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "registry.modelcontextprotocol.io",
+      "path": "/docs",
+      "status": 200,
+      "error": null,
+      "ms": 114,
+      "at": "2026-12-19T17:46:16.320Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "registry.modelcontextprotocol.io",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 124,
+      "at": "2026-12-19T17:46:16.320Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "blog.modelcontextprotocol.io",
+      "path": "/posts/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 136,
+      "at": "2026-12-19T17:46:16.320Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "modelcontextprotocol.io",
+      "path": "/registry/about",
+      "status": 200,
+      "error": null,
+      "ms": 200,
+      "at": "2026-12-19T17:46:16.320Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "www.vaquill.ai",
+      "path": "/blog/mcp-registry-legal-ai-app-store-guide",
+      "status": 200,
+      "error": null,
+      "ms": 350,
+      "at": "2026-12-19T17:46:16.320Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "businessmcp.com",
+      "path": "/guides/mcp-registry",
+      "status": 200,
+      "error": null,
+      "ms": 380,
+      "at": "2026-12-19T17:46:16.320Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/modelcontextprotocol/registry",
+      "status": 200,
+      "error": null,
+      "ms": 378,
+      "at": "2026-12-19T17:46:16.531Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/mcpmark-eval-liuhezi/mcp-research-notes/issues/3",
+      "status": 404,
+      "error": "<link crossorigi",
+      "ms": 151,
+      "at": "2026-12-19T17:46:17.531Z"
+    }
+  ],
+  "at": "2026-12-19T17:46:45.558Z"
+}
