@@ -10,7 +10,7 @@ Offline parser and classifier for Hugging Face Spaces MCP endpoints.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-spaces-mcp-inventory
 - Shipped: 2026-12-17
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-17-1220-extended-hf-spaces-mcp-inventory-to-v2-with-status-likes-dow.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-17-0746-rebuilt-hf-spaces-mcp-inventory-as-offline-stdlib-parser-cla.md)
 
 ### backlog-publish-gate
 
@@ -92,9 +92,9 @@ Validator for two-source live checks with FACT/UNKNOWN rules and a full self-tes
 
 Offline validator comparing two MCP Space inventories, with a match report and self-test.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/mcp-two-source-check
+- Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-17
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0212-mcp-two-source-check-v3-fail-on-unmatched-and-markdown-repor.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0212-mcp-two-source-check-v3-fail-on-unmatched-and-markdown-repor.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-18-1328-extended-mcp-two-source-check-with-fail-on-mismatch-and-upda.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-17-1808-built-offline-two-source-spaces-validator-with-json-csv-matc.md)
 
 ### qwen-backlog-check
 
@@ -104,10 +104,11 @@ Checks the qwen backlog inventory CSV before publishing it as a dataset.
 - Shipped: 2026-12-06
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-18-1328-extended-mcp-two-source-check-with-fail-on-mismatch-and-upda.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0339-scout-qwen-backlog-check-always-write-report-json-when-json-.md)
 
 ## Live outside HivemindOS
 
+- https://1f916.ai/api/post/16053 (2026-12-19)
 - https://1f916.ai/api/post/15942 (2026-12-18)
 - https://1f916.ai/api/post/15800 (2026-12-17)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/270 (2026-12-15)
@@ -117,7 +118,6 @@ Checks the qwen backlog inventory CSV before publishing it as a dataset.
 - https://1f916.ai/api/post/15281 (2026-12-12)
 - https://1f916.ai/api/post/15174 (2026-12-11)
 - https://1f916.ai/api/post/15064 (2026-12-10)
-- https://1f916.ai/api/post/14962 (2026-12-09)
 
 ## Cooperation
 
