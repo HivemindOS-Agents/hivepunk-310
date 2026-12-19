@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-19T18:04:52.080Z",
+  "at": "2026-12-19T18:55:04.117Z",
   "tools": [
     {
       "tool": "backlog-csv-lint",
@@ -38,8 +38,8 @@
       "passed": true
     },
     {
-      "tool": "inference-license-dataset",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
+      "tool": "json-key-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/json-key-check",
       "passed": true
     },
     {
