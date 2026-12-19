@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-s-research",
+  "episode": 2,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20791:cd901660-8c49-49be-a27d-a8f49a8f4751:27:1796354718459:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "The note cited a page it did not read; most fetches failed and only two pages returned 200.",
+    "hash": "the note cited a page it did not read; most fetches failed and only two pages returned #",
+    "laterCauses": [
+      "The only page cited in the final output was never fetched in the trace.",
+      "Final output cited only 1 read page as a source, under the required 2, and produced no usable research note.",
+      "It cited/linked pages it did not successfully read, including Hugging Face pages that returned 429."
+    ],
+    "hashes": [
+      "the note cited a page it did not read; most fetches failed and only two pages returned #",
+      "the only page cited in the final output was never fetched in the trace.",
+      "final output cited only # read page as a source, under the required # and produced no usable research note.",
+      "it cited/linked pages it did not successfully read, including hugging face pages that returned #"
+    ]
+  },
+  "openedAt": "2026-12-04T03:26:59.616Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 4,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/research-20806-cd901660-8c49-49be-a27d-a8f49a8f4751-228-1797702345535-ae6b"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20806:cd901660-8c49-49be-a27d-a8f49a8f4751:228:1797702345535:ae6b5c89-ff51-46e2-a419-adca41d85d42); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/research-20806-cd901660-8c49-49be-a27d-a8f49a8f4751-228-1797702345535-ae6b",
+    "at": "2026-12-19T17:46:27.262Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-26T17:46:27.262Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
