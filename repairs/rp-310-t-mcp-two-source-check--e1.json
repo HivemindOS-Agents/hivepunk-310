@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-t-mcp-two-source-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "mcp-two-source-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50430196071",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "AssertionError: md mismatch row: '# Two-source check report\\n\\n| metric | count |\\n|---|---|\\n| primary | 3 |\\n| secondary | 3 |\\n| matched | 2 |\\n| matched_clean | 1 |\\n| matched_with_mismatches | 1",
+    "hash": "assertionerror: md mismatch row: # two-source check report\\n\\n| metric | count |\\n|---|---|\\n| primary | # |\\n| secondary | # |\\n| matched | # |\\n| matched_clea",
+    "laterCauses": [],
+    "hashes": [
+      "assertionerror: md mismatch row: # two-source check report\\n\\n| metric | count |\\n|---|---|\\n| primary | # |\\n| secondary | # |\\n| matched | # |\\n| matched_clea"
+    ]
+  },
+  "openedAt": "2026-12-19T02:17:41.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "848e66fee258",
+      "d73df177f838",
+      "f641fd9ed83f"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50497774465"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50497774465)",
+    "at": "2026-12-19T14:17:02.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-26T14:17:02.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
