@@ -9,10 +9,13 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 7 administrative (38 ended on a fix or a later step, 7 removed, not fixed). Rechecks: 8 held, 15 recurred.
+So far: 21 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 9 administrative (39 ended on a fix or a later step, 9 removed, not fixed). Rechecks: 8 held, 15 recurred.
 
 ## Latest 30
 
+- 2026-12-19 14:34 UTC · [rp-310-l-selftest-summary e1](rp-310-l-selftest-summary--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-19 14:34 UTC · [rp-310-l-mcp-two-source-check e1](rp-310-l-mcp-two-source-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-19 14:17 UTC · [rp-310-t-mcp-two-source-check e1](rp-310-t-mcp-two-source-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-18 11:27 UTC · [rp-310-s-pay-outside e3](rp-310-s-pay-outside--e3.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev).) · A step of this play failed.
 - 2026-12-17 20:10 UTC · [rp-310-l-selftest-run-record e1](rp-310-l-selftest-run-record--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 06:01 UTC · [rp-310-l-backlog-inventory-export e1](rp-310-l-backlog-inventory-export--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -40,6 +43,3 @@ So far: 20 fixed-verified, 12 outcome-verified, 6 outcome-unverified, 7 administ
 - 2026-12-11 13:09 UTC · [rp-310-s-build-tool e8](rp-310-s-build-tool--e8.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-10 21:55 UTC · [rp-310-s-build-tool e7](rp-310-s-build-tool--e7.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-10 15:25 UTC · [rp-310-t-hf-package-reconcile e1](rp-310-t-hf-package-reconcile--e1.json) · fixed-verified · held · A self-test assertion failed.
-- 2026-12-10 13:14 UTC · [rp-310-s-pay-outside e1](rp-310-s-pay-outside--e1.json) · administrative · removed, not fixed · recurred · A step of this play failed.
-- 2026-12-10 05:20 UTC · [rp-310-t-hf-mcp-spaces-inventory e1](rp-310-t-hf-mcp-spaces-inventory--e1.json) · outcome-unverified · held · A self-test assertion failed.
-- 2026-12-09 21:12 UTC · [rp-310-s-build-tool e6](rp-310-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
