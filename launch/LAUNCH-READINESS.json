@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-18T18:44:19.800Z",
+  "checkedAt": "2026-12-19T02:34:19.836Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-18T18:40:09.934Z"
+    "at": "2026-12-19T02:29:59.210Z"
   },
   "intent": null,
   "launched": false,
@@ -21,7 +21,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "12 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "7 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -111,8 +111,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -129,7 +129,8 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-310-s-pay-outside",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "33395eb571c3677652f8909182a1503dc395d59a1e78a584951d48190f3f8933"
+  "hash": "d9a9cb351ee7cd256f8100c9a6130871494515972e033238c875b9e7376f9bfe"
 }
