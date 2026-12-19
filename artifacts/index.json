@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T20:34:53.657Z",
+  "at": "2026-12-19T02:34:51.143Z",
   "tools": [
     {
       "tool": "backlog-csv-lint",
@@ -40,7 +40,7 @@
     {
       "tool": "mcp-two-source-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/mcp-two-source-check",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "pre-edit-test-replay",
