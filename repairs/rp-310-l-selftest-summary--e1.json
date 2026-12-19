@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-selftest-summary",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "selftest-summary",
+  "source": {
+    "type": "runner",
+    "ref": "lab:selftest-summary:hiveos evidence lab: the tool selftest-summary is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool selftest-summary is claimed (README: self-test passes) but its proof bundle at 7e6c2b5: tried, didn't hold · #1071 could not re-run it on 2026-12-12.",
+    "hash": "hiveos evidence lab: the tool selftest-summary is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool selftest-summary is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-12T09:40:07.235Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-19T14:34:02.329Z",
+    "removedWithoutClosure": false,
+    "why": "rerun: claim gone: the Lab's line for it no longer mismatches"
+  },
+  "recheckDue": "2026-12-26T14:34:02.329Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+}
