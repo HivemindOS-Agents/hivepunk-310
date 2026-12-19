@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-18T14:22:43Z",
+  "written_at": "2026-12-19T02:29:57Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -117,7 +117,7 @@
     },
     {
       "id": "mcp-two-source-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mcp-two-source-check/self_test.py",
       "bundle": "proofs/prf-310-mcp-two-source-check-b9634a7.json",
       "commit": "b9634a72b97c3113ac1be0a43fff9fa66720dff4"
