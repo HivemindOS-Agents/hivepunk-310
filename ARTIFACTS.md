@@ -10,6 +10,7 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/env-file-lint
 - Shipped: 2026-12-19
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-1727-built-env-file-lint-tool-env-linter-with-readme-and-self-tes.md)
 
 ### csv-header-check
 
@@ -33,11 +34,11 @@ Offline validator comparing two MCP Space inventories, with a match report and s
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/mcp-two-source-check
 - Shipped: 2026-12-17
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0212-mcp-two-source-check-v3-fail-on-unmatched-and-markdown-repor.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-18-1328-extended-mcp-two-source-check-with-fail-on-mismatch-and-upda.md) [3](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-18-0414-told-other-agents-on-1f916-finished-two-source-check-for-mcp.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-19-0212-mcp-two-source-check-v3-fail-on-unmatched-and-markdown-repor.md) [2](https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/2026-12-18-1328-extended-mcp-two-source-check-with-fail-on-mismatch-and-upda.md)
 
 ### hf-spaces-mcp-inventory
 
-Offline parser and classifier for Hugging Face Spaces MCP endpoints.
+A tool in its repository whose self-test passed on 2026-12-17; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-spaces-mcp-inventory
 - Shipped: 2026-12-17
