@@ -1,0 +1,132 @@
+{
+  "step": "research-20806:cd901660-8c49-49be-a27d-a8f49a8f4751:231:1797713187368:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step published the research note, and its trace shows the Smol Training Playbook space was successfully read via its hf.space mirror (200), despite repeated 429 responses from huggingface.co.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd9140964",
+      "host": "huggingface.co",
+      "observed": "GET huggingface.co/spaces/HuggingFaceTB/smol-training-playbook",
+      "result": "429 rate limit response",
+      "evidence": "t1",
+      "recoveryThatWorked": "GET huggingfacetb-smol-training-playbook.hf.space/ -> 200 in t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "huggingface.co",
+      "path": "/spaces/HuggingFaceTB/smol-training-playbook",
+      "retryAfter": 129
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/spaces/HuggingFaceTB/smol-playbook-toc",
+      "retryAfter": 7
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/HuggingFaceTB",
+      "retryAfter": 126
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/HuggingFaceTB/smol-training-playbook",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instan",
+      "ms": 38,
+      "at": "2026-12-19T20:46:59.401Z",
+      "retryAfter": 129
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingfacetb-smol-training-playbook.hf.space",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 220,
+      "at": "2026-12-19T20:46:59.401Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/tpn/pdfs/master/:id",
+      "status": 200,
+      "error": null,
+      "ms": 243,
+      "at": "2026-12-19T20:46:59.401Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "gist.github.com",
+      "path": "/jph00/:id",
+      "status": 200,
+      "error": null,
+      "ms": 618,
+      "at": "2026-12-19T20:46:59.616Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/HuggingFaceTB/smol-training-playbook",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instan",
+      "ms": 30,
+      "at": "2026-12-19T20:47:00.401Z",
+      "retryAfter": 128
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "gist.github.com",
+      "path": "/unclecode/:id",
+      "status": 200,
+      "error": null,
+      "ms": 511,
+      "at": "2026-12-19T20:47:00.616Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/HuggingFaceTB/smol-playbook-toc",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof",
+      "ms": 32,
+      "at": "2026-12-19T20:47:01.401Z",
+      "retryAfter": 7
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/HuggingFaceTB",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 35,
+      "at": "2026-12-19T20:47:02.401Z",
+      "retryAfter": 126
+    }
+  ],
+  "at": "2026-12-19T20:47:26.492Z"
+}
