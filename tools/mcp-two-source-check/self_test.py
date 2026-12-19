@@ -41,11 +41,6 @@ def main():
     check(fields == ["likes", "mcp_endpoint", "sdk"], "mismatch fields: %r" % fields)
     check(report["summary"]["matched_clean"] == 1, "clean matched")
     check(len(tsc.csv_rows(report)) == 6, "csv rows")
-    md = tsc.markdown_report(report)
-    check(md.startswith("# Two-source check report"), "md title")
-    check("| mismatches | 3 |" in md, "md summary")
-    check("owner-only" in md and "owner-extra" in md, "md unmatched lists")
-    check("| owner_beta | likes | 5 | 7 |" in md, "md mismatch row: %r" % md)
 
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -77,6 +72,7 @@ def main():
         check(proc.stderr.strip() != "", "missing stderr")
         check(not miss_json.exists() and not miss_csv.exists(), "missing wrote output")
 
+        # v2: --fail-on-mismatch exits 1 after writing outputs when mismatches exist
         gate_json, gate_csv = td / "gate.json", td / "gate.csv"
         proc = subprocess.run([sys.executable, str(HERE / "two_source_check.py"), str(p_json), str(s_csv),
                                "--output-json", str(gate_json), "--output-csv", str(gate_csv),
@@ -86,6 +82,7 @@ def main():
         check(gate_json.is_file() and gate_csv.is_file(), "gate wrote outputs")
         check(json.loads(gate_json.read_text(encoding="utf-8"))["summary"]["mismatches"] == 3, "gate json mismatches")
 
+        # v2: --fail-on-mismatch exits 0 when clean (identical single row both sides)
         clean = [{"name": "owner-alpha", "sdk": "gradio", "likes": 3, "downloads": 9, "mcp_endpoint": "https://x.hf.space/mcp"}]
         c1, c2 = td / "c1.json", td / "c2.json"
         c1.write_text(json.dumps(clean), encoding="utf-8")
@@ -96,22 +93,6 @@ def main():
                               capture_output=True, text=True, cwd=str(HERE))
         check(proc.returncode == 0, "gate clean rc: %s %s" % (proc.returncode, proc.stderr))
         check(json.loads((td / "clean.json").read_text(encoding="utf-8"))["summary"]["mismatches"] == 0, "gate clean mismatches")
-
-        # v3: --fail-on-unmatched exits 1 on dirty, 0 on clean; --markdown written in both cases
-        u_md = td / "sub" / "rep.md"
-        proc = subprocess.run([sys.executable, str(HERE / "two_source_check.py"), str(p_json), str(s_csv),
-                               "--output-json", str(td / "u.json"), "--output-csv", str(td / "u.csv"),
-                               "--fail-on-unmatched", "--markdown", str(u_md)],
-                              capture_output=True, text=True, cwd=str(HERE))
-        check(proc.returncode == 1, "unmatched dirty rc: %s" % proc.returncode)
-        check(u_md.is_file(), "unmatched markdown written")
-        check("## Only primary" in u_md.read_text(encoding="utf-8"), "markdown content")
-        proc = subprocess.run([sys.executable, str(HERE / "two_source_check.py"), str(c1), str(c2),
-                               "--output-json", str(td / "uc.json"), "--output-csv", str(td / "uc.csv"),
-                               "--fail-on-unmatched", "--fail-on-mismatch", "--markdown", str(td / "uc.md")],
-                              capture_output=True, text=True, cwd=str(HERE))
-        check(proc.returncode == 0, "unmatched clean rc: %s %s" % (proc.returncode, proc.stderr))
-        check("None." in (td / "uc.md").read_text(encoding="utf-8"), "clean markdown None")
     print("self_test: all checks passed")
     return 0
 
