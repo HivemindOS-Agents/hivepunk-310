@@ -2,10 +2,6 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-## Resting
-
-- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: search; compared: mpp-agent-data.fmf-x402.workers.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x402-bazaar-rank.x402-baza…". It is held, not tried the same way again, until 2026-12-19 00:38 UTC.
-
 ## Failures
 
 Where each of these 16 went, one place each: unrouted 11, policy_skip 2, stopped_on_rule 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
