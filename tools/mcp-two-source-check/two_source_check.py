@@ -8,7 +8,9 @@ normalised name, and writes a match report as JSON and CSV listing:
 
 --fail-on-mismatch (v2): after writing outputs, exit 1 if any mismatch
 was found (0 if clean), so the tool can be used as a gate in scripts.
-Default behaviour is unchanged: exit 0 on a successful comparison.
+--fail-on-unmatched (v3): also exit 1 if only_primary or only_secondary
+is non-empty. --markdown PATH (v3) writes a human-readable Markdown
+report. Default behaviour is unchanged: exit 0 on a successful comparison.
 
 UNTESTED until the host runner passes self_test.py alone in this folder.
 Input files are data only; nothing is fetched, posted, or published.
@@ -175,7 +177,37 @@ def csv_rows(report):
     return rows
 
 
-def write_outputs(report, json_path, csv_path):
+def _md_cell(v):
+    return str(v).replace("|", "\\|").replace("\n", " ")
+
+
+def markdown_report(report):
+    s = report["summary"]
+    lines = ["# Two-source check report", "",
+             "| metric | count |", "|---|---|",
+             "| primary | %d |" % report["primary_count"],
+             "| secondary | %d |" % report["secondary_count"],
+             "| matched | %d |" % s["matched"],
+             "| matched_clean | %d |" % s["matched_clean"],
+             "| matched_with_mismatches | %d |" % s["matched_with_mismatches"],
+             "| only_primary | %d |" % s["only_primary"],
+             "| only_secondary | %d |" % s["only_secondary"],
+             "| mismatches | %d |" % s["mismatches"], ""]
+    lines += ["## Mismatches", ""]
+    if report["mismatches"]:
+        lines += ["| name | field | primary | secondary |", "|---|---|---|---|"]
+        for m in report["mismatches"]:
+            lines.append("| %s | %s | %s | %s |" % (_md_cell(m["name"]), _md_cell(m["field"]), _md_cell(m["primary"]), _md_cell(m["secondary"])))
+    else:
+        lines.append("None.")
+    lines += ["", "## Only primary", ""]
+    lines += ["- %s" % _md_cell(n) for n in report["only_primary"]] or ["None."]
+    lines += ["", "## Only secondary", ""]
+    lines += ["- %s" % _md_cell(n) for n in report["only_secondary"]] or ["None."]
+    return "\n".join(lines) + "\n"
+
+
+def write_outputs(report, json_path, csv_path, markdown_path=None):
     json_path = Path(json_path)
     csv_path = Path(csv_path)
     if json_path.parent and str(json_path.parent) not in ("", "."):
@@ -187,6 +219,11 @@ def write_outputs(report, json_path, csv_path):
         writer = csv.DictWriter(fh, fieldnames=["name", "status", "field", "primary_value", "secondary_value"])
         writer.writeheader()
         writer.writerows(csv_rows(report))
+    if markdown_path:
+        mp = Path(markdown_path)
+        if mp.parent and str(mp.parent) not in ("", "."):
+            mp.parent.mkdir(parents=True, exist_ok=True)
+        mp.write_text(markdown_report(report), encoding="utf-8")
 
 
 def main(argv=None):
@@ -199,6 +236,10 @@ def main(argv=None):
     ap.add_argument("--output-csv", "--csv-out", "--csv", dest="output_csv", default="report.csv")
     ap.add_argument("--fail-on-mismatch", action="store_true",
                     help="exit 1 after writing outputs if any field mismatch was found")
+    ap.add_argument("--fail-on-unmatched", action="store_true",
+                    help="exit 1 after writing outputs if any row is only in one source")
+    ap.add_argument("--markdown", dest="markdown_path", default=None,
+                    help="also write a Markdown report to this path")
     args = ap.parse_args(argv)
     primary = args.primary_opt or args.primary
     secondary = args.secondary_opt or args.secondary
@@ -214,9 +255,15 @@ def main(argv=None):
     except Exception as exc:
         print("error: could not read input: %s" % exc, file=sys.stderr)
         return 2
-    write_outputs(report, args.output_json, args.output_csv)
+    try:
+        write_outputs(report, args.output_json, args.output_csv, args.markdown_path)
+    except OSError as exc:
+        print("error: cannot write output: %s" % exc, file=sys.stderr)
+        return 2
     print(json.dumps(report["summary"], sort_keys=True))
     if args.fail_on_mismatch and report["summary"]["mismatches"] > 0:
+        return 1
+    if args.fail_on_unmatched and (report["summary"]["only_primary"] + report["summary"]["only_secondary"]) > 0:
         return 1
     return 0
 
