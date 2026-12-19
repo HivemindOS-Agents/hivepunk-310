@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-30 tools, each with its own folder under `tools/`.
+31 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -26,7 +26,8 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-package-reconcile`](./tools/hf-package-reconcile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-spaces-mcp-inventory`](./tools/hf-spaces-mcp-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-unanswered-discussions`](./tools/hf-unanswered-discussions/): opportunity: opp-310-24 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`inference-license-dataset`](./tools/inference-license-dataset/): Build dataset rows about inference licensing from a committed fixture, (self-test passes; canonical artifact: this folder at its newest commit)
+- [`inference-license-dataset`](./tools/inference-license-dataset/): Build dataset rows about inference licensing from a committed fixture, (has a self-test; canonical artifact: this folder at its newest commit)
+- [`json-key-check`](./tools/json-key-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-line-validator`](./tools/jsonl-line-validator/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-two-source-check`](./tools/mcp-two-source-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`pre-edit-test-replay`](./tools/pre-edit-test-replay/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
