@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "310",
+  "repair": "rp-310-t-fixture-parity",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-13T14:45:04.000Z",
+  "window": [
+    "2026-12-13T14:45:04.000Z",
+    "2026-12-20T14:45:04.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 1,
+  "verdict": "held",
+  "firstRecurrence": "2026-12-13T19:20:50.000Z",
+  "reopened": true
+}
