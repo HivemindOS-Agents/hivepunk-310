@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-20T02:44:40Z",
+  "written_at": "2026-12-20T08:47:20Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,7 +12,7 @@
   "tools": [
     {
       "id": "backlog-csv-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/backlog-csv-lint/self_test.py",
       "bundle": "proofs/prf-310-backlog-csv-lint-118efa7.json",
       "commit": "118efa786eec00f4cdabaab3d7812c4bebc4b47b"
@@ -226,6 +226,13 @@
       "self_test": "tools/text-json-reconcile-check/self_test.py",
       "bundle": "proofs/prf-310-text-json-reconcile-check-2eaa42e.json",
       "commit": "2eaa42ee38e39d614181a58e492ea17726081b7d"
+    },
+    {
+      "id": "trailing-space-check",
+      "says": "self-test passes",
+      "self_test": "tools/trailing-space-check/self_test.py",
+      "bundle": "proofs/prf-310-trailing-space-check-8d894ae.json",
+      "commit": "8d894ae82c8995e4dcaf2b4be04cc335d408581a"
     },
     {
       "id": "two-source-check",
