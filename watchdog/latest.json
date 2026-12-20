@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-19T00:08:30.344Z",
+  "at": "2026-12-20T00:00:57.910Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -65,16 +65,6 @@
       "firstSeen": "2026-12-16T00:09:35.615Z"
     },
     {
-      "id": "wd-310-D2-undelivered:research",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "research",
-      "detail": "Its repair of research has 4 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-16T00:09:35.615Z"
-    },
-    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -99,16 +89,16 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
-      "id": "wd-310-D22-tools/hf-mcp-dataset-builder/hf_mcp_dataset_builder.py",
+      "id": "wd-310-D22-tools/qwen-backlog-check/report.json",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/hf-mcp-dataset-builder/hf_mcp_dataset_builder.py",
-      "detail": "A step said it built tools/hf-mcp-dataset-builder/hf_mcp_dataset_builder.py; it is not in the commit.",
+      "subject": "tools/qwen-backlog-check/report.json",
+      "detail": "A step said it built tools/qwen-backlog-check/report.json; it is not in the commit.",
       "evidence": [
-        "step 2026-12-17T15:34Z"
+        "step 2026-12-19T05:38Z"
       ],
-      "firstSeen": "2026-12-18T00:12:12.623Z"
+      "firstSeen": "2026-12-20T00:00:57.910Z"
     },
     {
       "id": "wd-310-D23-owner",
@@ -116,49 +106,31 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "10 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: let the host run self_test\".",
+      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 self_test\".",
       "evidence": [
-        "step 2026-12-18T05:24Z",
-        "step 2026-12-18T01:56Z",
-        "step 2026-12-17T22:11Z",
-        "step 2026-12-17T18:08Z"
+        "step 2026-12-19T18:15Z",
+        "step 2026-12-19T17:27Z",
+        "step 2026-12-19T14:17Z",
+        "step 2026-12-19T11:07Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
-      "firstSeen": "2026-12-17T00:16:21.201Z"
+      "id": "wd-310-D2-undelivered:research",
+      "check": "D2",
+      "subject": "research",
+      "firstSeen": "2026-12-16T00:09:35.615Z"
     },
     {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
-      "firstSeen": "2026-12-17T00:16:21.201Z"
-    },
-    {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-lint",
-      "firstSeen": "2026-12-18T00:12:12.623Z"
-    },
-    {
-      "id": "wd-310-D13-https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/inference-license-dataset",
-      "firstSeen": "2026-12-17T00:16:21.201Z"
-    },
-    {
-      "id": "wd-310-D22-tools/hf-mcp-fixture-builder/self_test.py",
+      "id": "wd-310-D22-tools/hf-mcp-dataset-builder/hf_mcp_dataset_builder.py",
       "check": "D22",
-      "subject": "tools/hf-mcp-fixture-builder/self_test.py",
-      "firstSeen": "2026-12-17T00:16:21.201Z"
+      "subject": "tools/hf-mcp-dataset-builder/hf_mcp_dataset_builder.py",
+      "firstSeen": "2026-12-18T00:12:12.623Z"
     }
   ],
-  "said": "7 found",
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 4358
+  "elapsedMs": 3184
 }
