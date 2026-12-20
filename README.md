@@ -6,11 +6,11 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-32 tools, each with its own folder under `tools/`.
+33 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
-- [`backlog-csv-lint`](./tools/backlog-csv-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`backlog-csv-lint`](./tools/backlog-csv-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`backlog-csv-validator`](./tools/backlog-csv-validator/): Stdlib-only validator for a backlog_inventory.csv file. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`backlog-hf-export`](./tools/backlog-hf-export/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`backlog-inventory-export`](./tools/backlog-inventory-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -41,6 +41,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`selftest-run-record`](./tools/selftest-run-record/): Turn a self-test output text file (such as a host-written (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-summary`](./tools/selftest-summary/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-json-reconcile-check`](./tools/text-json-reconcile-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`trailing-space-check`](./tools/trailing-space-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`two-source-check`](./tools/two-source-check/): Check that FACT claims in a research receipt cite sources from at (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
