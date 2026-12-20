@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-20T06:02:30.571Z",
+  "at": "2026-12-20T11:44:52.987Z",
   "tools": [
     {
       "tool": "backlog-inventory-export",
@@ -28,6 +28,11 @@
       "passed": true
     },
     {
+      "tool": "input-presence-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/input-presence-check",
+      "passed": true
+    },
+    {
       "tool": "json-key-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/json-key-check",
       "passed": true
@@ -45,11 +50,6 @@
     {
       "tool": "mcp-two-source-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/mcp-two-source-check",
-      "passed": true
-    },
-    {
-      "tool": "pre-edit-test-replay",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
       "passed": true
     },
     {
