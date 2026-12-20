@@ -1,0 +1,47 @@
+{
+  "step": "own-outside-20261220T090426Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: the x402 directory listed no service under the cap for this step (capability: search; compared: none). Nothing was paid.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched the x402 discovery endpoint and the vetted services list, found no service under the spending cap, paid nothing, and reported the skip with the comparison result.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 906,
+      "at": "2026-12-20T09:04:26.922Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 6,
+      "at": "2026-12-20T09:04:27.828Z"
+    }
+  ],
+  "at": "2026-12-20T09:04:34.645Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-outside-20261220T090426Z:2026-12-20T09:04:34.645Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
