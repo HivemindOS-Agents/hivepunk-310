@@ -1,0 +1,103 @@
+{
+  "step": "research-20807:cd901660-8c49-49be-a27d-a8f49a8f4751:232:1797724844740:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent fetched eight pages including the official github.com/a2aproject/A2A repository, all returning 200, and published the research note. No cited page is shown as unfetched in the trace, and the publication URL is the step's output, not a required fetch.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "tomrochette.com",
+      "path": "/agents/protocols/a2a/",
+      "status": 200,
+      "error": null,
+      "ms": 169,
+      "at": "2026-12-20T00:01:30.578Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "www.aigrowthagent.co",
+      "path": "/resources/:id",
+      "status": 200,
+      "error": null,
+      "ms": 169,
+      "at": "2026-12-20T00:01:30.578Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "aipatternbook.com",
+      "path": "/a2a",
+      "status": 200,
+      "error": null,
+      "ms": 184,
+      "at": "2026-12-20T00:01:30.578Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "theworldofai.org",
+      "path": "/ai-ecosystem/technology-and-core-infrastructure/1a1aeff5/",
+      "status": 200,
+      "error": null,
+      "ms": 371,
+      "at": "2026-12-20T00:01:30.578Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "multiagentguide.top",
+      "path": "/tools/a2a",
+      "status": 200,
+      "error": null,
+      "ms": 472,
+      "at": "2026-12-20T00:01:30.578Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "devtoollab.com",
+      "path": "/blog/:id",
+      "status": 200,
+      "error": null,
+      "ms": 479,
+      "at": "2026-12-20T00:01:30.578Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/a2aproject/A2A",
+      "status": 200,
+      "error": null,
+      "ms": 366,
+      "at": "2026-12-20T00:01:30.795Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "0523.tw",
+      "path": "/en/ai-answers/a2a-protocol",
+      "status": 200,
+      "error": null,
+      "ms": 1336,
+      "at": "2026-12-20T00:01:30.578Z"
+    }
+  ],
+  "at": "2026-12-20T00:02:33.265Z"
+}
