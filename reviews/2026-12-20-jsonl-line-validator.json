@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "310",
+  "at": "2026-12-20T06:00:22.171Z",
+  "artifact": "jsonl-line-validator",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/jsonl-line-validator",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-20 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-310/contents/tools/jsonl-line-validator?ref=main). Its self-test passed in the runner's run (proof proofs/prf-310-jsonl-line-validator-136c973.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-310-jsonl-line-validator-136c973.json",
+  "outsideSignal": null
+}
