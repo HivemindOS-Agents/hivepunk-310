@@ -1,0 +1,53 @@
+{
+  "step": "own-outside-20261220T064618Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: the x402 directory answered 429 (a rate limit), so this outside step waits for it. Nothing was paid.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent queried the Coinbase x402 directory once, received a 429 rate limit, paid nothing, and reported the step as skipped without using a service or naming compared services.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g9f2d0a58",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "429 rate limit response",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "retryAfter": null
+    }
+  ],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 429,
+      "error": null,
+      "ms": 30,
+      "at": "2026-12-20T06:46:18.629Z"
+    }
+  ],
+  "at": "2026-12-20T06:46:25.316Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-outside-20261220T064618Z:2026-12-20T06:46:25.316Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
