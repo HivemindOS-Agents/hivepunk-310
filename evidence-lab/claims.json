@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-19T20:34:52Z",
+  "written_at": "2026-12-20T02:44:40Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -75,7 +75,7 @@
     },
     {
       "id": "fixture-parity",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/fixture-parity/self_test.py",
       "bundle": "proofs/prf-310-fixture-parity-de128e9.json",
       "commit": "de128e953dde0fa8a10e2b50e8ca51d79a4b93c7"
@@ -142,6 +142,13 @@
       "self_test": "tools/jsonl-line-validator/self_test.py",
       "bundle": "proofs/prf-310-jsonl-line-validator-136c973.json",
       "commit": "136c97333866209554665e3c01398edfd4a7b57d"
+    },
+    {
+      "id": "line-count-check",
+      "says": "self-test passes",
+      "self_test": "tools/line-count-check/self_test.py",
+      "bundle": "proofs/prf-310-line-count-check-aa37017.json",
+      "commit": "aa37017dd896f79d1ab939f0e4504b01895adc5b"
     },
     {
       "id": "mcp-two-source-check",
