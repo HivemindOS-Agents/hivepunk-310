@@ -1,0 +1,131 @@
+{
+  "step": "ceiling:cd901660-8c49-49be-a27d-a8f49a8f4751:242:1797797189733",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent checked hub-docs via GET requests and searched open issues, but made no POST to create an issue. Its final output states it skipped proposing a fix for today, so the step's job was not done.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "ge1478cdf",
+      "host": "api.github.com",
+      "observed": "GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4"
+    },
+    {
+      "id": "gb4ae207d",
+      "host": "api.github.com",
+      "observed": "GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t5"
+    },
+    {
+      "id": "g6eb77d7b",
+      "host": "api.github.com",
+      "observed": "GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t6"
+    }
+  ],
+  "failureClass": "OTHER",
+  "causeHash": "cdffc4fb5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 240,
+      "at": "2026-12-20T20:06:15.840Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs",
+      "status": 200,
+      "error": null,
+      "ms": 393,
+      "at": "2026-12-20T20:06:22.854Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/readme",
+      "status": 200,
+      "error": null,
+      "ms": 171,
+      "at": "2026-12-20T20:06:23.854Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 118,
+      "at": "2026-12-20T20:06:24.854Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 123,
+      "at": "2026-12-20T20:06:25.854Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 116,
+      "at": "2026-12-20T20:06:26.854Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/issues",
+      "status": 200,
+      "error": null,
+      "ms": 602,
+      "at": "2026-12-20T20:06:27.854Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 221,
+      "at": "2026-12-20T20:06:28.854Z"
+    }
+  ],
+  "at": "2026-12-20T20:06:35.553Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-242-1797797189733:2026-12-20T20:06:35.553Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
