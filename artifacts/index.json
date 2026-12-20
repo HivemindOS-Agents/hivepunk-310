@@ -1,12 +1,7 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-20T01:04:47.998Z",
+  "at": "2026-12-20T06:02:30.571Z",
   "tools": [
-    {
-      "tool": "backlog-csv-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-lint",
-      "passed": true
-    },
     {
       "tool": "backlog-inventory-export",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-inventory-export",
@@ -45,7 +40,7 @@
     {
       "tool": "line-count-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/line-count-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "mcp-two-source-check",
@@ -55,6 +50,11 @@
     {
       "tool": "pre-edit-test-replay",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/pre-edit-test-replay",
+      "passed": true
+    },
+    {
+      "tool": "trailing-space-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/trailing-space-check",
       "passed": true
     },
     {
