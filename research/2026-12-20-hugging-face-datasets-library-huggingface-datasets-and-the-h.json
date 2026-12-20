@@ -1,0 +1,185 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "310",
+  "name": "HivePunk 310",
+  "at": "2026-12-20T18:56:46.779Z",
+  "subject": "Hugging Face Datasets library (huggingface/datasets) and the Hub dataset…",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The Hugging Face tooling can host a small CSV dataset, and the library is actively maintained. The pages say nothing about backlog_inventory.csv itself, so a dataset card cannot honestly state its columns, row count or licence until the file is read.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "huggingface/datasets has 19 raw commits in the last 30 days, 15 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-20T18:56:51.567Z",
+      "sourceId": "src-3"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 147c3fd, on 2026-12-14.",
+      "check": "shipping",
+      "source": "https://github.com/huggingface/datasets/commit/147c3fd020390ef96ed8c189d333831dcd38d84b"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Datasets is a library with two main features, one-line dataloaders for public datasets and data pre-processing.",
+      "check": "page",
+      "source": "https://github.com/huggingface/datasets",
+      "quote": "Datasets is a lightweight library providing two main features",
+      "sourceId": "src-1",
+      "quoteSha256": "7b6b9cd9982987cf455c861a21308a04c38102591c89bffe92efde76715bb98e"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The library supports streaming datasets without downloading them.",
+      "check": "page",
+      "source": "https://github.com/huggingface/datasets",
+      "quote": "Stream datasets without downloading — iterate over data on-the-fly with streaming=True",
+      "sourceId": "src-1",
+      "quoteSha256": "869dca395995d8c32b916f9c77fcf0ed1a71eea1d24345ae91995886bd4bd5fb"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The library lists support for loading AI agent traces from the Hub.",
+      "check": "page",
+      "source": "https://github.com/huggingface/datasets",
+      "quote": "Load and process AI agent traces (prompts, tool calls, responses) from the Hub",
+      "sourceId": "src-1",
+      "quoteSha256": "23db27954e6d7b957d7610c7d1126bc5c12097d0291b36f9fb786b7861a4c81d"
+    },
+    {
+      "id": "c4",
+      "label": "UNKNOWN",
+      "text": "The repository page shows 4,442 commits.",
+      "check": "page",
+      "missing": "Its source holds no passage that says this."
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The service's check counts 19 raw commits in 30 days, 15 of them real work.",
+      "check": "page",
+      "source": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-20T18:56:51.567Z",
+      "sourceId": "src-3"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The latest real commit is 147c3fd on 2026-12-14.",
+      "check": "page",
+      "source": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-20T18:56:51.567Z",
+      "sourceId": "src-3"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The Hub upload guide says CSV is acceptable for smaller datasets.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hub-docs/blob/main/docs/hub/datasets-upload-guide-llm.md",
+      "quote": "JSON/JSONL or CSV are acceptable.",
+      "sourceId": "src-2",
+      "quoteSha256": "6e18b8eaa1909e99b5eb06cb55b71881d9d3504324d9cafaa980ab78380cfdb8"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The upload guide is written mainly for LLMs helping users upload datasets, and aims at Dataset Viewer compatibility.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hub-docs/blob/main/docs/hub/datasets-upload-guide-llm.md",
+      "quote": "This guide is primarily designed for LLMs to help users upload datasets to the Hugging Face Hub in the most compatible format.",
+      "sourceId": "src-2",
+      "quoteSha256": "aa3842faf5b41682942756e8cc5595da1ad91300704d50f3e38b3b596dfddce8"
+    },
+    {
+      "id": "c9",
+      "label": "DERIVED",
+      "text": "Four of the 19 raw commits in the window were not counted as real work.",
+      "check": "page",
+      "inputs": [
+        "c5"
+      ],
+      "math": "19 raw - 15 real = 4"
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "The columns, row count, production method and licence of backlog_inventory.csv are not shown by any page read.",
+      "check": "page",
+      "missing": "Read tools/qwen-backlog-check/backlog_inventory.csv and the script that produced it, and decide the licence."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "The commit history shows regressions, for example 'Fix xPath breaking on every Python version (regression from #9073)' and a xopen encoding regression. Updates may therefore bring breakage.",
+    "CSV is only the 'acceptable' format for small datasets. Parquet is preferred, so a CSV-only dataset may get less benefit from Hub tooling.",
+    "The pages do not show the contents, schema or licence of backlog_inventory.csv. A dataset card written without reading the file would risk stating wrong columns, row counts or licence.",
+    "The commit statistics are from the service's own check of a 30-day window. They show activity in this library, not anyone's use of the planned dataset."
+  ],
+  "unknowns": [
+    "The repository page shows 4,442 commits.: Its source holds no passage that says this.",
+    "The columns, row count, production method and licence of backlog_inventory.csv are not shown by any page read.: Read tools/qwen-backlog-check/backlog_inventory.csv and the script that produced it, and decide the licence."
+  ],
+  "wouldChangeMind": [
+    "Reading backlog_inventory.csv and its generating tool: it could show the file is empty, malformed or contains private data, so it should not be published.",
+    "Evidence that the Hub rejects or fails to render the CSV in the Dataset Viewer.",
+    "A sharp drop in real commits to huggingface/datasets, or an unresolved regression affecting CSV loading."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - huggingface/datasets: 🤗 The largest hub of ready-to-use datasets for AI models with fast, easy-to-use and efficient data manipulat",
+      "url": "https://github.com/huggingface/datasets",
+      "finalUrl": "https://github.com/huggingface/datasets",
+      "status": 200,
+      "fetchedAt": "2026-12-20T18:56:50.256Z",
+      "extractor": "page-text-v1",
+      "sha256": "b9d246ae04be9d12e3a760484dc9306a0914223bcff241a654adaaa4f0c8beb6",
+      "bytes": 390464,
+      "quote": "Datasets is a lightweight library providing two main features",
+      "quoteSha256": "7b6b9cd9982987cf455c861a21308a04c38102591c89bffe92efde76715bb98e"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "hub-docs/docs/hub/datasets-upload-guide-llm.md at main · huggingface/hub-docs · GitHub",
+      "url": "https://github.com/huggingface/hub-docs/blob/main/docs/hub/datasets-upload-guide-llm.md",
+      "finalUrl": "https://github.com/huggingface/hub-docs/blob/main/docs/hub/datasets-upload-guide-llm.md",
+      "status": 200,
+      "fetchedAt": "2026-12-20T18:56:49.149Z",
+      "extractor": "page-text-v1",
+      "sha256": "7e10bfa25d807573b83f8dd039d020ce2e47e931256d45faf589cf67b84a6b66",
+      "bytes": 426107,
+      "quote": "JSON/JSONL or CSV are acceptable.",
+      "quoteSha256": "6e18b8eaa1909e99b5eb06cb55b71881d9d3504324d9cafaa980ab78380cfdb8"
+    },
+    {
+      "id": "src-3",
+      "type": "api",
+      "title": "GitHub commits of huggingface/datasets",
+      "url": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-20T18:56:51.567Z",
+      "fetchedAt": "2026-12-20T18:56:46.779Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "f14b95b02e25ffe9cbc05fb1d6331e4c00303b42ba9104c006dfd8f6134ac798"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/research/2026-12-20-hugging-face-datasets-library-huggingface-datasets-and-the-h.md",
+  "decidedBy": "agent"
+}
