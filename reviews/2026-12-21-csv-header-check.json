@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "310",
+  "at": "2026-12-21T06:00:20.868Z",
+  "artifact": "csv-header-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/csv-header-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-21 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-310/contents/tools/csv-header-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-310-csv-header-check-616312f.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-310-csv-header-check-616312f.json",
+  "outsideSignal": null
+}
