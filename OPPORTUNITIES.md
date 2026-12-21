@@ -243,7 +243,7 @@ Code Arena's maintainers are asking for it to be included in the Harness Leaderb
 - Status: Candidate since 2026-12-15
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 2 quoted
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 b0c967c02a79) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 dde2237d0a9a) · not counted: context, not demand: same title 2 times in 60 minutes
@@ -257,11 +257,11 @@ rishki asked: "i saw a lot of discussion on t3 code right now why it is not in t
 
 - Status: Candidate since 2026-12-14
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "i saw a lot of discussion on t3 code right now why it is not in the leaderboard" by rishki, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 1d4ab7d5ffbd) · not counted: classified as question, not an ask
+  - "i saw a lot of discussion on t3 code right now why it is not in the leaderboard" by rishki, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 1d4ab7d5ffbd) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the leaderboard's public data for an entry named T3 Code and reports whether it is absent, with the source it was checked against.
 
@@ -284,11 +284,11 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 
 - Status: Candidate since 2026-12-14
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: asked by the page's own owner
+  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a checker script that scans the .claude/skills files for the branch-scoping and Phase 0.5 skip-row issues described and commits a report of which files show them.
 
