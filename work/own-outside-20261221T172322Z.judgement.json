@@ -1,0 +1,52 @@
+{
+  "step": "own-outside-20261221T172322Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com, swishrjobs.com).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched the vetted x402 discovery service and checked the vetted services list, then reported no outside service under $1 fits the code capability and named the services compared: api.aiskills402.com and swishrjobs.com.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 593,
+      "at": "2026-12-21T17:23:22.862Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 9,
+      "at": "2026-12-21T17:23:23.455Z"
+    }
+  ],
+  "at": "2026-12-21T17:23:30.424Z",
+  "compared": [
+    "api.aiskills402.com",
+    "swishrjobs.com"
+  ],
+  "judgeRunId": "run-judge:310:own-outside-20261221T172322Z:2026-12-21T17:23:30.424Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "ojEgfqdvQIQrtlaEUMKzhVUx7RUDim7k/QNXpp893YQFCSrEMurTrNK/JIRdvVLR9moxj66A3fC3w73cTHwvDw=="
+  }
+}
