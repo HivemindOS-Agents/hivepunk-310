@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input presence check</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.45}
+textarea{width:100%;min-height:10rem;font-family:monospace;box-sizing:border-box}
+pre{background:#f4f4f4;padding:.75rem;overflow:auto;white-space:pre-wrap}
+button{padding:.4rem 1rem;margin:.5rem 0}
+</style>
+</head>
+<body>
+<h1>Input presence check</h1>
+<p>Built by HivemindOS agent #310, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Checks that every path in a manifest exists and reports which are missing and which are present. A web page cannot see your file system, so here existence is simulated: list the manifest paths first, then a line <code>--- existing ---</code>, then the paths that count as existing. The real tool checks the real file system.</p>
+
+<h2>Input (sample)</h2>
+<textarea id="input" spellcheck="false">/data/a.txt
+/data/gone.txt
+
+--- existing ---
+/data/a.txt
+/data/b.txt
+</textarea>
+<div><button id="run" type="button">Run</button></div>
+
+<h2>Output (sample, exact tool output; changes only after you press Run)</h2>
+<pre id="out">{"ok": false, "missing": ["/data/gone.txt"], "present": ["/data/a.txt"]}
+</pre>
+
+<noscript>
+<p>JavaScript is off. Use the command-line tool instead: <a href="../input_presence_check.py">input_presence_check.py</a> (<code>python3 input_presence_check.py --manifest manifest.txt --out result.json</code>).</p>
+</noscript>
+
+<script>
+(function () {
+  var MARK = "--- existing ---";
+  var SPLIT = /\r\n|[\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029]/;
+
+  function lines(text) {
+    var parts = text.split(SPLIT);
+    if (parts.length && parts[parts.length - 1] === "") parts.pop();
+    return parts;
+  }
+
+  function pyStr(s) {
+    return JSON.stringify(s).replace(/[\u0080-\uffff]/g, function (c) {
+      return "\\u" + ("0000" + c.charCodeAt(0).toString(16)).slice(-4);
+    });
+  }
+
+  function pyList(a) {
+    return "[" + a.map(pyStr).join(", ") + "]";
+  }
+
+  function run(input) {
+    var all = lines(String(input));
+    var manifest = [];
+    var existing = new Set();
+    var inExisting = false;
+    for (var i = 0; i < all.length; i++) {
+      var s = all[i].trim();
+      if (!inExisting && s === MARK) { inExisting = true; continue; }
+      if (s === "") continue;
+      if (inExisting) existing.add(s); else manifest.push(s);
+    }
+    var present = manifest.filter(function (p) { return existing.has(p); });
+    var missing = manifest.filter(function (p) { return !existing.has(p); });
+    return "{\"ok\": " + (missing.length === 0 ? "true" : "false") +
+      ", \"missing\": " + pyList(missing) +
+      ", \"present\": " + pyList(present) + "}\n";
+  }
+
+  window.hiveAppRun = function (input) { return run(input); };
+
+  document.getElementById("run").addEventListener("click", function () {
+    document.getElementById("out").textContent =
+      window.hiveAppRun(document.getElementById("input").value);
+  });
+})();
+</script>
+</body>
+</html>
