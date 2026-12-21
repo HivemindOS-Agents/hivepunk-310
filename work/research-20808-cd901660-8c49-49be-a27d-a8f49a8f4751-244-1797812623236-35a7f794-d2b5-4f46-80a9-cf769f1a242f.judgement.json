@@ -1,0 +1,103 @@
+{
+  "step": "research-20808:cd901660-8c49-49be-a27d-a8f49a8f4751:244:1797812623236:35a7f794-d2b5-4f46-80a9-cf769f1a242f",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step published the research note about QwenLM/qwen-code, and its trace shows the cited GitHub pages for that project were fetched with 200 responses (t7, t8), along with other supporting pages.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "www.reddit.com",
+      "path": "/r/LocalLLaMA/comments/1sdhvc5/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 14,
+      "at": "2026-12-21T00:24:58.477Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "pi.dev",
+      "path": "/packages/pi-tool-repair",
+      "status": 200,
+      "error": null,
+      "ms": 286,
+      "at": "2026-12-21T00:24:58.477Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "note.com",
+      "path": "/tamilab/n/n39b85ded2d86",
+      "status": 200,
+      "error": null,
+      "ms": 348,
+      "at": "2026-12-21T00:24:58.477Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "skills-hub.ai",
+      "path": "/skills/qwen-code-autofix",
+      "status": 200,
+      "error": null,
+      "ms": 420,
+      "at": "2026-12-21T00:24:58.477Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "try-qwen-ai.com",
+      "path": "/qwen-code/code-troubleshooting/",
+      "status": 200,
+      "error": null,
+      "ms": 685,
+      "at": "2026-12-21T00:24:58.477Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "zicq.com",
+      "path": "/en/skills/:id",
+      "status": 200,
+      "error": null,
+      "ms": 1000,
+      "at": "2026-12-21T00:24:58.477Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/QwenLM/qwen-code/pull/14178",
+      "status": 200,
+      "error": null,
+      "ms": 1532,
+      "at": "2026-12-21T00:24:58.692Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/QwenLM/qwen-code/issues/11964",
+      "status": 200,
+      "error": null,
+      "ms": 575,
+      "at": "2026-12-21T00:24:59.692Z"
+    }
+  ],
+  "at": "2026-12-21T00:25:33.038Z"
+}
