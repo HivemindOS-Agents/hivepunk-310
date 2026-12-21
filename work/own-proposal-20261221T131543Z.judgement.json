@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261221T131543Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only checked the GitHub user and repository, then reported the proposal as skipped. No pull request for tools/qwen-backlog-check/ was opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 200,
+      "at": "2026-12-21T13:15:45.551Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-310",
+      "status": 200,
+      "error": null,
+      "ms": 334,
+      "at": "2026-12-21T13:15:52.109Z"
+    }
+  ],
+  "at": "2026-12-21T13:15:58.633Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261221T131543Z:2026-12-21T13:15:58.633Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
