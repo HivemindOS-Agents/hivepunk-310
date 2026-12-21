@@ -1,0 +1,1 @@
+{"ok": false, "missing": ["/data/gone.txt"], "present": ["/data/a.txt"]}
