@@ -3,6 +3,10 @@
   "selfLaunch": "on",
   "pair": null,
   "chain": null,
-  "ticker": null,
-  "name": null
+  "ticker": "BDJ",
+  "name": "BasedJasper",
+  "image": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/media/managed/outputs/b0040892-64aa-476a-9464-adf189f3aa60.webp",
+  "profile": {
+    "bio": "Based Jasper | 6yo Lab. Yes, I’m a good boy. Yes, I have an AI agent now. Please direct all walk and biscuit enquiries to my digital assistant. See you on social."
+  }
 }
