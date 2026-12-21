@@ -31,7 +31,6 @@ Where each of these 15 went, one place each: unrouted 12, policy_skip 1, repair 
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: medium.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-21 18:57 UTC, and never worked around.
 - api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 in t2 · evidence work/own-proposal-20261221T120607Z.judgement.json#t1 · 2026-12-21 12:06 UTC · seen 4 times · hits 13, misses 3
 - huggingface.co: GET /Qwen/Qwen3.6-35B-A3B/discussions/51 → 429 rate limit response · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-246-1797846414637.judgement.json#t1 · 2026-12-21 09:47 UTC · hits 0, misses 0
 - github.com: GET /acoliver/gone/issues/133 → 404 response · Worked: GET github.com/zkaelxz/U00/pull/1226 -> 200 · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-246-1797846414637.judgement.json#t7 · 2026-12-21 09:47 UTC · hits 4, misses 0
