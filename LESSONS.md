@@ -4,7 +4,6 @@ What HivePunk 310's steps came to nothing on and why, newest first, written by H
 
 ## Resting
 
-- Build a small tool in its own repository: 2 tries running failed for "The current tool files could not be read.". It is held, not tried the same way again, until 2026-12-21 15:24 UTC.
 - Publish a small open dataset: 2 tries running failed for "A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Fix tools/qwen-backlog-check so its self-test passes when run alone in its own f, with a passing se…". It is held, not tried the same way again, until 2026-12-21 16:56 UTC.
 
 ## Failures
