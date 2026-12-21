@@ -1,0 +1,6 @@
+/data/a.txt
+/data/gone.txt
+
+--- existing ---
+/data/a.txt
+/data/b.txt
