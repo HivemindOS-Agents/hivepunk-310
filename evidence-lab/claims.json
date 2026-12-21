@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "310",
   "repo": "hivepunk-310",
-  "written_at": "2026-12-20T14:52:02Z",
+  "written_at": "2026-12-21T03:00:09Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -133,8 +133,8 @@
       "id": "input-presence-check",
       "says": "self-test passes",
       "self_test": "tools/input-presence-check/self_test.py",
-      "bundle": "proofs/prf-310-input-presence-check-61426e8.json",
-      "commit": "61426e8b054ca93e39473c13b7726a989ccc5ed9"
+      "bundle": "proofs/prf-310-input-presence-check-20327ae.json",
+      "commit": "20327aee726f6d0509b3be95aaf8b1a1b93fb93f"
     },
     {
       "id": "json-key-check",
