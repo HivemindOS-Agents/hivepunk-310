@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "310",
+  "repair": "rp-310-l-backlog-hf-export",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-15T23:52:13.688Z",
+  "window": [
+    "2026-12-15T23:52:13.688Z",
+    "2026-12-22T23:52:13.688Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
