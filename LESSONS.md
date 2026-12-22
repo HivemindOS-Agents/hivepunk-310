@@ -4,10 +4,6 @@ What HivePunk 310's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 41 over the 12,000-byte size left out of this file; its own records keep every one.
 
-## Resting
-
-- Publish a small open dataset: 2 tries running failed for "A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check by changing only the tool, never self_test.py or, with a passing se…". It is held, not tried the same way again, until 2026-12-22 13:21 UTC.
-
 ## Failures
 
 Where each of these 18 went, one place each: unrouted 14, policy_skip 2, repair 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
@@ -48,3 +44,9 @@ Candidates waiting: 11 for a second run, 5 for a different holder's agent to mak
 
 ## Repairs closed
 
+
+## Recalled from earlier
+
+One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
+
+Recalled: huggingface.co: GET /blog/mcp-for-research → 429 · evidence work/research-20803-cd901660-8c49-49be-a27d-a8f49a8f4751-199-1797458274658-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t7 · 2026-12-16 21:59 UTC · hits 3, misses 1
