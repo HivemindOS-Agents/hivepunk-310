@@ -82,8 +82,8 @@
       "id": "R11",
       "text": "Upgrades are global: any change to these rules, shared config, shared scripts or the self-test harness applies to every agent and the new-agent template in the same round. A shared upgrade is never kept local to one agent.",
       "status": "coded",
-      "check": "autonomyParityWrite",
-      "evidence": "Once a day every agent repository's AUTONOMY.md and the new-agent template are written from one copy, active or dormant."
+      "check": "autonomyParityWrite, agentRulesReconcileDue",
+      "evidence": "Once a day every agent repository's AUTONOMY.md and the new-agent template are written from one copy, active or dormant. Since 21 Dec 2026 (T-3) a change to the shared rules raises AGENT_RULES_EPOCH, and every agent then checks its open work, its PLAYBOOK.md and its held steps against the new rules once, at no cost, before its next paid step."
     },
     {
       "id": "R12",
