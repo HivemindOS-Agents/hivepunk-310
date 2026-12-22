@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "310",
+  "at": "2026-12-22T06:00:20.741Z",
+  "artifact": "json-key-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/json-key-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-22 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-310/contents/tools/json-key-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-310-json-key-check-8628848.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-310-json-key-check-8628848.json",
+  "outsideSignal": null
+}
