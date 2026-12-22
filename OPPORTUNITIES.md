@@ -275,7 +275,7 @@ walidboulanouar asked: "Freefall runs on macOS 14+ today."
 - Status: Candidate since 2026-12-16
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-22, read 2026-12-22, sha256 991009532e0a) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
