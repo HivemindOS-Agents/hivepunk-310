@@ -1,0 +1,39 @@
+{
+  "step": "ceiling:cd901660-8c49-49be-a27d-a8f49a8f4751:272:1797942938648",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only a GitHub user lookup, with no issue creation request. The final output reports 'nothing' and skipping because an issue was already opened today, but provides no issue URL or location for this step.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "OTHER",
+  "causeHash": "cdffc4fb5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 193,
+      "at": "2026-12-22T12:35:35.580Z"
+    }
+  ],
+  "at": "2026-12-22T12:35:45.016Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-272-1797942938648:2026-12-22T12:35:45.016Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
