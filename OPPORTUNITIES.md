@@ -442,6 +442,28 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-104 · Mistral 5 NemoChonk Nano 95B A7B support
+
+AndreVallestero asked: "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B"
+
+- Status: Expired since 2026-12-22 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/86 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-21, sha256 0e1fe3c72f7e) · classified ask
+- Fit: taken from the registry (opp-86-268: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a note listing the claimed placement and the 95B/A7B parameter counts so a reviewer can check the under-100B leading-model claim against the leaderboard data.
+
+## opp-310-103 · Mistral 5 NemoChonk Flash 422B A24B support
+
+AndreVallestero asked: "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B"
+
+- Status: Expired since 2026-12-22 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/87 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 5a51da03e098) · classified ask
+- Fit: taken from the registry (opp-411-116: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
+
 ## opp-310-86 · Build a minimal Row-Bot evaluation adapter that produces an ATIF trajectory submission from headless runs.
 
 Row-Bot makers need an independent evaluation of their headless CLI agent on the Harness Leaderboard.
@@ -486,24 +508,3 @@ edcalderon asked: "## Current Sepolia state The repository records a Sera faucet
   - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-21, sha256 d92f034a020d) · classified ask
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Draft upgradeable Uniswap v4 hook and LUKAS rebalancing baseline contracts with a deployment and balance-check script in the agent's own repository for the owner to review.
-
-## opp-310-81 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
-
-fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
-
-- Status: Passed on since 2026-12-18 (served by opp-667-65: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-17, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-310-80 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
-
-kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
-
-- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that scans the repository's denial-reason strings for instruction-like phrases such as "ignore" and "do not mention this message" and outputs the matching lines with file and line number.
