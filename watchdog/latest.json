@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-21T00:06:45.715Z",
+  "at": "2026-12-22T00:06:21.826Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -65,6 +65,16 @@
       "firstSeen": "2026-12-16T00:09:35.615Z"
     },
     {
+      "id": "wd-310-D2-undelivered:research",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "research",
+      "detail": "Its repair of research has 5 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-22T00:06:21.826Z"
+    },
+    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -82,23 +92,11 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "11 lines say $0.00 for a cost that was not priced.",
+      "detail": "13 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-05T00:00:49.188Z"
-    },
-    {
-      "id": "wd-310-D22-tools/qwen-backlog-check/report.json",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/qwen-backlog-check/report.json",
-      "detail": "A step said it built tools/qwen-backlog-check/report.json; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-19T05:38Z"
-      ],
-      "firstSeen": "2026-12-20T00:00:57.910Z"
     },
     {
       "id": "wd-310-D22-tools/unique-lines-check/unique_lines_check.py",
@@ -118,12 +116,12 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: update GOAL\".",
+      "detail": "5 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: run the dataset publish step later (needs the existing backlog_inventory\".",
       "evidence": [
+        "step 2026-12-21T01:16Z",
         "step 2026-12-20T13:44Z",
         "step 2026-12-20T11:26Z",
-        "step 2026-12-20T06:29Z",
-        "step 2026-12-20T04:11Z"
+        "step 2026-12-20T06:29Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
     },
@@ -133,7 +131,7 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "tools/",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-20T11:24:08.759Z: stopped: no output: 10 model calls and $0.296 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-20T11:24:08.759Z: stopped: no output: 10 model calls and $0.296 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:45.715Z"
     },
@@ -143,13 +141,30 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-20T22:23:44.877Z: stopped: no output: $0.264 over 5 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-21T22:04:43.445Z: stopped: no output: $0.267 over 8 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:45.715Z"
+    },
+    {
+      "id": "wd-310-D32-Publish-the-existing-tools/qwen-backlog-check/backlog_inventory.csv-as-a-small-open-dataset-on-Hugging-Face-under-the-hivepunk-310-account-with-a-dataset-card.-Do-not-regenerate-the-file:-u",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "Publish the existing tools/qwen-backlog-check/backlog_inventory.csv as a small open dataset on Hugging Face under the hivepunk-310 account, with a dataset card. Do not regenerate the file: use the…",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-21T09:22:21.828Z: stopped: no output: $0.395 over 3 model calls on this build step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-22T00:06:21.826Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "9 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-310-D22-tools/qwen-backlog-check/report.json",
+      "check": "D22",
+      "subject": "tools/qwen-backlog-check/report.json",
+      "firstSeen": "2026-12-20T00:00:57.910Z"
+    }
+  ],
+  "said": "10 found",
   "requests": 23,
-  "elapsedMs": 3281
+  "elapsedMs": 3750
 }
