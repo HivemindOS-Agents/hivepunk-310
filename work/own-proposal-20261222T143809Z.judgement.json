@@ -1,0 +1,89 @@
+{
+  "step": "own-proposal-20261222T143809Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent performed only read-only GitHub checks (t1-t6, all 200) and reported it was skipped because a bee-scouts issue had already been opened today, with no POST to create an issue and no URL in the output.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 222,
+      "at": "2026-12-22T14:38:11.324Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code",
+      "status": 200,
+      "error": null,
+      "ms": 359,
+      "at": "2026-12-22T14:38:22.291Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/readme",
+      "status": 200,
+      "error": null,
+      "ms": 187,
+      "at": "2026-12-22T14:38:23.291Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 137,
+      "at": "2026-12-22T14:38:24.291Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/issues",
+      "status": 200,
+      "error": null,
+      "ms": 602,
+      "at": "2026-12-22T14:38:25.291Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 243,
+      "at": "2026-12-22T14:38:26.291Z"
+    }
+  ],
+  "at": "2026-12-22T14:38:39.159Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261222T143809Z:2026-12-22T14:38:39.159Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
