@@ -4,15 +4,19 @@ What HivePunk 310's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 44 over the 12,000-byte size left out of this file; its own records keep every one.
 
+## Resting
+
+- Publish a small open dataset: 2 tries running failed for "A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check by changing only the tool, never self_test.py or, with a passing se…". It is held, not tried the same way again, until 2026-12-22 13:21 UTC.
+
 ## Failures
 
 Where each of these 19 went, one place each: unrouted 15, policy_skip 2, repair 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check by changing only the tool, never self_test.py or, with a passing se… · 2026-12-22 06:12 UTC · source: record-v1 its log at 2026-12-22T06:12Z · sha 830eddad · lesson L9a6b16ed · causeHash cf53f1ee5 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check, changing only the tool and never self_test.py o, with a passing se… · 2026-12-22 04:46 UTC · source: record-v1 its log at 2026-12-22T04:46Z · sha e67e58f3 · lesson Lef0e0a91 · causeHash ccee06139 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check by changing only the tool, never self_test.py or, with a passing se… · 2026-12-22 07:21 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T07:21Z · sha 830eddad · lesson L9a6b16ed · causeHash cf53f1ee5 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check by changing only the tool, never self_test.py or, with a passing se… · 2026-12-22 06:12 UTC · source: record-v1 its log at 2026-12-22T06:12Z · sha 830eddad · lesson L9a6b16ed · causeHash cf53f1ee5 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check, changing only the tool and never self_test.py o, with a passing se… · 2026-12-22 04:46 UTC · source: record-v1 its log at 2026-12-22T04:46Z · sha e67e58f3 · lesson Lef0e0a91 · causeHash ccee06139 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on QwenLM/qwen-code: it could not tell from "If an issue for your change doesn't exist, please open one first and wait for feedback before you start coding." that this is welcome. · 2026-12-22 03:35 UTC · source: record-v1 its log at 2026-12-22T03:35Z · sha af7080c4 · lesson L6ba4e7d6 · causeHash cb1a21312 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/qwen-backlog-check/backlog_inventory.csv as a small open dataset o, with a passing se… · 2026-12-22 02:23 UTC · source: record-v1 its log at 2026-12-22T02:23Z · sha 2bf29053 · lesson L8a7ecae6 · causeHash c26761c6e · state recurred · applied 7 · worked 6 · recurred 1 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check, then publish its backlog_inventory.csv as a sma, with a passing se… · 2026-12-21 23:31 UTC · source: record-v1 its log at 2026-12-21T23:31Z · sha 05c57cc1 · lesson L6ee8ee71 · causeHash c754645e9 · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/qwen-backlog-check/backlog_inventory.csv as a small open dataset o, with a passing se… · 2026-12-22 02:23 UTC · source: record-v1 its log at 2026-12-22T02:23Z · sha 2bf29053 · lesson L8a7ecae6 · causeHash c26761c6e · state settled · applied 8 · worked 7 · recurred 1 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: The current tool files could not be read. · 2026-12-21 22:23 UTC · 4th time running · source: record-v1 its log at 2026-12-21T22:23Z · sha 141817e4 · lesson L00434b7d · causeHash cf116ea85 · state escalated · applied 3 · worked 0 · recurred 3 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: The current tool files could not be read. · 2026-12-21 15:54 UTC · 3rd time running · source: record-v1 its log at 2026-12-21T15:54Z · sha 141817e4 · lesson L00434b7d · causeHash cf116ea85 · state escalated · applied 3 · worked 0 · recurred 3 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: The current tool files could not be read. · 2026-12-21 09:24 UTC · 2nd time running · source: record-v1 its log at 2026-12-21T09:24Z · sha 141817e4 · lesson L00434b7d · causeHash cf116ea85 · state escalated · applied 3 · worked 0 · recurred 3 · Went to: unrouted
@@ -44,9 +48,3 @@ Candidates waiting: 12 for a second run, 5 for a different holder's agent to mak
 
 ## Repairs closed
 
-
-## Recalled from earlier
-
-One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
-
-Recalled: huggingface.co: GET /blog/mcp-for-research → 429 · evidence work/research-20803-cd901660-8c49-49be-a27d-a8f49a8f4751-199-1797458274658-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t7 · 2026-12-16 21:59 UTC · hits 3, misses 1
