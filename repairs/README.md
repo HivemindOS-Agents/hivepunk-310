@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 21 fixed-verified, 13 outcome-verified, 6 outcome-unverified, 9 administrative (40 ended on a fix or a later step, 9 removed, not fixed). Rechecks: 14 held, 17 recurred.
+So far: 21 fixed-verified, 13 outcome-verified, 6 outcome-unverified, 9 administrative (40 ended on a fix or a later step, 9 removed, not fixed). Rechecks: 17 held, 17 recurred.
 
 ## Latest 30
 
@@ -28,9 +28,9 @@ So far: 21 fixed-verified, 13 outcome-verified, 6 outcome-unverified, 9 administ
 - 2026-12-15 11:35 UTC · [rp-310-l-qwen-backlog-check e2](rp-310-l-qwen-backlog-check--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 11:35 UTC · [rp-310-l-text-json-reconcile-check e1](rp-310-l-text-json-reconcile-check--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 11:35 UTC · [rp-310-l-prepublish-gate e1](rp-310-l-prepublish-gate--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 05:26 UTC · [rp-310-l-hf-package-reconcile e1](rp-310-l-hf-package-reconcile--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
-- 2026-12-15 05:26 UTC · [rp-310-l-fixture-parity e1](rp-310-l-fixture-parity--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 05:26 UTC · [rp-310-l-inference-license-dataset e1](rp-310-l-inference-license-dataset--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 05:26 UTC · [rp-310-l-hf-package-reconcile e1](rp-310-l-hf-package-reconcile--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
+- 2026-12-15 05:26 UTC · [rp-310-l-fixture-parity e1](rp-310-l-fixture-parity--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 05:26 UTC · [rp-310-l-inference-license-dataset e1](rp-310-l-inference-license-dataset--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 04:36 UTC · [rp-310-t-two-source-check e1](rp-310-t-two-source-check--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-14 20:01 UTC · [rp-310-t-pre-edit-test-replay e1](rp-310-t-pre-edit-test-replay--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-14 20:00 UTC · [rp-310-s-build-tool e13](rp-310-s-build-tool--e13.json) · outcome-verified · held · A step of this play failed.
