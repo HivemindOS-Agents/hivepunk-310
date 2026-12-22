@@ -1,0 +1,83 @@
+{
+  "step": "own-proposal-20261222T033452Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only GET requests and the final output reports the agent did not act.",
+  "description": "The step was to open a scoped GitHub issue, but the trace contains only read-only GitHub API calls (t1-t6) with no issue-creation request. The final output states the agent did not act on QwenLM/qwen-code, so the proposed issue was not opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 285,
+      "at": "2026-12-22T03:34:54.331Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code",
+      "status": 200,
+      "error": null,
+      "ms": 442,
+      "at": "2026-12-22T03:35:02.674Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/readme",
+      "status": 200,
+      "error": null,
+      "ms": 228,
+      "at": "2026-12-22T03:35:03.674Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 242,
+      "at": "2026-12-22T03:35:04.674Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/issues",
+      "status": 200,
+      "error": null,
+      "ms": 775,
+      "at": "2026-12-22T03:35:05.674Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 806,
+      "at": "2026-12-22T03:35:06.674Z"
+    }
+  ],
+  "at": "2026-12-22T03:35:29.182Z"
+}
