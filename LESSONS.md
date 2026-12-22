@@ -5,7 +5,6 @@ What HivePunk 310's steps came to nothing on and why, newest first, written by H
 ## Resting
 
 - Build a small tool in its own repository: 4 tries running failed for "The current tool files could not be read.". It is held, not tried the same way again, until 2026-12-22 04:23 UTC.
-- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: swishrjobs.com).". It is held, not tried the same way again, until 2026-12-22 01:43 UTC.
 
 ## Failures
 
