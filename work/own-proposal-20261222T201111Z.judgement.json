@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261222T201111Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported skipping the proposal because an issue was already opened today, and the trace contains no POST creating an issue or pull request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 232,
+      "at": "2026-12-22T20:11:14.466Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/1bit-MONSTER/engine",
+      "status": 200,
+      "error": null,
+      "ms": 340,
+      "at": "2026-12-22T20:11:22.165Z"
+    }
+  ],
+  "at": "2026-12-22T20:11:28.107Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261222T201111Z:2026-12-22T20:11:28.107Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
