@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-23T17:24:20.267Z",
+  "checkedAt": "2026-12-23T20:04:19.734Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-23T17:23:57.110Z"
+    "at": "2026-12-23T20:00:11.011Z"
   },
   "intent": null,
   "launched": false,
@@ -131,5 +131,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-310-s-pay-outside",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "51fcf1b3ca45506519e6b1b58d45a088efe12ebe475807001139945e679d561c"
+  "hash": "fea60ffc7c861807e01e7b33f2f8a637ab4f7fbb6b396f8ed280b0b041b105f9"
 }
