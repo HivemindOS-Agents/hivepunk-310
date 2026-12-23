@@ -2,13 +2,17 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 32 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 35 over the 12,000-byte size left out of this file; its own records keep every one.
+
+## Resting
+
+- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: agent402.tools, api.aiskills402.com, forge.fizzl.eu).". It is held, not tried the same way again, until 2026-12-23 13:06 UTC.
 
 ## Failures
 
-Where each of these 10 went, one place each: unrouted 8, policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 11 went, one place each: unrouted 8, policy_skip 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com). · 2026-12-22 21:20 UTC · source: record-v1 its log at 2026-12-22T21:20Z · sha 0c6ba925 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent402.tools, api.aiskills402.com, forge.fizzl.eu). · 2026-12-23 07:06 UTC · 2nd time running · source: record-v1 its log at 2026-12-23T07:06Z · sha a2b4a877 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check by changing only the tool, never self_test.py or, with a passing se… · 2026-12-22 15:47 UTC · source: record-v1 its log at 2026-12-22T15:47Z · sha 830eddad · lesson L9a6b16ed · causeHash cf53f1ee5 · state recurred · applied 3 · worked 1 · recurred 2 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the existing tools/qwen-backlog-check/backlog_inventory.csv as a small o, with a passing se… · 2026-12-22 13:28 UTC · source: record-v1 its log at 2026-12-22T13:28Z · sha e6d9f775 · lesson L32f016cb · causeHash c5448a853 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/qwen-backlog-check by changing only the tool, never self_test.py or, with a passing se… · 2026-12-22 07:21 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T07:21Z · sha 830eddad · lesson L9a6b16ed · causeHash cf53f1ee5 · state recurred · applied 3 · worked 1 · recurred 2 · Went to: unrouted
@@ -23,8 +27,6 @@ Where each of these 10 went, one place each: unrouted 8, policy_skip 1, repair 1
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 · evidence work/scout-cd901660-8c49-49be-a27d-a8f49a8f4751-271-1797902049580-35a7f794-d2b5-4f46-80a9-cf769f1a242f.judgement.json#t1 · 2026-12-22 01:16 UTC · seen 5 times · hits 27, misses 8
-- huggingface.co: GET /Qwen/Qwen3.6-35B-A3B/discussions/51 → 429 rate limit response · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-246-1797846414637.judgement.json#t1 · 2026-12-21 09:47 UTC · hits 0, misses 0
 
 ## Kept rules
 
