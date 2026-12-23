@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-23T07:14:19.730Z",
+  "checkedAt": "2026-12-23T07:34:19.919Z",
   "health": {
-    "status": "degraded",
-    "at": "2026-12-23T07:07:29.159Z"
+    "status": "ok",
+    "at": "2026-12-23T07:24:31.638Z"
   },
   "intent": null,
   "launched": false,
@@ -15,7 +15,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status degraded; 5 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (5 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -131,5 +131,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-310-s-pay-outside",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "67ed59b52f0111d0ade6a39d41443c619d7331fa6a691582cfa71344c9a8e676"
+  "hash": "d268308030ab2b5cbac8efd86aea2f6677e444378548fd4cc32dab18a4ef6fa5"
 }
