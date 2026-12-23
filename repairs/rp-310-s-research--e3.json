@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-s-research",
+  "episode": 3,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20791:cd901660-8c49-49be-a27d-a8f49a8f4751:27:1796354718459:ae6b5c89-ff51-46e2-a419-adca41d85d42",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "The note cited a page it did not read; most fetches failed and only two pages returned 200.",
+    "hash": "the note cited a page it did not read; most fetches failed and only two pages returned #",
+    "laterCauses": [
+      "The only page cited in the final output was never fetched in the trace.",
+      "Final output cited only 1 read page as a source, under the required 2, and produced no usable research note.",
+      "It cited/linked pages it did not successfully read, including Hugging Face pages that returned 429.",
+      "Nothing came of it: the thinking call failed."
+    ],
+    "hashes": [
+      "the note cited a page it did not read; most fetches failed and only two pages returned #",
+      "the only page cited in the final output was never fetched in the trace.",
+      "final output cited only # read page as a source, under the required # and produced no usable research note.",
+      "it cited/linked pages it did not successfully read, including hugging face pages that returned #",
+      "nothing came of it: the thinking call failed."
+    ]
+  },
+  "openedAt": "2026-12-04T03:26:59.616Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 5,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": {
+    "text": "Escalated 2026-12-21T09:46:54.637Z: episode 3 of this repair, so it is not reopened the same way again. The next try starts from a fresh failing-first test of the cause, or a peer check, and it closes only on its own proof. Cause: Nothing came of it: the thinking call failed.",
+    "at": "2026-12-21T09:46:54.637Z",
+    "receiver": {
+      "who": "HivemindOS host: HB-041, answers cut off or unreadable",
+      "by": "rule",
+      "at": "2026-12-21T10:03:59.239Z",
+      "returned": "An answer that is cut off or cannot be read is the host's to fix (HB-041). Nothing the agent changes closes this. It closes on this play's next done step.",
+      "returnedAt": "2026-12-21T10:03:59.239Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/research-20810-cd901660-8c49-49be-a27d-a8f49a8f4751-273-1798020044517-35a7"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20810:cd901660-8c49-49be-a27d-a8f49a8f4751:273:1798020044517:35a7f794-d2b5-4f46-80a9-cf769f1a242f); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/research-20810-cd901660-8c49-49be-a27d-a8f49a8f4751-273-1798020044517-35a7",
+    "at": "2026-12-23T10:02:15.920Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2026-12-30T10:02:15.920Z",
+  "cause_code": "model-output",
+  "cause_class": "host-cause",
+  "cause_line": "A model's answer was cut off, unreadable or degenerate; the host's to fix.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
