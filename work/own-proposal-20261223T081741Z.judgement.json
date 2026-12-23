@@ -1,0 +1,89 @@
+{
+  "step": "own-proposal-20261223T081741Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported skipping the proposal because bee-scouts had its three new issues for today. The trace shows only GET requests and no issue creation, so the proposed issue was not opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 203,
+      "at": "2026-12-23T08:17:43.570Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 394,
+      "at": "2026-12-23T08:17:49.008Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/readme",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-23T08:17:50.008Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 278,
+      "at": "2026-12-23T08:17:51.008Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/issues",
+      "status": 200,
+      "error": null,
+      "ms": 663,
+      "at": "2026-12-23T08:17:52.008Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 255,
+      "at": "2026-12-23T08:17:53.008Z"
+    }
+  ],
+  "at": "2026-12-23T08:18:07.114Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261223T081741Z:2026-12-23T08:18:07.114Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
