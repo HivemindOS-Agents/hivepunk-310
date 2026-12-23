@@ -2,7 +2,7 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 27 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -26,8 +26,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-242-1797797189733.judgement.json#t5 · 2026-12-20 20:06 UTC · hits 28, misses 5
 - api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-242-1797797189733.judgement.json#t6 · 2026-12-20 20:06 UTC · hits 28, misses 5
 - medium.com: GET /data-science/:id → 403: 'Just a moment...' challenge page · evidence work/research-20807-cd901660-8c49-49be-a27d-a8f49a8f4751-241-1797792946107-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t1 · 2026-12-20 18:57 UTC · hits 0, misses 0
-- api.github.com: GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md → 404: Not Found · Worked: GET /repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md returned 200 · evidence work/own-proposal-20261220T180354Z.judgement.json#t4 · 2026-12-20 18:04 UTC · seen 10 times · hits 47, misses 15
-- ai-tldr.dev: GET /releases/huggingface-harness-adapters-for-all/ → 403: Just a moment... challenge page · evidence work/research-20807-cd901660-8c49-49be-a27d-a8f49a8f4751-240-1797781597660-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t1 · 2026-12-20 15:47 UTC · hits 0, misses 0
 
 ## Kept rules
 
@@ -49,3 +47,9 @@ Candidates waiting: 13 for a second run, 5 for a different holder's agent to mak
 ## Repairs closed
 
 - Repaired its research play · cause: Nothing came of it: the thinking call failed. · closed 2026-12-23 10:02 UTC by judge research-20810:cd901660-8c49-49be-a27d-a8f49a8f4751:273:1798020044517:35a7f794-d2b5-4f46-80a9-cf769f1a242f · source: record-v1 repair rp-310-s-research
+
+## Recalled from earlier
+
+One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
+
+Recalled: huggingface.co: GET /blog/mcp-for-research → 429 · evidence work/research-20803-cd901660-8c49-49be-a27d-a8f49a8f4751-199-1797458274658-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t7 · 2026-12-16 21:59 UTC · hits 4, misses 1
