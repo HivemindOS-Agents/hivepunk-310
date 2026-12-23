@@ -49,19 +49,6 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
   - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-310-116 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Candidate since 2026-12-23
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write an offline script that triages a sample support queue into urgent and non-urgent tickets, with a self-test on a fixture file.
-
 ## opp-310-105 · Intake triage script for agent-leaderboard requests: license check plus basic repo-readiness signals.
 
 Harness Leaderboard maintainers receive requests to evaluate new open-source agents (Iron Jarvis, Mobius, Leon AI) but there is no quick way to check a repo's license and eval-readiness before adding it.
@@ -514,6 +501,17 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-116 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
+
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
+
+- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write an offline script that triages a sample support queue into urgent and non-urgent tickets, with a self-test on a fixture file.
+
 ## opp-310-113 · add co-l/openfox a very smart agent!
 
 Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
@@ -570,15 +568,3 @@ AndreVallestero asked: "Mistral 5 NemoChonk Flash 422B A24B is the new leading m
   - "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/87 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 5a51da03e098) · classified ask
 - Fit: taken from the registry (opp-411-116: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
-
-## opp-310-86 · Build a minimal Row-Bot evaluation adapter that produces an ATIF trajectory submission from headless runs.
-
-Row-Bot makers need an independent evaluation of their headless CLI agent on the Harness Leaderboard.
-
-- Status: Passed on since 2026-12-21 (served by opp-411-99: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-19, sha256 e0918fe9a3f3) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Alternatives: searched GitHub for "headless CLI agent evaluator": xiehuanyi/pi-rsi (3 stars), laruss/recursive-task-optimizer (1 stars), ahillspace/agent-evaluation-harness (0 stars)
-- Smallest useful version: A reproducible evaluation script in the agent's own repository that runs Row-Bot's headless CLI, collects its ATIF output, and writes a scored results file the leaderboard owner could review.
