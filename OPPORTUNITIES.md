@@ -236,7 +236,7 @@ auula asked: "目前每个命名空间数据类型的 API 除了 TTL 没有支�
 - Status: Candidate since 2026-12-18
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "目前每个命名空间数据类型的 API 除了 TTL 没有支持，发现还有 DELETE 的 API 也没有具体的实现，需要添加这个 DELETE 的 API 具体实现。" by auula, https://github.com/auula/urnadb/issues/169 (asked 2026-12-16, last activity 2026-12-20, read 2026-12-23, sha256 5d89db554616) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
