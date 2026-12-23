@@ -1,0 +1,133 @@
+{
+  "step": "scout:cd901660-8c49-49be-a27d-a8f49a8f4751:272:1797984042191:35a7f794-d2b5-4f46-80a9-cf769f1a242f",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue was opened on QwenLM/qwen-code; the trace contains no issue-creation request.",
+  "description": "The trace shows only repository, readme, contributing guide, and search lookups, ending with an output naming a proposed title. It contains no POST to create an issue, so the proposal was not opened where required.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 116,
+      "at": "2026-12-23T00:01:10.631Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 132,
+      "at": "2026-12-23T00:01:11.631Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/LEDGER.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 114,
+      "at": "2026-12-23T00:01:12.631Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 158,
+      "at": "2026-12-23T00:01:13.631Z"
+    },
+    {
+      "id": "t5",
+      "method": "PUT",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 1396,
+      "at": "2026-12-23T00:01:14.631Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 200,
+      "at": "2026-12-23T00:01:16.354Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code",
+      "status": 200,
+      "error": null,
+      "ms": 332,
+      "at": "2026-12-23T00:01:21.132Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/readme",
+      "status": 200,
+      "error": null,
+      "ms": 243,
+      "at": "2026-12-23T00:01:22.132Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 155,
+      "at": "2026-12-23T00:01:23.132Z"
+    },
+    {
+      "id": "t10",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/qwen-code/issues",
+      "status": 200,
+      "error": null,
+      "ms": 591,
+      "at": "2026-12-23T00:01:24.132Z"
+    },
+    {
+      "id": "t11",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 239,
+      "at": "2026-12-23T00:01:25.132Z"
+    }
+  ],
+  "at": "2026-12-23T00:01:50.379Z"
+}
