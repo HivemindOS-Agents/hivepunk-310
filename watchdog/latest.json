@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-22T00:06:21.826Z",
+  "at": "2026-12-23T00:00:56.707Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -75,6 +75,16 @@
       "firstSeen": "2026-12-22T00:06:21.826Z"
     },
     {
+      "id": "wd-310-D2-undelivered:propose",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "propose",
+      "detail": "Its repair of propose has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-23T00:00:56.707Z"
+    },
+    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -92,23 +102,11 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "13 lines say $0.00 for a cost that was not priced.",
+      "detail": "17 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-05T00:00:49.188Z"
-    },
-    {
-      "id": "wd-310-D22-tools/unique-lines-check/unique_lines_check.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/unique-lines-check/unique_lines_check.py",
-      "detail": "A step said it built tools/unique-lines-check/unique_lines_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-20T13:44Z"
-      ],
-      "firstSeen": "2026-12-21T00:06:45.715Z"
     },
     {
       "id": "wd-310-D23-owner",
@@ -116,24 +114,11 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "5 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: run the dataset publish step later (needs the existing backlog_inventory\".",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: run the dataset publish step later (needs the existing backlog_inventory\".",
       "evidence": [
-        "step 2026-12-21T01:16Z",
-        "step 2026-12-20T13:44Z",
-        "step 2026-12-20T11:26Z",
-        "step 2026-12-20T06:29Z"
+        "step 2026-12-21T01:16Z"
       ],
       "firstSeen": "2026-12-03T00:03:33.651Z"
-    },
-    {
-      "id": "wd-310-D32-tools/",
-      "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
-      "subject": "tools/",
-      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-20T11:24:08.759Z: stopped: no output: 10 model calls and $0.296 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
-      "evidence": [],
-      "firstSeen": "2026-12-21T00:06:45.715Z"
     },
     {
       "id": "wd-310-D32-planning",
@@ -141,7 +126,7 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-21T22:04:43.445Z: stopped: no output: $0.267 over 8 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "10 build steps stopped by the zero-output ceiling, newest 2026-12-22T23:41:29.804Z: stopped: no output: $0.309 over 13 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:45.715Z"
     },
@@ -158,13 +143,19 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D22-tools/qwen-backlog-check/report.json",
+      "id": "wd-310-D22-tools/unique-lines-check/unique_lines_check.py",
       "check": "D22",
-      "subject": "tools/qwen-backlog-check/report.json",
-      "firstSeen": "2026-12-20T00:00:57.910Z"
+      "subject": "tools/unique-lines-check/unique_lines_check.py",
+      "firstSeen": "2026-12-21T00:06:45.715Z"
+    },
+    {
+      "id": "wd-310-D32-tools/",
+      "check": "D32",
+      "subject": "tools/",
+      "firstSeen": "2026-12-21T00:06:45.715Z"
     }
   ],
-  "said": "10 found",
+  "said": "9 found",
   "requests": 23,
-  "elapsedMs": 3750
+  "elapsedMs": 2828
 }
