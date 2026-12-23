@@ -1,0 +1,57 @@
+{
+  "step": "own-proposal-20261223T122021Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was recorded as skipped and the output states no proposal was made. The trace shows only GitHub user and repository checks, with the repository request blocked, and no issue or PR creation.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gc0ce6c51",
+      "host": "api.github.com",
+      "observed": "GET /repos/larpcity/larp",
+      "result": "451: Repository access blocked (dmca)",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 242,
+      "at": "2026-12-23T12:20:24.118Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/larpcity/larp",
+      "status": 451,
+      "error": "{\"message\":\"Repository access blocked\",\"block\":{\"reason\":\"dmca\",\"created_at\":\"[redacted]T00:04:48Z\",\"html_url\":\"https://github.com/github/dmca/blob/master/2026/12/[redacted]-take-two.md\"}}",
+      "ms": 496,
+      "at": "2026-12-23T12:20:30.855Z"
+    }
+  ],
+  "at": "2026-12-23T12:20:37.218Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261223T122021Z:2026-12-23T12:20:37.218Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
