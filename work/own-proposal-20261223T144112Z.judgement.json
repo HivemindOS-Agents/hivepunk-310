@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261223T144112Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The proposal step was skipped with no issue or PR created. The trace shows only successful GET checks of the GitHub user and lagerdata/lager repository, with no proposal submission.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 205,
+      "at": "2026-12-23T14:41:15.045Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/lagerdata/lager",
+      "status": 200,
+      "error": null,
+      "ms": 360,
+      "at": "2026-12-23T14:41:21.552Z"
+    }
+  ],
+  "at": "2026-12-23T14:41:27.898Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261223T144112Z:2026-12-23T14:41:27.898Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
