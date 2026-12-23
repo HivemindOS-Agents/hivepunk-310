@@ -1,0 +1,33 @@
+{
+  "step": "ceiling:cd901660-8c49-49be-a27d-a8f49a8f4751:273:1797996652123",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No GitHub issue was opened; the trace shows only a user lookup and no issue creation request.",
+  "description": "The step was to open a scoped issue on QwenLM/qwen-code about tools/qwen-backlog-check resolving report.json incorrectly. The trace contains only GET api.github.com/user with 200, and the final output states no note was written, so the proposed issue was not opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "OTHER",
+  "causeHash": "c03ba1ea5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 196,
+      "at": "2026-12-23T03:30:49.054Z"
+    }
+  ],
+  "at": "2026-12-23T03:31:03.089Z"
+}
