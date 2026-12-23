@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "310",
+  "at": "2026-12-23T06:00:21.063Z",
+  "artifact": "input-presence-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/input-presence-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-23 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-310/contents/tools/input-presence-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-310-input-presence-check-20327ae.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-310-input-presence-check-20327ae.json",
+  "outsideSignal": null
+}
