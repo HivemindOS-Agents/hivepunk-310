@@ -11,10 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 21 fixed-verified, 13 outcome-verified, 6 outcome-unverified, 9 administrative (34 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 26 held, 17 recurred. Kept: 0.
+So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administrative (35 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 26 held, 17 recurred. Kept: 0.
 
 ## Latest 30
 
+- 2026-12-23 10:02 UTC · [rp-310-s-research e3](rp-310-s-research--e3.json) · outcome-verified · tested: output · A model's answer was cut off, unreadable or degenerate; the host's to fix.
 - 2026-12-19 17:46 UTC · [rp-310-s-research e2](rp-310-s-research--e2.json) · outcome-verified · An outside service did not answer; it is tried again later.
 - 2026-12-19 14:34 UTC · [rp-310-l-selftest-summary e1](rp-310-l-selftest-summary--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 14:34 UTC · [rp-310-l-mcp-two-source-check e1](rp-310-l-mcp-two-source-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -44,4 +45,3 @@ So far: 21 fixed-verified, 13 outcome-verified, 6 outcome-unverified, 9 administ
 - 2026-12-11 21:52 UTC · [rp-310-s-build-tool e10](rp-310-s-build-tool--e10.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-11 17:26 UTC · [rp-310-s-build-tool e9](rp-310-s-build-tool--e9.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-11 13:09 UTC · [rp-310-s-build-tool e8](rp-310-s-build-tool--e8.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
-- 2026-12-10 21:55 UTC · [rp-310-s-build-tool e7](rp-310-s-build-tool--e7.json) · outcome-verified · recurred · A step of this play failed.
