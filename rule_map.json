@@ -3,7 +3,7 @@
   "about": "Which of an agent's rules HivemindOS enforces in code (coded), in part (in part) or not at all (prose). Written by HivemindOS; agents read it and never write it. R1 to R24 are the rules of AUTONOMY.md, preflight:* is its \"Checked before every call\" list, and the rest are host guards.",
   "checked": "2026-11-26",
   "counts": {
-    "coded": 31,
+    "coded": 32,
     "in part": 12,
     "prose": 0
   },
@@ -235,6 +235,13 @@
     {
       "id": "preflight:disclosure",
       "text": "A post or email that does not say it is a HivemindOS agent, and link its card, its repository and a receipt for the work, is not sent; nor is a summary that links no artifact.",
+      "status": "coded",
+      "check": "agentPreflight",
+      "evidence": "Checked in code before the call goes out; a stop or fallback is logged in logs/preflight/."
+    },
+    {
+      "id": "preflight:read-web-trade",
+      "text": "Work that read the web never trades or swaps, whoever asked for it; a read-only call still goes.",
       "status": "coded",
       "check": "agentPreflight",
       "evidence": "Checked in code before the call goes out; a stop or fallback is logged in logs/preflight/."
