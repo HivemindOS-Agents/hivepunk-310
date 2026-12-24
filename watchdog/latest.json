@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-23T00:00:56.707Z",
+  "at": "2026-12-24T00:06:02.400Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -65,22 +65,12 @@
       "firstSeen": "2026-12-16T00:09:35.615Z"
     },
     {
-      "id": "wd-310-D2-undelivered:research",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "research",
-      "detail": "Its repair of research has 5 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-22T00:06:21.826Z"
-    },
-    {
       "id": "wd-310-D2-undelivered:propose",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-23T00:00:56.707Z"
     },
@@ -109,53 +99,37 @@
       "firstSeen": "2026-12-05T00:00:49.188Z"
     },
     {
-      "id": "wd-310-D23-owner",
-      "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
-      "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: run the dataset publish step later (needs the existing backlog_inventory\".",
-      "evidence": [
-        "step 2026-12-21T01:16Z"
-      ],
-      "firstSeen": "2026-12-03T00:03:33.651Z"
-    },
-    {
       "id": "wd-310-D32-planning",
       "check": "D32",
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "10 build steps stopped by the zero-output ceiling, newest 2026-12-22T23:41:29.804Z: stopped: no output: $0.309 over 13 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-23T15:52:20.127Z: stopped: no output: $0.278 over 2 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:45.715Z"
-    },
-    {
-      "id": "wd-310-D32-Publish-the-existing-tools/qwen-backlog-check/backlog_inventory.csv-as-a-small-open-dataset-on-Hugging-Face-under-the-hivepunk-310-account-with-a-dataset-card.-Do-not-regenerate-the-file:-u",
-      "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
-      "subject": "Publish the existing tools/qwen-backlog-check/backlog_inventory.csv as a small open dataset on Hugging Face under the hivepunk-310 account, with a dataset card. Do not regenerate the file: use the…",
-      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-21T09:22:21.828Z: stopped: no output: $0.395 over 3 model calls on this build step with nothing saved (the ceiling is $0.25); it moves on to its next step",
-      "evidence": [],
-      "firstSeen": "2026-12-22T00:06:21.826Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-310-D22-tools/unique-lines-check/unique_lines_check.py",
-      "check": "D22",
-      "subject": "tools/unique-lines-check/unique_lines_check.py",
-      "firstSeen": "2026-12-21T00:06:45.715Z"
+      "id": "wd-310-D2-undelivered:research",
+      "check": "D2",
+      "subject": "research",
+      "firstSeen": "2026-12-22T00:06:21.826Z"
     },
     {
-      "id": "wd-310-D32-tools/",
+      "id": "wd-310-D23-owner",
+      "check": "D23",
+      "subject": "its steps",
+      "firstSeen": "2026-12-03T00:03:33.651Z"
+    },
+    {
+      "id": "wd-310-D32-Publish-the-existing-tools/qwen-backlog-check/backlog_inventory.csv-as-a-small-open-dataset-on-Hugging-Face-under-the-hivepunk-310-account-with-a-dataset-card.-Do-not-regenerate-the-file:-u",
       "check": "D32",
-      "subject": "tools/",
-      "firstSeen": "2026-12-21T00:06:45.715Z"
+      "subject": "Publish the existing tools/qwen-backlog-check/backlog_inventory.csv as a small open dataset on Hugging Face under the hivepunk-310 account, with a dataset card. Do not regenerate the file: use the…",
+      "firstSeen": "2026-12-22T00:06:21.826Z"
     }
   ],
-  "said": "9 found",
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 2828
+  "elapsedMs": 3826
 }
