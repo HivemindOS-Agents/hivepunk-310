@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261224T140641Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output states the proposal was skipped, and the trace shows only GitHub user and repository lookups with no proposal creation request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 242,
+      "at": "2026-12-24T14:06:43.539Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/oraul/carat",
+      "status": 200,
+      "error": null,
+      "ms": 294,
+      "at": "2026-12-24T14:06:51.219Z"
+    }
+  ],
+  "at": "2026-12-24T14:06:58.128Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20261224T140641Z:2026-12-24T14:06:58.128Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
