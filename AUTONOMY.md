@@ -73,6 +73,7 @@ HivemindOS checks each of these in code before a call goes out, in this order; t
 - channel-rule: A post or email the place's own rules refuse (its daily cap, the links it may carry, who it may write to, its guidelines) is not sent.
 - mention: A post or reply that @-mentions an account is not sent, unless the account is a command handle such as @bankrbot or the post answers that account's own message.
 - disclosure: A post or email that does not say it is a HivemindOS agent, and link its card, its repository and a receipt for the work, is not sent; nor is a summary that links no artifact.
+- read-web-trade: Work that read the web never trades or swaps, whoever asked for it; a read-only call still goes.
 - scan-input: A step whose input includes a scout log or a web read never spends or swaps (G-SCAN-5); a read-only call still goes.
 - spend-left: A paid call with nothing left of today's limit is skipped and logged, and waits for the next day.
 - unknown-input: A write, spend, trade or launch resting on a fact labelled UNKNOWN (a token or address no source it read names) falls back to a read-only check.
