@@ -1,0 +1,72 @@
+{
+  "step": "scout:cd901660-8c49-49be-a27d-a8f49a8f4751:275:1798158006028:35a7f794-d2b5-4f46-80a9-cf769f1a242f",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request creation request appears in the trace; only GET requests were made.",
+  "description": "The step only fetched candidate data, user info, and repository info via GET requests. No POST or other request opening an issue or pull request is shown, so the proposed issue/PR was not opened where claimed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gbb587d8e",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "result": "404: The repository content path was not found",
+      "evidence": "t1",
+      "recoveryThatWorked": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 137,
+      "at": "2026-12-25T00:21:07.864Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 173,
+      "at": "2026-12-25T00:21:08.864Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 216,
+      "at": "2026-12-25T00:21:09.864Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/oraul/carat",
+      "status": 200,
+      "error": null,
+      "ms": 342,
+      "at": "2026-12-25T00:21:17.083Z"
+    }
+  ],
+  "at": "2026-12-25T00:21:38.091Z"
+}
