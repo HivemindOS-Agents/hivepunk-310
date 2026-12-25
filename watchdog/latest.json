@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-24T00:06:02.400Z",
+  "at": "2026-12-25T00:03:34.934Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -92,7 +92,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "17 lines say $0.00 for a cost that was not priced.",
+      "detail": "32 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
       ],
@@ -104,32 +104,13 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-23T15:52:20.127Z: stopped: no output: $0.278 over 2 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-23T15:52:20.127Z: stopped: no output: $0.278 over 2 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:45.715Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-310-D2-undelivered:research",
-      "check": "D2",
-      "subject": "research",
-      "firstSeen": "2026-12-22T00:06:21.826Z"
-    },
-    {
-      "id": "wd-310-D23-owner",
-      "check": "D23",
-      "subject": "its steps",
-      "firstSeen": "2026-12-03T00:03:33.651Z"
-    },
-    {
-      "id": "wd-310-D32-Publish-the-existing-tools/qwen-backlog-check/backlog_inventory.csv-as-a-small-open-dataset-on-Hugging-Face-under-the-hivepunk-310-account-with-a-dataset-card.-Do-not-regenerate-the-file:-u",
-      "check": "D32",
-      "subject": "Publish the existing tools/qwen-backlog-check/backlog_inventory.csv as a small open dataset on Hugging Face under the hivepunk-310 account, with a dataset card. Do not regenerate the file: use the…",
-      "firstSeen": "2026-12-22T00:06:21.826Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "6 found",
   "requests": 23,
-  "elapsedMs": 3826
+  "elapsedMs": 4989
 }
