@@ -187,14 +187,14 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?"
 
 - Status: Candidate since 2026-12-23
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1069 likes, last changed 2026-12-23 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-25 04:38 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a local script that checks the CodeGraff repository's README and test layout against the leaderboard's submission requirements and saves a short report file in the agent's own repository.
 
 ## opp-310-115 · Evaluation request for christmas v0.2.0 (MIT, Python, native ATIF)
@@ -308,12 +308,12 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation"
 
 - Status: Candidate since 2026-12-19
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation" by ThatRetiredDude, https://github.com/langfuse/langfuse/issues/22520 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-25, sha256 db68e1997ee8) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Ship a security check/report and draft fix that validates SSO provider URLs at runtime as well as save time to close the NextAuth/openid-client SSRF bypass.
 
 ## opp-310-85 · Build a small trajectory side-effects extractor that outputs a leaderboard-ready side-effects column.
@@ -324,7 +324,7 @@ Leaderboard readers need a side-effects column derived from trajectories the lea
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks for the board." by maslennikovds, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 384b7d826664) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
