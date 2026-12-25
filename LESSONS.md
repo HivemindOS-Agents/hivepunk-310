@@ -2,12 +2,13 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 20 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 21 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 1 went, one place each: repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: repair 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, denk.halowerk.com). · 2026-12-25 18:46 UTC · source: record-v1 its log at 2026-12-25T18:46Z · sha a7d6baaa · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on QwenLM/qwen-code: its rules say "If an issue for your change doesn't exist, please open one first and wait for feedback before you start coding." · 2026-12-23 20:52 UTC · source: record-v1 its log at 2026-12-23T20:52Z · sha 98a43e3d · lesson L04bc58f0 · causeHash ca67be0f4 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
@@ -27,7 +28,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-242-1797797189733.judgement.json#t6 · 2026-12-20 20:06 UTC · hits 45, misses 8
 - medium.com: GET /data-science/:id → 403: 'Just a moment...' challenge page · evidence work/research-20807-cd901660-8c49-49be-a27d-a8f49a8f4751-241-1797792946107-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t1 · 2026-12-20 18:57 UTC · hits 0, misses 0
 - api.github.com: GET /repos/python-jsonschema/check-jsonschema/contents/CONTRIBUTING.md → 404: Not Found · Worked: GET /repos/python-jsonschema/check-jsonschema/contents/.github/CONTRIBUTING.md returned 200 · evidence work/own-proposal-20261220T180354Z.judgement.json#t4 · 2026-12-20 18:04 UTC · seen 10 times · hits 64, misses 18
-- ai-tldr.dev: GET /releases/huggingface-harness-adapters-for-all/ → 403: Just a moment... challenge page · evidence work/research-20807-cd901660-8c49-49be-a27d-a8f49a8f4751-240-1797781597660-ae6b5c89-ff51-46e2-a419-adca41d85d42.judgement.json#t1 · 2026-12-20 15:47 UTC · hits 0, misses 0
 
 ## Kept rules
 
