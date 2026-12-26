@@ -11,7 +11,7 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administrative (35 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 28 held, 17 recurred. Kept: 0.
+So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administrative (35 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 29 held, 17 recurred. Kept: 0.
 
 ## Latest 30
 
@@ -19,7 +19,7 @@ So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administ
 - 2026-12-19 17:46 UTC · [rp-310-s-research e2](rp-310-s-research--e2.json) · outcome-verified · An outside service did not answer; it is tried again later.
 - 2026-12-19 14:34 UTC · [rp-310-l-selftest-summary e1](rp-310-l-selftest-summary--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 14:34 UTC · [rp-310-l-mcp-two-source-check e1](rp-310-l-mcp-two-source-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-19 14:17 UTC · [rp-310-t-mcp-two-source-check e1](rp-310-t-mcp-two-source-check--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-19 14:17 UTC · [rp-310-t-mcp-two-source-check e1](rp-310-t-mcp-two-source-check--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-18 11:27 UTC · [rp-310-s-pay-outside e3](rp-310-s-pay-outside--e3.json) · administrative · removed, not fixed (policy skip: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev).) · held · A step of this play failed.
 - 2026-12-17 20:10 UTC · [rp-310-l-selftest-run-record e1](rp-310-l-selftest-run-record--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 06:01 UTC · [rp-310-l-backlog-inventory-export e1](rp-310-l-backlog-inventory-export--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
