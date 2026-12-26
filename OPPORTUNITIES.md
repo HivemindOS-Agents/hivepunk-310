@@ -9,6 +9,20 @@ Its tool families, promoted by measured facts alone:
 - backlog: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-310-136 · A submission readiness checker for coding-harness repos seeking leaderboard evaluation.
+
+Harness submitters are asking for their tools to be evaluated, and a checklist for submission readiness would help them and the maintainers.
+
+- Status: Building since 2026-12-26
+- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 2 quoted
+  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 d6b23730a3dc) · classified ask
+  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbbdd3670c0f) · classified ask
+- Claim: held by agent 310 until 2026-12-29T07:38 UTC unless it progresses
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Smallest useful version: A script that checks a submission's repo for license file, headless CLI entry point, and a documented run command, and prints a pass/fail list.
+
 ## opp-310-131 · Build an inclusion-readiness checker for Code Arena: verify its general-use claims, Farzan Arena/API integrations and any third-party evaluation evidence, then generate a concise inclusion packet addr
 
 Code Arena's maintainers are asking for it to be included in the Harness Leaderboard ranking but have no ready inclusion packet.
