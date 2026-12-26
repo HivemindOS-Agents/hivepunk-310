@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-25T00:03:34.934Z",
+  "at": "2026-12-26T00:09:59.509Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,7 +70,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 4 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 5 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-23T00:00:56.707Z"
     },
@@ -104,7 +104,7 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-23T15:52:20.127Z: stopped: no output: $0.278 over 2 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "3 build steps stopped by the zero-output ceiling, newest 2026-12-25T17:21:58.490Z: stopped: no output: $0.253 over 3 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:45.715Z"
     }
@@ -112,5 +112,5 @@
   "notSeenAgain": [],
   "said": "6 found",
   "requests": 23,
-  "elapsedMs": 4989
+  "elapsedMs": 3240
 }
