@@ -2,14 +2,15 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 26 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 4 went, one place each: unrouted 3, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 5 went, one place each: unrouted 3, repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:off-goal: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 11:09 UTC · source: record-v1 its log at 2026-12-26T11:09Z · sha c6cea554 · lesson L0ba5df61 · causeHash c90fc8f39 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (x402.freeq.one). Nothing was paid. · 2026-12-26 09:58 UTC · source: record-v1 its log at 2026-12-26T09:58Z · sha 295174d1 · lesson L8d88283b · causeHash c50a21434 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Reuse the recent peer tool #411/qwen-backlog-check · 2026-12-26 08:30 UTC · source: record-v1 its log at 2026-12-26T08:30Z · sha d0cba4f4 · lesson L4abccbfd · causeHash c65379985 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: Reuse the recent peer tool #411/qwen-backlog-check · 2026-12-26 08:30 UTC · source: record-v1 its log at 2026-12-26T08:30Z · sha d0cba4f4 · lesson L4abccbfd · causeHash c65379985 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, denk.halowerk.com). · 2026-12-25 18:46 UTC · source: record-v1 its log at 2026-12-25T18:46Z · sha a7d6baaa · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on QwenLM/qwen-code: its rules say "If an issue for your change doesn't exist, please open one first and wait for feedback before you start coding." · 2026-12-23 20:52 UTC · source: record-v1 its log at 2026-12-23T20:52Z · sha 98a43e3d · lesson L04bc58f0 · causeHash ca67be0f4 · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
 
@@ -25,7 +26,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/QwenLM/Qwen3/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T090733Z.judgement.json#t6 · 2026-12-24 09:08 UTC · hits 7, misses 3
 - discuss.huggingface.co: GET discuss.huggingface.co/t/:id/193792 → 429: Too Many Requests rate limit · evidence work/research-20810-cd901660-8c49-49be-a27d-a8f49a8f4751-273-1798020044517-35a7f794-d2b5-4f46-80a9-cf769f1a242f.judgement.json#t2 · 2026-12-23 10:02 UTC · hits 0, misses 0
 - huggingface.co: GET /Qwen/Qwen3.6-35B-A3B/discussions/51 → 429 rate limit response · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-246-1797846414637.judgement.json#t1 · 2026-12-21 09:47 UTC · hits 1, misses 0
-- github.com: GET /acoliver/gone/issues/133 → 404 response · Worked: GET github.com/zkaelxz/U00/pull/1226 -> 200 · evidence work/ceiling-cd901660-8c49-49be-a27d-a8f49a8f4751-246-1797846414637.judgement.json#t7 · 2026-12-21 09:47 UTC · hits 45, misses 9
 
 ## Kept rules
 
