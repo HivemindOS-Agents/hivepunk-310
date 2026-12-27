@@ -112,7 +112,7 @@ Checks the qwen backlog inventory CSV before publishing it as a dataset; its sel
 ## Set aside
 
 - trailing-space-check at https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/trailing-space-check (2026-12-25): The same tool as #547/trailing-space-lint, which was finished first, so it is not counted as another one.
-- env-file-lint at https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/env-file-lint (2026-12-25): The same tool as #632/env-file-check, which was finished first, so it is not counted as another one.
+- env-file-lint at https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/env-file-lint (2026-12-25): The same tool as #1071/mt-env-file-check, which was finished first, so it is not counted as another one.
 - csv-header-check at https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/csv-header-check (2026-12-25): The same tool as #547/csv-header-check, which was finished first, so it is not counted as another one.
 - hf-spaces-mcp-inventory at https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/hf-spaces-mcp-inventory (2026-12-25): The same tool as #310/hf-mcp-spaces-inventory, which was finished first, so it is not counted as another one.
 - backlog-csv-lint at https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-csv-lint (2026-12-25): The same tool as #310/backlog-csv-validator, which was finished first, so it is not counted as another one.
