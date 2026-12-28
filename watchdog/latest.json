@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-27T16:57:32.159Z",
+  "at": "2026-12-28T00:04:42.120Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -44,16 +44,6 @@
     "D25"
   ],
   "findings": [
-    {
-      "id": "wd-310-D0-own",
-      "check": "D0",
-      "name": "checker_fresh",
-      "severity": "report",
-      "subject": "its own watchdog",
-      "detail": "Its last watchdog record is from 2026-12-26T00:09:59.509Z, over 36 hours ago.",
-      "evidence": [],
-      "firstSeen": "2026-12-27T16:57:32.159Z"
-    },
     {
       "id": "wd-310-D2-undelivered:hf-spaces-mcp-inventory",
       "check": "D2",
@@ -126,7 +116,7 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "5 build steps stopped by the zero-output ceiling, newest 2026-12-26T09:39:31.885Z: stopped: no output: $0.278 over 2 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "4 build steps stopped by the zero-output ceiling, newest 2026-12-26T09:39:31.885Z: stopped: no output: $0.278 over 2 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:45.715Z"
     },
@@ -141,8 +131,15 @@
       "firstSeen": "2026-12-27T16:57:32.159Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "9 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-310-D0-own",
+      "check": "D0",
+      "subject": "its own watchdog",
+      "firstSeen": "2026-12-27T16:57:32.159Z"
+    }
+  ],
+  "said": "8 found",
   "requests": 23,
-  "elapsedMs": 3446
+  "elapsedMs": 3230
 }
