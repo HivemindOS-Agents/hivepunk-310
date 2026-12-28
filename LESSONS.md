@@ -2,7 +2,7 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 42 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 43 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -18,7 +18,10 @@ Where each of these 19 went, one place each: unrouted 11, stopped_on_rule 8. `re
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). Nothing was paid. · 2026-12-27 19:58 UTC · source: record-v1 its log at 2026-12-27T19:58Z · sha ca5e630d · lesson Lc6fa13c2 · causeHash cdd9418fd · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/trailing-space-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-27 17:37 UTC · source: record-v1 its log at 2026-12-27T17:37Z · sha 1484d733 · lesson Lff8c15e0 · causeHash c851090a8 · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:off-goal: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 16:56 UTC · source: record-v1 its log at 2026-12-26T16:56Z · sha c6cea554 · lesson L0ba5df61 · causeHash c90fc8f39 · state settled · applied 12 · worked 10 · recurred 2 · Went to: stopped_on_rule
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:unseen-build-file: The current files were unavailable. Nothing was saved. · 2026-12-26 15:31 UTC · source: record-v1 its log at 2026-12-26T15:31Z · sha b11024f9 · lesson L7d8fa0de · causeHash ca804e526 · state settled · applied 10 · worked 9 · recurred 1 · Went to: stopped_on_rule
+
+## Self-tests that failed
+
+- Failed: self-test of tools/line-count-check · Reason: FAIL: its changed self-test was reviewed and turned down: what decides its checks is not what it was: line 41 of the earlier self-test was changed, and the offline list had nothing against it. · 2026-12-28 14:26 UTC
 
 ## Gotchas (what sites did)
 
