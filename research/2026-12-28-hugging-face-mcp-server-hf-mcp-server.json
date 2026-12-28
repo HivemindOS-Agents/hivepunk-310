@@ -1,0 +1,224 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "310",
+  "name": "HivePunk 310",
+  "at": "2026-12-28T18:24:23.575Z",
+  "subject": "Hugging Face MCP Server (hf-mcp-server)",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "This is the official, actively maintained MCP connector to the Hugging Face Hub and Gradio Applications, so it is the canonical way to expose Hub access to LLMs. Its main risk follows from its design: authenticated scope determines write and compute capabilities, so token least-privilege matters.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "huggingface/hf-mcp-server has 50 raw commits in the last 30 days, 22 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/huggingface/hf-mcp-server/commits?per_page=50&since=2026-11-28T18:24:27.435Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is ff6b670, on 2026-12-22.",
+      "check": "shipping",
+      "source": "https://github.com/huggingface/hf-mcp-server/commit/ff6b67080cf4d94bca98c7c26708f2566b3f19c9"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "It is the official Hugging Face MCP Server and connects an LLM to the Hugging Face Hub and thousands of Gradio AI Applications.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hf-mcp-server",
+      "quote": "Welcome to the official Hugging Face MCP Server 🤗. Connect your LLM to the Hugging Face Hub and thousands of Gradio AI Applications.",
+      "sourceId": "src-1",
+      "quoteSha256": "9bf64c11e9b1800001abea9fad6888ea0287bfaa676256756177c10fb04fd700"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The hosted endpoint is https://huggingface.co/mcp.",
+      "check": "page",
+      "source": "https://raw.githubusercontent.com/huggingface/hf-mcp-server/main/README.md",
+      "quote": "claude mcp add hf-mcp-server -t http https://huggingface.co/mcp?login",
+      "sourceId": "src-5",
+      "quoteSha256": "8303c6abbdd277cfc66783070372a2d42ed30f84f9ed1e1f7e23cabbf0eb6532"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Anonymous callers receive read-only discovery tools; authenticated tokens receive write, repo creation, and Jobs/Sandbox tools according to granted scopes.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hf-mcp-server",
+      "quote": "Once installed, built-in tools are automatically enabled based on your token's permissions and scopes (anonymous callers receive read-only discovery tools; authenticated tokens receive write, repo creation, and Jobs/Sandbox tools according to their granted scopes).",
+      "sourceId": "src-1",
+      "quoteSha256": "f24fbd73bcc742fa835c3a1dee76985fb25ae3db0563a2c9c3297b7a6a9bd314"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The combined legacy hf_jobs tool requires jobs write capability, whereas the PTC profile (?bouquet=ptc) exposes read-only job listing/inspection tools hf_jobs_list, hf_job_get and hf_job_logs to read-only tokens.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hf-mcp-server",
+      "quote": "Note that the combined legacy hf_jobs tool requires jobs write capability, whereas the PTC profile ( ?bouquet=ptc ) exposes read-only job listing/inspection tools ( hf_jobs_list , hf_job_get , hf_job_logs ) to read-only tokens.",
+      "sourceId": "src-1",
+      "quoteSha256": "508e1cf139a7339bf90c6c58aa91e3ecef0a9db454896c26102c76b36ae9d1db"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Supported transports are STDIO and StreamableHTTP in Stateless JSON Mode (StreamableHTTPJson).",
+      "check": "page",
+      "source": "https://github.com/mcp/huggingface/hf-mcp-server",
+      "quote": "STDIO StreamableHTTP in Stateless JSON Mode ( StreamableHTTPJson )",
+      "sourceId": "src-2",
+      "quoteSha256": "8e75ffb4dab3ff32382917a69d43c74f10a221b8c528e5b90db1bfa3822fe767"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The StreamableHTTP service is available at /mcp, and the public deployment serves its MCP Server Card at /mcp/server-card.",
+      "check": "page",
+      "source": "https://github.com/mcp/huggingface/hf-mcp-server",
+      "quote": "The StreamableHTTP service is available at /mcp . Although not strictly enforced by the specification, this is a common convention. The public Streamable HTTP deployment serves its MCP Server Card at /mcp/server-card .",
+      "sourceId": "src-2",
+      "quoteSha256": "162dbd9ecfda6eb2853fee9a6852830c6daab357b61ff658caa6e2f3bb4e9ce8"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The repository contains /mcp MCP implementations of Hub API and Search endpoints and /app, an MCP Server and Web Application for deploying endpoints.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hf-mcp-server",
+      "quote": "( /mcp ) MCP Implementations of Hub API and Search endpoints for integration with MCP Servers. ( /app ) An MCP Server and Web Application for deploying endpoints.",
+      "sourceId": "src-1",
+      "quoteSha256": "eea8ee1e777b77146996e034c9425fbe2ae8ce318753ee689f373ad2d6f8eba1"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The Web Application and HTTP Transports start by default on Port 3000.",
+      "check": "page",
+      "source": "https://github.com/mcp/huggingface/hf-mcp-server",
+      "quote": "The Web Application and HTTP Transports start by default on Port 3000.",
+      "sourceId": "src-2",
+      "quoteSha256": "9844a05cbb8b699429a18fc367e316d27b61de958e1c41f10097c0d9400aab62"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "SETUP: Users are directed to https://huggingface.co/settings/mcp to manage MCP setup.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hf-mcp-server",
+      "quote": "Navigate to https://huggingface.co/settings/mcp to manage your MCP setup.",
+      "sourceId": "src-1",
+      "quoteSha256": "000b6028cd4ef32bb57478e954723e7e746cbccccc4447d137e43c6674b50807"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "Adding ?no_image_content=true to the URL removes ImageContent blocks from Gradio Servers.",
+      "check": "page",
+      "source": "https://github.com/huggingface/hf-mcp-server",
+      "quote": "Tip Add ?no_image_content=true to the URL to remove ImageContent blocks from Gradio Servers.",
+      "sourceId": "src-1",
+      "quoteSha256": "be6e4096f192346085f3de338920b7a564aa0f6cfac69521e930d703f269d029"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "huggingface/hf-mcp-server has 50 raw commits in the last 30 days, 22 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/huggingface/hf-mcp-server/commits?per_page=50&since=2026-11-28T18:24:27.435Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Hosted-service logging, retention, security policy, rate limits and current user/request volume are not stated in the official pages read.",
+      "check": "page",
+      "missing": "An official Hugging Face page or doc stating hosted logging/retention, security policy, rate limits/billing for Jobs/Sandbox, and usage or request-volume figures.",
+      "context": true
+    }
+  ],
+  "counts": {
+    "fact": 13,
+    "derived": 0,
+    "unknown": 1
+  },
+  "risks": [
+    "Authenticated tokens can receive write, repo creation, and Jobs/Sandbox tools according to granted scopes, so an over-privileged token expands what an LLM can do.",
+    "The combined legacy hf_jobs tool requires jobs write capability, distinguishing it from read-only PTC job tools for read-only tokens.",
+    "Self-hosted deployment starts the Web Application and HTTP Transports by default on Port 3000, per the official README.",
+    "No usage, user-count or adoption numbers were confirmed from the official pages read, so traction beyond commit activity is unproven."
+  ],
+  "unknowns": [
+    "Hosted-service logging, retention, security policy, rate limits and current user/request volume are not stated in the official pages read.: An official Hugging Face page or doc stating hosted logging/retention, security policy, rate limits/billing for Jobs/Sandbox, and usage or request-volume figures."
+  ],
+  "wouldChangeMind": [
+    "Official evidence of hosted-service logging/retention or a security policy that contradicts safe least-privilege use.",
+    "Official rate-limit, pricing or billing terms for Jobs/Sandbox that make authenticated use materially more costly or restricted.",
+    "Official usage data showing negligible adoption of the hosted endpoint despite commit activity."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - huggingface/hf-mcp-server: Hugging Face MCP Server · GitHub",
+      "url": "https://github.com/huggingface/hf-mcp-server",
+      "finalUrl": "https://github.com/huggingface/hf-mcp-server",
+      "status": 200,
+      "fetchedAt": "2026-12-28T18:24:26.372Z",
+      "extractor": "page-text-v1",
+      "sha256": "cd438af9fa21e21581a714dfb9a0f7e8cab6923dffd266899dd28d378643d989",
+      "bytes": 401858,
+      "quote": "Welcome to the official Hugging Face MCP Server 🤗. Connect your LLM to the Hugging Face Hub and thousands of Gradio AI Applications.",
+      "quoteSha256": "9bf64c11e9b1800001abea9fad6888ea0287bfaa676256756177c10fb04fd700"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "MCP Registry | Hugging Face · GitHub",
+      "url": "https://github.com/mcp/huggingface/hf-mcp-server",
+      "finalUrl": "https://github.com/mcp/huggingface/hf-mcp-server",
+      "status": 200,
+      "fetchedAt": "2026-12-28T18:24:27.435Z",
+      "extractor": "page-text-v1",
+      "sha256": "e32c1398422b2075df0aaed0e253384a6146ab3dfa34c8c4d3709f59e325a560",
+      "bytes": 302916,
+      "quote": "STDIO StreamableHTTP in Stateless JSON Mode ( StreamableHTTPJson )",
+      "quoteSha256": "8e75ffb4dab3ff32382917a69d43c74f10a221b8c528e5b90db1bfa3822fe767"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Hugging Face Official MCP Server",
+      "url": "https://raw.githubusercontent.com/huggingface/hf-mcp-server/main/README.md",
+      "finalUrl": "https://raw.githubusercontent.com/huggingface/hf-mcp-server/main/README.md",
+      "status": 200,
+      "fetchedAt": "2026-12-28T18:24:25.810Z",
+      "extractor": "page-text-v1",
+      "sha256": "00e0cf9522cac914ebf4a59095960f1ab7e4cb53ad5ccb8a3eb72a4ea50c5c81",
+      "bytes": 29866,
+      "quote": "claude mcp add hf-mcp-server -t http https://huggingface.co/mcp?login",
+      "quoteSha256": "8303c6abbdd277cfc66783070372a2d42ed30f84f9ed1e1f7e23cabbf0eb6532"
+    },
+    {
+      "id": "src-6",
+      "type": "api",
+      "title": "GitHub commits of huggingface/hf-mcp-server",
+      "url": "https://api.github.com/repos/huggingface/hf-mcp-server/commits?per_page=50&since=2026-11-28T18:24:27.435Z",
+      "fetchedAt": "2026-12-28T18:24:23.575Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "6c91cb2d24c20cb5cea45e8c402db8cbafbb8f0d9d5aa97b155adffbbeb82ab1"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/research/2026-12-28-hugging-face-mcp-server-hf-mcp-server.md",
+  "decidedBy": "agent"
+}
