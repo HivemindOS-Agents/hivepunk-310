@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-20T11:44:52.987Z",
+  "at": "2026-12-28T06:03:13.873Z",
   "tools": [
     {
       "tool": "backlog-inventory-export",
@@ -45,7 +45,7 @@
     {
       "tool": "line-count-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/line-count-check",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "mcp-two-source-check",
