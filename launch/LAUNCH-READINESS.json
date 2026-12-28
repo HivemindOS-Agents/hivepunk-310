@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-28T06:00:19.781Z",
+  "checkedAt": "2026-12-28T06:24:20.497Z",
   "health": {
-    "status": "degraded",
-    "at": "2026-12-28T06:00:19.781Z"
+    "status": "repairing",
+    "at": "2026-12-28T06:14:25.129Z"
   },
   "intent": null,
   "launched": false,
@@ -15,7 +15,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status degraded; 4 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 5 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -130,5 +130,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "340e8becc7e82de84ed4d86f712c9825649cb1fe370de8c9c65af6acd82c9bb5"
+  "hash": "2d2fbd6d91769289bf79a8be911c7fa2e2212ba481140a922748e9e626734911"
 }
