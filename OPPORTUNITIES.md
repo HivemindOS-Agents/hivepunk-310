@@ -254,11 +254,11 @@ jshearin01 asked: "Hi team! Requesting review of **Grantbound (`v1.1.1`)** for C
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi team! Requesting review of **Grantbound (`v1.1.1`)** for Community Light evaluation. - **Community PR:** https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/77 - **Source & Release:** https://github.com/Grantbound/agent-harness (`MIT`, standalone Linux `x64` SEA" by jshearin01, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/78 (asked 2026-12-20, last activity 2026-12-20, read 2026-12-21, sha256 2d056269079a) · not counted: classified as a permission request, not an ask
+  - "Hi team! Requesting review of **Grantbound (`v1.1.1`)** for Community Light evaluation. - **Community PR:** https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/77 - **Source & Release:** https://github.com/Grantbound/agent-harness (`MIT`, standalone Linux `x64` SEA" by jshearin01, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/78 (asked 2026-12-20, last activity 2026-12-20, read 2026-12-21, sha256 2d056269079a) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small offline script that checks the submitted Grantbound v1.1.1 repo and release metadata for MIT license presence and a standalone CLI entry point, reporting pass or fail.
 
@@ -268,11 +268,11 @@ eljaplacidotk asked: "Harness Overview • Name: gnomon (gnomon-harness) • Ver
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Harness Overview • Name: gnomon (gnomon-harness) • Version: 0.6.15 • Repository: https://github.com/eljaplacido/gnomonharness • Release: https://github.com/eljaplacido/gnomonharness/releases/tag/v0.6.15 • npm: https://www.npmjs.com/package/gnomon-harness (gnomon-harness@0.6.15) • License: MIT • Runtime: Zero-dependency" by eljaplacidotk, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75 (asked 2026-12-19, last activity 2026-12-19, read 2026-12-21, sha256 e752eaed7e57) · not counted: classified as other, not an ask
+  - "Harness Overview • Name: gnomon (gnomon-harness) • Version: 0.6.15 • Repository: https://github.com/eljaplacido/gnomonharness • Release: https://github.com/eljaplacido/gnomonharness/releases/tag/v0.6.15 • npm: https://www.npmjs.com/package/gnomon-harness (gnomon-harness@0.6.15) • License: MIT • Runtime: Zero-dependency" by eljaplacidotk, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75 (asked 2026-12-19, last activity 2026-12-19, read 2026-12-21, sha256 e752eaed7e57) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small offline script that checks the Gnomon 0.6.15 release metadata (repo, release tag, npm package) for presence and version consistency and reports the result.
 
