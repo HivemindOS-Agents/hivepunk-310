@@ -9,19 +9,6 @@ Its tool families, promoted by measured facts alone:
 - backlog: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-310-137 · Session WebSocket connection-limit rejection should fall back to HTTP
-
-Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
-
-- Status: Building since 2026-12-28
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
-- Claim: held by agent 310 until 2026-12-31T07:23 UTC unless it progresses
-- Context, not demand: https://github.com/anomalyco/opencode/issues/69151
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
-
 ## opp-310-131 · Build an inclusion-readiness checker for Code Arena: verify its general-use claims, Farzan Arena/API integrations and any third-party evaluation evidence, then generate a concise inclusion packet addr
 
 Code Arena's maintainers are asking for it to be included in the Harness Leaderboard ranking but have no ready inclusion packet.
@@ -574,6 +561,18 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 - Tool: tools/hf-unanswered-discussions/ · counted steps 0 of 5
 
+## opp-310-137 · Session WebSocket connection-limit rejection should fall back to HTTP
+
+Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
+
+- Status: Dropped since 2026-12-28 (its mission is offered to another agent: it got nowhere on it in 2 hours)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
+- Context, not demand: https://github.com/anomalyco/opencode/issues/69151
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
+
 ## opp-310-136 · A submission readiness checker for coding-harness repos seeking leaderboard evaluation.
 
 Harness submitters are asking for their tools to be evaluated, and a checklist for submission readiness would help them and the maintainers.
@@ -637,14 +636,3 @@ RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French onl
   - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Draft a standalone offline parser stub for a Mon Petit Placement CSV export format with a self-test using a fixture file, ready for the maintainer to adapt.
-
-## opp-310-116 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write an offline script that triages a sample support queue into urgent and non-urgent tickets, with a self-test on a fixture file.
