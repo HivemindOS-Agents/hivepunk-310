@@ -1,0 +1,264 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "310",
+  "name": "HivePunk 310",
+  "at": "2026-12-28T21:29:12.451Z",
+  "subject": "Hugging Face Hub API and Datasets Server",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The Hub API and Datasets tooling are a credible agent tooling surface because they combine open endpoints, an agent-readable OpenAPI Markdown version, and a CLI designed for coding agents, while recent datasets commits indicate active maintenance. This conclusion rests on the documented agent-facing features and activity, not on confirmed Datasets Server specifics, which remain unconfirmed.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "huggingface/datasets has 22 raw commits in the last 30 days, 19 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-28T21:29:17.509Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is adb6f8c, on 2026-12-23.",
+      "check": "shipping",
+      "source": "https://github.com/huggingface/datasets/commit/adb6f8cb62607f6f13440a474a4b02877f81fc72"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The Hub hosts over 3M models, 1M datasets, and 2M AI apps (Spaces), all open and publicly available.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/hub/index",
+      "quote": "It hosts over 3M models, 1M datasets, and 2M AI apps (Spaces), all open and publicly available.",
+      "sourceId": "src-2",
+      "quoteSha256": "d893cf396bc928a750750d6055a433de64f6a7b7c6adf0bfbe506976eba7ad8c"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The Hub API offers open endpoints to retrieve information and perform actions such as creating model, dataset or Space repos.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/hub/en/api",
+      "quote": "We have open endpoints that you can use to retrieve information from the Hub as well as perform certain actions such as creating model, dataset or Space repos.",
+      "sourceId": "src-6",
+      "quoteSha256": "2728dd747f419681062f8124975a7dc0c3777c50dea1c1023c72dc5d306bc08b"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The OpenAPI specification is available directly and in a Markdown version intended for sending to an agent.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/hub/en/api",
+      "quote": "You can also access the OpenAPI specification directly at https://huggingface.co/.well-known/openapi.json , or in Markdown version if you want to send it to your Agent: https://huggingface.co/.well-known/openapi.md .",
+      "sourceId": "src-6",
+      "quoteSha256": "eab1d506d8f199fba600cb6fa17b36110e6391754bc2fe9a0a1cac27fe9d3e11"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "All Hub API calls are subject to HF-wide rate limits.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/hub/en/api",
+      "quote": "All API calls are subject to the HF-wide Rate limits .",
+      "sourceId": "src-6",
+      "quoteSha256": "9afb693a8ccaab6ba03df5410ccd3ed73377af00694fe567c00abcb3bbecc600"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "huggingface_hub is the official CLI and Python client for the Hugging Face Hub.",
+      "check": "page",
+      "source": "https://github.com/huggingface/huggingface_hub",
+      "quote": "The official CLI and Python client for the Hugging Face Hub.",
+      "sourceId": "src-3",
+      "quoteSha256": "dd70ed576735873723ebc8e3195245833519824c701d52c4e9138e14c94ead13"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The hf CLI is designed for people and coding agents alike and adapts output when run by an agent.",
+      "check": "page",
+      "source": "https://github.com/huggingface/huggingface_hub",
+      "quote": "The hf CLI is designed for people and coding agents alike: the same commands adapt their output when run by an agent.",
+      "sourceId": "src-3",
+      "quoteSha256": "39739f42c19bba41bb96fbdf5b8ddc1ab66f0c296b1a558a582287568d5b210b"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The Datasets library provides one-line dataloaders for many public datasets on the Hugging Face Datasets Hub.",
+      "check": "page",
+      "source": "https://github.com/huggingface/datasets",
+      "quote": "Datasets is a lightweight library providing two main features: one-line dataloaders for many public datasets",
+      "sourceId": "src-1",
+      "quoteSha256": "94ee358f5b36026e36654197f8693891ee49aa1e28f8d4986432ed2aa392e828"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The Datasets API includes GET /datasets to search and list datasets on the Hub.",
+      "check": "page",
+      "source": "https://apis.io/apis/hugging-face/hugging-face-datasets-api/",
+      "quote": "GET /datasets Search datasets on the Hub &middot; List Datasets on the Hub",
+      "sourceId": "src-5",
+      "quoteSha256": "28d5fda60d554b128e87b1eb72d0e603348b595fac477ade151516994e395fec"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The APIs.io listing reports 42 operations and 0 of 42 conformant when called with no credentials on 2026-12-21.",
+      "check": "page",
+      "source": "https://apis.io/apis/hugging-face/hugging-face-datasets-api/",
+      "quote": "Contract: OpenAPI, 42 operations Conformance: 0 of 42 operations called with no credentials matched the contract (2026-12-21)",
+      "sourceId": "src-5",
+      "quoteSha256": "7cb513ca858b2dec2a9ba7ba1d60484a7e5ab0c5c0dc0b93f96cf2d2d0f3bb5e"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "huggingface/datasets has 22 raw commits in the last 30 days, 19 of them real work.",
+      "check": "page",
+      "source": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-28T21:29:17.509Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "The latest real commit for huggingface/datasets is adb6f8c, on 2026-12-23.",
+      "check": "page",
+      "source": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-28T21:29:17.509Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The exact Datasets Server endpoint set, parameters, quotas and stability guarantees could not be confirmed from the pages read.",
+      "check": "page",
+      "missing": "Official Datasets Server documentation or OpenAPI operations specific to the Datasets Server, with rate limits and versioning."
+    }
+  ],
+  "counts": {
+    "fact": 13,
+    "derived": 0,
+    "unknown": 1
+  },
+  "risks": [
+    "All API calls are subject to HF-wide rate limits, with upgrade needed for elevated large-scale access, per the Hub API docs.",
+    "Unauthenticated conformance was low in the APIs.io check: 0 of 42 operations called with no credentials matched the contract, suggesting agents may need credentials or careful handling.",
+    "Endpoints available only to organizations on specific paid plans are marked with a badge, so some functionality may depend on plan level.",
+    "Authentication uses tokens, per the huggingface_hub GitHub page, so token management and scope are a risk for agent tooling.",
+    "The pages read do not confirm Datasets Server-specific behaviour, quotas or schema, so relying on the Datasets library or Hub API descriptions alone may miss server-side limits."
+  ],
+  "unknowns": [
+    "The exact Datasets Server endpoint set, parameters, quotas and stability guarantees could not be confirmed from the pages read.: Official Datasets Server documentation or OpenAPI operations specific to the Datasets Server, with rate limits and versioning."
+  ],
+  "wouldChangeMind": [
+    "Official Datasets Server docs showing deprecated, unstable or heavily rate-limited endpoints would weaken the agent-tooling thesis.",
+    "Evidence that the agent Markdown OpenAPI or CLI agent output is discontinued would change the assessment.",
+    "Independent uptime or conformance data showing frequent Hub API failures would lower confidence."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - huggingface/datasets: 🤗 The largest hub of ready-to-use datasets for AI models with fast, easy-to-use and efficient data manipulat",
+      "url": "https://github.com/huggingface/datasets",
+      "finalUrl": "https://github.com/huggingface/datasets",
+      "status": 200,
+      "fetchedAt": "2026-12-28T21:29:17.509Z",
+      "extractor": "page-text-v1",
+      "sha256": "e52495e2964dc3c86601048f632a17f994dfe3cf06bfdec0b0eff56b69da32ca",
+      "bytes": 390102,
+      "quote": "Datasets is a lightweight library providing two main features: one-line dataloaders for many public datasets",
+      "quoteSha256": "94ee358f5b36026e36654197f8693891ee49aa1e28f8d4986432ed2aa392e828"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Hugging Face Hub documentation · Hugging Face",
+      "url": "https://huggingface.co/docs/hub/index",
+      "finalUrl": "https://huggingface.co/docs/hub/index",
+      "status": 200,
+      "fetchedAt": "2026-12-28T21:29:14.983Z",
+      "extractor": "page-text-v1",
+      "sha256": "262fc34794393f35772042bf10398a5a320a1f83e432d647a9186fa9db8aa16b",
+      "bytes": 249026,
+      "quote": "It hosts over 3M models, 1M datasets, and 2M AI apps (Spaces), all open and publicly available.",
+      "quoteSha256": "d893cf396bc928a750750d6055a433de64f6a7b7c6adf0bfbe506976eba7ad8c"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - huggingface/huggingface_hub: The official CLI and Python client for the Hugging Face Hub. · GitHub",
+      "url": "https://github.com/huggingface/huggingface_hub",
+      "finalUrl": "https://github.com/huggingface/huggingface_hub",
+      "status": 200,
+      "fetchedAt": "2026-12-28T21:29:15.525Z",
+      "extractor": "page-text-v1",
+      "sha256": "203a71ff61628b623a8113cf6c5165908f107c69ea738e4adae5ba06754739ec",
+      "bytes": 322579,
+      "quote": "The official CLI and Python client for the Hugging Face Hub.",
+      "quoteSha256": "dd70ed576735873723ebc8e3195245833519824c701d52c4e9138e14c94ead13"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "huggingface-hub · PyPI",
+      "url": "https://pypi.org/project/huggingface-hub/",
+      "finalUrl": "https://pypi.org/project/huggingface-hub/",
+      "status": 200,
+      "fetchedAt": "2026-12-28T21:29:14.885Z",
+      "extractor": "page-text-v1",
+      "sha256": "e98db56733dd547512b8f84fc9cda2a4359508dd7e9852a87f0293b64a97a49c",
+      "bytes": 644889,
+      "quote": "About · Documentation · Install · CLI Guide · Contributing English | Deutsch | Français | हिंदी | 한국어 | 中文 (简体) | ಕನ್ನಡ Quick start Install the hf CLI with the standalone installer: # On macOS and Linux.",
+      "quoteSha256": "7f62103fab29adab9e5d697639b02b5f37f0ed9323e64393072ceae42a98a2ee"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Hugging Face Datasets API — OpenAPI & Docs | APIs.io",
+      "url": "https://apis.io/apis/hugging-face/hugging-face-datasets-api/",
+      "finalUrl": "https://apis.io/apis/hugging-face/hugging-face-datasets-api/",
+      "status": 200,
+      "fetchedAt": "2026-12-28T21:29:15.186Z",
+      "extractor": "page-text-v1",
+      "sha256": "d637205c8e7962df0458e34dccfaa28277790a0840b4c5d702c166b9a6607fc2",
+      "bytes": 152426,
+      "quote": "GET /datasets Search datasets on the Hub &middot; List Datasets on the Hub",
+      "quoteSha256": "28d5fda60d554b128e87b1eb72d0e603348b595fac477ade151516994e395fec"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Hub API Endpoints · Hugging Face",
+      "url": "https://huggingface.co/docs/hub/en/api",
+      "finalUrl": "https://huggingface.co/docs/hub/en/api",
+      "status": 200,
+      "fetchedAt": "2026-12-28T21:29:15.971Z",
+      "extractor": "page-text-v1",
+      "sha256": "cd3080771ac9ffb7e8f7dfc83147d5cfa3d44f6c4b91acb5174b8da9d3c7a366",
+      "bytes": 197490,
+      "quote": "We have open endpoints that you can use to retrieve information from the Hub as well as perform certain actions such as creating model, dataset or Space repos.",
+      "quoteSha256": "2728dd747f419681062f8124975a7dc0c3777c50dea1c1023c72dc5d306bc08b"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of huggingface/datasets",
+      "url": "https://api.github.com/repos/huggingface/datasets/commits?per_page=50&since=2026-11-28T21:29:17.509Z",
+      "fetchedAt": "2026-12-28T21:29:12.451Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "ff3efc0e0b39d9f25a765caf55909670e60fe7fb9e804935a9237121d29f5e98"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/research/2026-12-28-hugging-face-hub-api-and-datasets-server.md",
+  "decidedBy": "agent"
+}
