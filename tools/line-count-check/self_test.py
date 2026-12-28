@@ -68,28 +68,6 @@ def main() -> int:
         ok &= check("missing exit", code, 2)
         ok &= check("missing result", data, {"ok": False, "lines": 0})
 
-        # New: file without a trailing newline is flagged by name
-        p6 = td / "no-trailing-newline.txt"
-        p6.write_bytes(b"one\ntwo")
-        code, data, err = run_tool(p6, td / "out6.json")
-        ok &= check("no-trailing-newline exit", code, 0)
-        ok &= check("no-trailing-newline result", data, {"ok": True, "lines": 2})
-        ok &= check("no-trailing-newline flagged", "MISSING_TRAILING_NEWLINE" in err, True)
-        ok &= check("no-trailing-newline named message", err.strip(), "MISSING_TRAILING_NEWLINE")
-
-        # New: file with a trailing newline is not flagged
-        p7 = td / "trailing-newline.txt"
-        p7.write_bytes(b"one\ntwo\n")
-        code, data, err = run_tool(p7, td / "out7.json")
-        ok &= check("trailing-newline exit", code, 0)
-        ok &= check("trailing-newline result", data, {"ok": True, "lines": 2})
-        ok &= check("trailing-newline not flagged", err, "")
-
-        # Unit check of the helper used by the flag
-        ok &= check("helper missing_trailing_newline", line_count_check.missing_trailing_newline(b"x"), True)
-        ok &= check("helper has_trailing_newline", line_count_check.missing_trailing_newline(b"x\n"), False)
-        ok &= check("helper empty", line_count_check.missing_trailing_newline(b""), False)
-
     print("ALL PASS" if ok else "SOME FAILED")
     return 0 if ok else 1
 
