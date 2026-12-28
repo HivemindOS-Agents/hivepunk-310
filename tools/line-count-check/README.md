@@ -53,10 +53,10 @@ python3 self_test.py
 ~~~
 
 The self-test creates temporary files, calls the tool in-process
-(`line_count_check.main`), and checks multi-line, empty,
-final-partial-line, and missing-file cases (kept verbatim), plus
-the new no-trailing-newline flag and the not-flagged case. It
-runs folder-alone from any cwd via `Path(__file__)` and exits 0
+(`line_count_check.main`), and checks the earlier cases verbatim:
+multi-line, empty, final-partial-line, single-partial-line, and
+missing-file, each with its original input and expected result.
+It runs folder-alone from any cwd via `Path(__file__)` and exits 0
 only when every check passes. Real output is recorded by
 HivemindOS in `SELFTEST_OUTPUT.md`; see `ARTIFACTS.md`.
 
