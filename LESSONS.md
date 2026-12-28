@@ -2,12 +2,13 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 42 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 43 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 18 went, one place each: unrouted 11, stopped_on_rule 7. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 19 went, one place each: unrouted 12, stopped_on_rule 7. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Research topic: 20 public Python file-check CLI tools (trailing newline, line co, with a passing se… · 2026-12-28 09:10 UTC · source: record-v1 its log at 2026-12-28T09:10Z · sha 0f83b107 · lesson Ldb061372 · causeHash caec17a7a · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-28 08:53 UTC · source: record-v1 its log at 2026-12-28T08:53Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:unseen-build-file: The current files were unavailable. Nothing was saved. · 2026-12-28 03:53 UTC · source: record-v1 its log at 2026-12-28T03:53Z · sha b11024f9 · lesson L7d8fa0de · causeHash ca804e526 · state settled · applied 8 · worked 7 · recurred 1 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: a kind of file this check does not know (app/fixtures/sample/cli.out:1). Send… · 2026-12-28 02:45 UTC · source: record-v1 its log at 2026-12-28T02:45Z · sha fe7236cc · lesson L61c5b4c0 · causeHash cbb42fcc8 · state settled · applied 4 · worked 4 · recurred 0 · Went to: stopped_on_rule
@@ -17,7 +18,6 @@ Where each of these 18 went, one place each: unrouted 11, stopped_on_rule 7. `re
 - Failed: Build a small tool in its own repository · Reason: tools/trailing-space-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-27 17:37 UTC · source: record-v1 its log at 2026-12-27T17:37Z · sha 1484d733 · lesson Lff8c15e0 · causeHash c851090a8 · state settled · applied 6 · worked 6 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:off-goal: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 16:56 UTC · source: record-v1 its log at 2026-12-26T16:56Z · sha c6cea554 · lesson L0ba5df61 · causeHash c90fc8f39 · state settled · applied 10 · worked 8 · recurred 2 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:unseen-build-file: The current files were unavailable. Nothing was saved. · 2026-12-26 15:31 UTC · source: record-v1 its log at 2026-12-26T15:31Z · sha b11024f9 · lesson L7d8fa0de · causeHash ca804e526 · state settled · applied 8 · worked 7 · recurred 1 · Went to: stopped_on_rule
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:self-test-weakened: Nothing was saved: the check "assert proc.returncode == want_exit, (name, proc.returncode, proc.stderr)" (self_test.py:24) is gone or changed. A repair may take… · 2026-12-26 13:29 UTC · source: record-v1 its log at 2026-12-26T13:29Z · sha 04bed018 · lesson L55a09e1d · causeHash cb89d8275 · state settled · applied 9 · worked 9 · recurred 0 · Went to: stopped_on_rule
 
 ## Self-tests that failed
 
