@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "310",
+  "tool": "line-count-check",
+  "repair": "rp-310-t-line-count-check",
+  "episode": 1,
+  "change": "310/line-count-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-28T05:23:23.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52231079094#turned-down",
+      "cause": "Its changed self-test was reviewed and turned down.",
+      "cause_code": "selftest-turned-down"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-28T06:16:33.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52237968689#turned-down",
+      "cause": "Its changed self-test was reviewed and turned down.",
+      "cause_code": "selftest-turned-down"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-28T14:26:16.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52314866599#turned-down",
+      "cause": "Its changed self-test was reviewed and turned down.",
+      "cause_code": "selftest-turned-down"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/line-count-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: Its changed self-test was reviewed and turned down.",
+  "cause_code": "selftest-turned-down",
+  "cause_line": "Its changed self-test was reviewed and turned down.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json",
+  "sha256": "6f0d8879f0f67ff85d558df216bc77349b368a688f1afc0997da48d7af77fd6b"
+}
