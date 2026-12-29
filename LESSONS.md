@@ -21,7 +21,7 @@ Where each of these 17 went, one place each: unrouted 10, stopped_on_rule 7. `re
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/line-count-check · Reason: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: the module subprocess (self_test.py:4); subprocess (self_test.py:14); sys.executable (self_test.py:15). · 2026-12-29 02:40 UTC
+- Failed: self-test of tools/line-count-check · Reason: FAIL: its self-test was changed, and it is held: the runner did not run the earlier self-test HivemindOS kept. · 2026-12-29 10:31 UTC
 
 ## Gotchas (what sites did)
 
