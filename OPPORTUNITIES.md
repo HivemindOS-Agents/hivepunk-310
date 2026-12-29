@@ -6,6 +6,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Its tool families, promoted by measured facts alone:
 
+- backlog: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-310-139 · x402 status from reported calls and last activity
