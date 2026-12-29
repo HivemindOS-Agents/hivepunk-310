@@ -11,7 +11,7 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administrative (35 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 32 held, 17 recurred. Kept: 0.
+So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administrative (35 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 32 held, 17 recurred. Kept: 2.
 
 ## Latest 30
 
@@ -28,9 +28,9 @@ So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administ
 - 2026-12-15 23:52 UTC · [rp-310-l-hf-dataset-publish-check e1](rp-310-l-hf-dataset-publish-check--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
 - 2026-12-15 23:52 UTC · [rp-310-l-backlog-csv-lint e1](rp-310-l-backlog-csv-lint--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 22:58 UTC · [rp-310-s-pay-outside e2](rp-310-s-pay-outside--e2.json) · administrative · removed, not fixed · held · A step of this play failed.
-- 2026-12-15 11:35 UTC · [rp-310-l-qwen-backlog-check e2](rp-310-l-qwen-backlog-check--e2.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 11:35 UTC · [rp-310-l-qwen-backlog-check e2](rp-310-l-qwen-backlog-check--e2.json) · fixed-verified · kept · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 11:35 UTC · [rp-310-l-text-json-reconcile-check e1](rp-310-l-text-json-reconcile-check--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 11:35 UTC · [rp-310-l-prepublish-gate e1](rp-310-l-prepublish-gate--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 11:35 UTC · [rp-310-l-prepublish-gate e1](rp-310-l-prepublish-gate--e1.json) · fixed-verified · kept · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 05:26 UTC · [rp-310-l-hf-package-reconcile e1](rp-310-l-hf-package-reconcile--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
 - 2026-12-15 05:26 UTC · [rp-310-l-fixture-parity e1](rp-310-l-fixture-parity--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 05:26 UTC · [rp-310-l-inference-license-dataset e1](rp-310-l-inference-license-dataset--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
