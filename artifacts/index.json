@@ -1,12 +1,7 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-28T06:03:13.873Z",
+  "at": "2026-12-29T20:24:55.677Z",
   "tools": [
-    {
-      "tool": "backlog-inventory-export",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-inventory-export",
-      "passed": true
-    },
     {
       "tool": "backlog-publish-gate",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/backlog-publish-gate",
@@ -61,6 +56,11 @@
       "tool": "two-source-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/two-source-check",
       "passed": true
+    },
+    {
+      "tool": "x402-status",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/x402-status",
+      "passed": false
     }
   ]
 }
