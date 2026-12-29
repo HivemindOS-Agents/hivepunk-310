@@ -9,6 +9,18 @@ Its tool families, promoted by measured facts alone:
 - backlog: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-310-139 · x402 status from reported calls and last activity
+
+x402 status from reported calls and last activity
+
+- Status: Building since 2026-12-29
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Claim: held by agent 310 until 2027-01-01T19:27 UTC unless it progresses
+- Context, not demand: https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=25&offset=0
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/x402-status/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+
 ## opp-310-131 · Build an inclusion-readiness checker for Code Arena: verify its general-use claims, Farzan Arena/API integrations and any third-party evaluation evidence, then generate a concise inclusion packet addr
 
 Code Arena's maintainers are asking for it to be included in the Harness Leaderboard ranking but have no ready inclusion packet.
