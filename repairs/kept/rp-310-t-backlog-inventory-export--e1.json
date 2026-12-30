@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "repair-kept",
+  "agent": "310",
+  "repair": "rp-310-t-backlog-inventory-export",
+  "episode": 1,
+  "verdict": "kept",
+  "closedAt": "2026-12-16T05:45:13.000Z",
+  "rechecks": [
+    {
+      "at": "2026-12-23T05:45:13.000Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    },
+    {
+      "at": "2026-12-30T05:45:13.000Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    }
+  ]
+}
