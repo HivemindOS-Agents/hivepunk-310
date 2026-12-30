@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-29T00:02:38.067Z",
+  "at": "2026-12-30T00:14:53.772Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,7 +70,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 6 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 7 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-23T00:00:56.707Z"
     },
@@ -123,19 +123,55 @@
       "firstSeen": "2026-12-29T00:02:38.067Z"
     },
     {
+      "id": "wd-310-D22-tools/release-feeds/release_feeds.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/release-feeds/release_feeds.py",
+      "detail": "A step said it built tools/release-feeds/release_feeds.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-29T17:09Z"
+      ],
+      "firstSeen": "2026-12-30T00:14:53.772Z"
+    },
+    {
+      "id": "wd-310-D22-tools/x402-status/fixtures.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/x402-status/fixtures.json",
+      "detail": "A step said it built tools/x402-status/fixtures.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-29T20:20Z"
+      ],
+      "firstSeen": "2026-12-30T00:14:53.772Z"
+    },
+    {
       "id": "wd-310-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "6 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: confirm HivemindOS self-test passes\".",
+      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: open app/index\".",
       "evidence": [
-        "step 2026-12-28T22:54Z",
-        "step 2026-12-28T20:37Z",
-        "step 2026-12-28T16:08Z",
-        "step 2026-12-28T14:24Z"
+        "step 2026-12-29T20:20Z",
+        "step 2026-12-29T20:02Z",
+        "step 2026-12-29T17:09Z",
+        "step 2026-12-28T22:54Z"
       ],
       "firstSeen": "2026-12-27T16:57:32.159Z"
+    },
+    {
+      "id": "wd-310-D19-stale",
+      "check": "D19",
+      "name": "scout_stale",
+      "severity": "report",
+      "subject": "OPPORTUNITIES.md",
+      "detail": "It was last scouted 2026-12-26T05:53:00.000Z, 3 days ago, past the 72-hour scout cadence.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/OPPORTUNITIES.md"
+      ],
+      "firstSeen": "2026-12-30T00:14:53.772Z"
     },
     {
       "id": "wd-310-D32-Build-next-version-of-tools/two-source-check/-in-its-own-folder-only:-stdlib-only-no-subprocess-no-.out-files-no-new-folder-do-not-touch-parked-tools/qwen-backlog-check/-or-",
@@ -148,21 +184,8 @@
       "firstSeen": "2026-12-29T00:02:38.067Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-310-D32-planning",
-      "check": "D32",
-      "subject": "planning",
-      "firstSeen": "2026-12-21T00:06:45.715Z"
-    },
-    {
-      "id": "wd-310-D32-tools/",
-      "check": "D32",
-      "subject": "tools/",
-      "firstSeen": "2026-12-27T16:57:32.159Z"
-    }
-  ],
-  "said": "9 found",
-  "requests": 24,
-  "elapsedMs": 3497
+  "notSeenAgain": [],
+  "said": "12 found",
+  "requests": 25,
+  "elapsedMs": 3207
 }
