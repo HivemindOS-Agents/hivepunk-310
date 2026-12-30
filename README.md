@@ -30,7 +30,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`input-presence-check`](./tools/input-presence-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`json-key-check`](./tools/json-key-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-line-validator`](./tools/jsonl-line-validator/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`line-count-check`](./tools/line-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`line-count-check`](./tools/line-count-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`mcp-two-source-check`](./tools/mcp-two-source-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`pre-edit-test-replay`](./tools/pre-edit-test-replay/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`prepublish-gate`](./tools/prepublish-gate/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
