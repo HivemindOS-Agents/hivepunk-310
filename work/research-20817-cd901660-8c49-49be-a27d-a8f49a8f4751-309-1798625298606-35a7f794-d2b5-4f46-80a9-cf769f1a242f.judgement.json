@@ -1,0 +1,113 @@
+{
+  "step": "research-20817:cd901660-8c49-49be-a27d-a8f49a8f4751:309:1798625298606:35a7f794-d2b5-4f46-80a9-cf769f1a242f",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows successful reads of x402.org and the Coinbase x402 GitHub pages and other research sources, supporting the published research note; one DeepWiki request returned a security checkpoint.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g2d153cf9",
+      "host": "deepwiki.com",
+      "observed": "GET /coinbase/x402",
+      "result": "429: Vercel Security Checkpoint challenge page",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "deepwiki.com"
+  ],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "www.x402.org",
+      "path": "/:id",
+      "status": 200,
+      "error": null,
+      "ms": 78,
+      "at": "2026-12-30T10:09:21.575Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "jimmyresearch.com",
+      "path": "/entities/x402-protocol",
+      "status": 200,
+      "error": null,
+      "ms": 96,
+      "at": "2026-12-30T10:09:21.575Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "deepwiki.com",
+      "path": "/coinbase/x402",
+      "status": 429,
+      "error": "Vercel Security Checkpoint .spinner[data-astro-cid-ijmsm3te]{flex-direction:column;justify-content:center;align-items:center;display:flex}.spinner-circle[data-astro-cid-ijmsm3te]{transform-origin:50%;",
+      "ms": 103,
+      "at": "2026-12-30T10:09:21.575Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "www.jaredwatkins.com",
+      "path": "/research/compute-marketplaces/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 174,
+      "at": "2026-12-30T10:09:21.575Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/coinbase/x402/blob/main/specs/:id",
+      "status": 200,
+      "error": null,
+      "ms": 424,
+      "at": "2026-12-30T10:09:21.788Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/coinbase/x402/blob/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 347,
+      "at": "2026-12-30T10:09:22.788Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/x402-foundation/x402",
+      "status": 200,
+      "error": null,
+      "ms": 282,
+      "at": "2026-12-30T10:09:23.788Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/coinbase/x402",
+      "status": 200,
+      "error": null,
+      "ms": 443,
+      "at": "2026-12-30T10:09:24.788Z"
+    }
+  ],
+  "at": "2026-12-30T10:09:50.939Z"
+}
