@@ -11,11 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administrative (35 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 32 held, 17 recurred. Kept: 6.
+So far: 21 fixed-verified, 14 outcome-verified, 6 outcome-unverified, 9 administrative (35 fixed, 6 ended without a check that shows a fix, 9 removed, not fixed). Rechecks: 33 held, 17 recurred. Kept: 6.
 
 ## Latest 30
 
-- 2026-12-23 10:02 UTC · [rp-310-s-research e3](rp-310-s-research--e3.json) · outcome-verified · tested: output · A model's answer was cut off, unreadable or degenerate; the host's to fix.
+- 2026-12-23 10:02 UTC · [rp-310-s-research e3](rp-310-s-research--e3.json) · outcome-verified · tested: output · held · A model's answer was cut off, unreadable or degenerate; the host's to fix.
 - 2026-12-19 17:46 UTC · [rp-310-s-research e2](rp-310-s-research--e2.json) · outcome-verified · held · An outside service did not answer; it is tried again later.
 - 2026-12-19 14:34 UTC · [rp-310-l-selftest-summary e1](rp-310-l-selftest-summary--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-19 14:34 UTC · [rp-310-l-mcp-two-source-check e1](rp-310-l-mcp-two-source-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · held · The Evidence Lab's re-run or claim line does not match the tool's record.
