@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-30T04:14:19.845Z",
+  "checkedAt": "2026-12-30T06:00:19.792Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-30T04:10:56.026Z"
+    "at": "2026-12-30T06:00:19.792Z"
   },
   "intent": null,
   "launched": false,
@@ -130,5 +130,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "51a3a27dfe0a304b81efdd5730ec417ca02236d449d174faa3f757b7a2662551"
+  "hash": "b0c27930cac0d46f3dd923dcfa64ed56b329ebcda655bf1317363997bacc1e0e"
 }
