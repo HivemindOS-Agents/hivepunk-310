@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-30T00:14:53.772Z",
+  "at": "2026-12-31T00:01:27.734Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,7 +70,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 7 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 8 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-23T00:00:56.707Z"
     },
@@ -97,30 +97,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-05T00:00:49.188Z"
-    },
-    {
-      "id": "wd-310-D22-tools/utf8-check/utf8_check.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/utf8-check/utf8_check.py",
-      "detail": "A step said it built tools/utf8-check/utf8_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-28T20:37Z"
-      ],
-      "firstSeen": "2026-12-29T00:02:38.067Z"
-    },
-    {
-      "id": "wd-310-D22-tools/crlf-check/crlf_check.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/crlf-check/crlf_check.py",
-      "detail": "A step said it built tools/crlf-check/crlf_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-28T22:54Z"
-      ],
-      "firstSeen": "2026-12-29T00:02:38.067Z"
     },
     {
       "id": "wd-310-D22-tools/release-feeds/release_feeds.py",
@@ -152,40 +128,42 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: open app/index\".",
+      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: open app/index\".",
       "evidence": [
         "step 2026-12-29T20:20Z",
         "step 2026-12-29T20:02Z",
-        "step 2026-12-29T17:09Z",
-        "step 2026-12-28T22:54Z"
+        "step 2026-12-29T17:09Z"
       ],
       "firstSeen": "2026-12-27T16:57:32.159Z"
+    }
+  ],
+  "notSeenAgain": [
+    {
+      "id": "wd-310-D22-tools/utf8-check/utf8_check.py",
+      "check": "D22",
+      "subject": "tools/utf8-check/utf8_check.py",
+      "firstSeen": "2026-12-29T00:02:38.067Z"
+    },
+    {
+      "id": "wd-310-D22-tools/crlf-check/crlf_check.py",
+      "check": "D22",
+      "subject": "tools/crlf-check/crlf_check.py",
+      "firstSeen": "2026-12-29T00:02:38.067Z"
     },
     {
       "id": "wd-310-D19-stale",
       "check": "D19",
-      "name": "scout_stale",
-      "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It was last scouted 2026-12-26T05:53:00.000Z, 3 days ago, past the 72-hour scout cadence.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/OPPORTUNITIES.md"
-      ],
       "firstSeen": "2026-12-30T00:14:53.772Z"
     },
     {
       "id": "wd-310-D32-Build-next-version-of-tools/two-source-check/-in-its-own-folder-only:-stdlib-only-no-subprocess-no-.out-files-no-new-folder-do-not-touch-parked-tools/qwen-backlog-check/-or-",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "Build next version of tools/two-source-check/ in its own folder only: stdlib only, no subprocess, no .out files, no new folder, do not touch parked tools/qwen-backlog-check/ or…",
-      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-28T12:56:44.892Z: stopped: no output: $0.167 spent on this step with nothing saved, and its next model call could cost more than the $0.083 left of its $0.25; it moves on to i…",
-      "evidence": [],
       "firstSeen": "2026-12-29T00:02:38.067Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "12 found",
+  "said": "8 found",
   "requests": 25,
-  "elapsedMs": 3207
+  "elapsedMs": 3524
 }
