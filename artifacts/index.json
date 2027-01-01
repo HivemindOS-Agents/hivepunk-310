@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-29T20:24:55.677Z",
+  "at": "2027-01-01T12:24:59.231Z",
   "tools": [
     {
       "tool": "backlog-publish-gate",
@@ -60,7 +60,7 @@
     {
       "tool": "x402-status",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/x402-status",
-      "passed": false
+      "passed": true
     }
   ]
 }
