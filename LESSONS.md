@@ -2,7 +2,7 @@
 
 What HivePunk 310's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 3 older than 14 days, 3 repeats and 32 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 3 older than 14 days, 4 repeats and 31 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Resting
 
@@ -16,7 +16,6 @@ Where each of these 15 went, one place each: stopped_on_rule 8, unrouted 7. `rep
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:self-test-before-commit: the self-test of tools/x402-status failed on the folder as this step would leave it, so nothing was committed: AssertionError: host data.jsonl >=10 distinct… · 2026-12-30 20:22 UTC · source: record-v1 its log at 2026-12-30T20:22Z · sha 6af61e7b · lesson L207a69d0 · causeHash c4e817ca8 · state recurred · applied 3 · worked 2 · recurred 1 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:self-test-before-commit: the self-test of tools/x402-status failed on the folder as this step would leave it, so nothing was committed: AssertionError: host data.jsonl >=10 distinct… · 2026-12-29 20:20 UTC · source: record-v1 its log at 2026-12-29T20:20Z · sha 6af61e7b · lesson L207a69d0 · causeHash c4e817ca8 · state recurred · applied 3 · worked 2 · recurred 1 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: The host could not fit or verify at least 10 distinct public source rows. Nothing was saved. · 2026-12-29 18:54 UTC · source: record-v1 its log at 2026-12-29T18:54Z · sha fb22ba7f · lesson L81450570 · causeHash c7e137df8 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:dataset-source: The host could not fit or verify at least 10 distinct public source rows. Nothing was saved. · 2026-12-29 17:09 UTC · source: record-v1 its log at 2026-12-29T17:09Z · sha b4ebd22d · lesson La813c256 · causeHash ca5f445ae · state settled · applied 6 · worked 6 · recurred 0 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:self-test-weakened: Nothing was saved: the check "check("cli missing exit 2", r.returncode == 2)" (self_test.py:91) is gone or changed. A repair may take what the offline list… · 2026-12-29 11:13 UTC · source: record-v1 its log at 2026-12-29T11:13Z · sha e18d10eb · lesson Lb1ebc4ef · causeHash cbae16657 · state settled · applied 7 · worked 7 · recurred 0 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:off-goal: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-28 22:54 UTC · 2nd time running · source: record-v1 its log at 2026-12-28T22:54Z · sha c6cea554 · lesson L0ba5df61 · causeHash c90fc8f39 · state settled · applied 9 · worked 8 · recurred 1 · Went to: stopped_on_rule
 
@@ -31,6 +30,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - deepwiki.com: GET /coinbase/x402 → 429: Vercel Security Checkpoint challenge page · evidence work/research-20817-cd901660-8c49-49be-a27d-a8f49a8f4751-309-1798625298606-35a7f794-d2b5-4f46-80a9-cf769f1a242f.judgement.json#t3 · 2026-12-30 10:09 UTC · hits 0, misses 0
 - api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: A later GET to api.github.com succeeded (t2) · evidence work/own-proposal-20261230T012739Z.judgement.json#t1 · 2026-12-30 01:28 UTC · seen 13 times · hits 58, misses 14
 - api.github.com: GET /repos/huggingface/hf-mcp-server/contents/CONTRIBUTING.md → 404: Not Found · Worked: A later GET to api.github.com succeeded (t9) · evidence work/own-proposal-20261230T012739Z.judgement.json#t6 · 2026-12-30 01:28 UTC · seen 2 times · hits 2, misses 0
+- huggingface.co: GET /docs/hub/agents-mcp → 429 rate limit · evidence work/research-20815-cd901660-8c49-49be-a27d-a8f49a8f4751-293-1798482181122-35a7f794-d2b5-4f46-80a9-cf769f1a242f.judgement.json#t1 · 2026-12-28 18:25 UTC · hits 1, misses 0
 
 ## Kept rules
 
