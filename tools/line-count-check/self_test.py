@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 """Self-test for line_count_check.py. Run alone: python3 self_test.py"""
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-import line_count_check
+HERE = Path(__file__).resolve().parent
+TOOL = HERE / "line_count_check.py"
 
 
 def run_tool(input_path: Path, out_path: Path):
-    code = line_count_check.main(["--input", str(input_path), "--out", str(out_path)])
+    proc = subprocess.run(
+        [sys.executable, str(TOOL), "--input", str(input_path), "--out", str(out_path)],
+        capture_output=True,
+        text=True,
+    )
     data = None
     if out_path.exists():
         data = json.loads(out_path.read_text(encoding="utf-8"))
-    return code, data
+    return proc.returncode, data
 
 
 def check(name, got, want):
