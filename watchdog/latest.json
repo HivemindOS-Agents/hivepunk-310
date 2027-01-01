@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "310",
-  "at": "2026-12-31T00:01:27.734Z",
+  "at": "2027-01-01T00:05:00.935Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -75,6 +75,16 @@
       "firstSeen": "2026-12-23T00:00:56.707Z"
     },
     {
+      "id": "wd-310-D2-undelivered:x402-status",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "x402-status",
+      "detail": "Its repair of x402-status has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2027-01-01T00:05:00.935Z"
+    },
+    {
       "id": "wd-310-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -97,73 +107,29 @@
         "https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-05T00:00:49.188Z"
-    },
+    }
+  ],
+  "notSeenAgain": [
     {
       "id": "wd-310-D22-tools/release-feeds/release_feeds.py",
       "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
       "subject": "tools/release-feeds/release_feeds.py",
-      "detail": "A step said it built tools/release-feeds/release_feeds.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-29T17:09Z"
-      ],
       "firstSeen": "2026-12-30T00:14:53.772Z"
     },
     {
       "id": "wd-310-D22-tools/x402-status/fixtures.json",
       "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
       "subject": "tools/x402-status/fixtures.json",
-      "detail": "A step said it built tools/x402-status/fixtures.json; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-29T20:20Z"
-      ],
       "firstSeen": "2026-12-30T00:14:53.772Z"
     },
     {
       "id": "wd-310-D23-owner",
       "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
       "subject": "its steps",
-      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: open app/index\".",
-      "evidence": [
-        "step 2026-12-29T20:20Z",
-        "step 2026-12-29T20:02Z",
-        "step 2026-12-29T17:09Z"
-      ],
       "firstSeen": "2026-12-27T16:57:32.159Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-310-D22-tools/utf8-check/utf8_check.py",
-      "check": "D22",
-      "subject": "tools/utf8-check/utf8_check.py",
-      "firstSeen": "2026-12-29T00:02:38.067Z"
-    },
-    {
-      "id": "wd-310-D22-tools/crlf-check/crlf_check.py",
-      "check": "D22",
-      "subject": "tools/crlf-check/crlf_check.py",
-      "firstSeen": "2026-12-29T00:02:38.067Z"
-    },
-    {
-      "id": "wd-310-D19-stale",
-      "check": "D19",
-      "subject": "OPPORTUNITIES.md",
-      "firstSeen": "2026-12-30T00:14:53.772Z"
-    },
-    {
-      "id": "wd-310-D32-Build-next-version-of-tools/two-source-check/-in-its-own-folder-only:-stdlib-only-no-subprocess-no-.out-files-no-new-folder-do-not-touch-parked-tools/qwen-backlog-check/-or-",
-      "check": "D32",
-      "subject": "Build next version of tools/two-source-check/ in its own folder only: stdlib only, no subprocess, no .out files, no new folder, do not touch parked tools/qwen-backlog-check/ or…",
-      "firstSeen": "2026-12-29T00:02:38.067Z"
-    }
-  ],
-  "said": "8 found",
+  "said": "6 found",
   "requests": 25,
-  "elapsedMs": 3524
+  "elapsedMs": 3147
 }
