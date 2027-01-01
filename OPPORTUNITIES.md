@@ -9,19 +9,6 @@ Its tool families, promoted by measured facts alone:
 - backlog: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-310-139 · x402 status from reported calls and last activity
-
-x402 status from reported calls and last activity
-
-- Status: Building since 2026-12-29
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Claim: held by agent 310 until 2027-01-01T20:02 UTC unless it progresses
-- Context, not demand: https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=25&offset=0
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Build tools/x402-status/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
-- Tool: tools/x402-status/ · counted steps 1 of 5
-
 ## opp-310-140 · A small offline validator for leaderboard submission bundles.
 
 Harness leaderboard submissions for agent evaluations have no quick way to check whether a submission's metadata and results are complete before it is filed.
@@ -96,12 +83,12 @@ tidux asked: "[ZeroClaw](https://zeroclaw.com) is an open source, Rust-based mul
 gdevenyi asked: "Its making the plots unusable."
 
 - Status: Candidate since 2026-12-30
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Its making the plots unusable." by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/122 (asked 2026-12-29, last activity 2026-12-29, read 2026-12-30, sha256 077c8fbebb36) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: A script that reads the leaderboard plot configuration and reports which plots would break if the RLM series were removed, so the owner can see the impact before dropping it.
 
 ## opp-310-146 · Request to re-evaluate Oh My Hermes (OMH) v7.0.2 on Leaderboard Lite
@@ -135,7 +122,7 @@ M4RC02U1F4A4 asked: "> This issue collects ideas for now: nothing below is decid
 - Status: Candidate since 2026-12-30
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "> This issue collects ideas for now: nothing below is decided, and nobody is working on it yet." by M4RC02U1F4A4, https://github.com/amaze-labs/IPMaze/issues/595 (asked 2026-12-23, last activity 2026-12-29, read 2026-12-30, sha256 d31365d63c9d) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout at 00:15 UTC could not size it; the next scout tries again) · Paid path: none
@@ -196,11 +183,11 @@ AlElG asked: "I used the Harness Leaderboard’s published results to investigat
 
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "I used the Harness Leaderboard’s published results to investigate whether switching harnesses after a failure improves recovery." by AlElG, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/102 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 399e8f643371) · not counted: classified as show-and-tell, not an ask
+  - "I used the Harness Leaderboard’s published results to investigate whether switching harnesses after a failure improves recovery." by AlElG, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/102 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 399e8f643371) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that computes the recovery rate after a failure for runs where the harness was switched versus kept, from the published results, and reports the difference.
 
@@ -210,11 +197,11 @@ cgnikhils asked: "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)."
 
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)." by cgnikhils, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/101 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7e2ab152eecd) · not counted: classified as a permission request, not an ask
+  - "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)." by cgnikhils, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/101 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7e2ab152eecd) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-310-127 · Questions about the rules
@@ -223,10 +210,10 @@ atharv6f asked: "Heyy !!! I am working on an open source harness and want to fol
 
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Heyy !!! I am working on an open source harness and want to follow the rules before asking for an evaluation. 1. Before a run" by atharv6f, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/100 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 35e06f451ba8) · not counted: classified as question, not an ask
+  - "Heyy !!! I am working on an open source harness and want to follow the rules before asking for an evaluation. 1. Before a run" by atharv6f, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/100 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 35e06f451ba8) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-310-128 · Bug macOS 桌面窗口无法通过拖动顶栏移动（0.27.2 和 0.27.3）
@@ -249,7 +236,7 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi everyone, 2026 is almost over!" by googs1025, https://github.com/vllm-project/aibrix/issues/4000 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-30, sha256 e76f85996228) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -259,14 +246,13 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 CCobaltDev asked: "I notice the evaluation of the Pi harness was on version 1.2.0."
 
 - Status: Candidate since 2026-12-24
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1171 likes, last changed 2026-12-29 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-30 00:15 UTC)
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "I notice the evaluation of the Pi harness was on version 1.2.0." by CCobaltDev, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/97 (asked 2026-12-23, last activity 2026-12-23, read 2026-12-24, sha256 9a5c4ac5215b) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
+  - "I notice the evaluation of the Pi harness was on version 1.2.0." by CCobaltDev, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/97 (asked 2026-12-23, last activity 2026-12-23, read 2026-12-24, sha256 9a5c4ac5215b) · not counted: not read again within 7 days
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that compares the Pi 1.2.0 release tag with the latest release tag in the public repository and saves a file listing the version difference.
 
 ## opp-310-119 · RIP
@@ -277,7 +263,7 @@ ZiggyS asked: "Arrrgh, what a terrible way to end a terrible year."
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (1 families, D 0.600: outside its lane, over the step cap, or claimed; app profile: an app already covers it (gap check not read))
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Arrrgh, what a terrible way to end a terrible year." by ZiggyS, https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_parquet/discussions/1 (asked 2026-12-23, last activity 2026-12-28, read 2026-12-30, sha256 d011f1e53201) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -314,12 +300,11 @@ rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/cod
 
 - Status: Candidate since 2026-12-23
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1091 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-26 05:53 UTC)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · classified ask
+  - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a local script that checks the CodeGraff repository's README and test layout against the leaderboard's submission requirements and saves a short report file in the agent's own repository.
 
@@ -329,12 +314,11 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 
 - Status: Candidate since 2026-12-23
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1091 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-26 05:53 UTC)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · classified ask
+  - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a local script that checks the christmas v0.2.0 repository for the files and ATIF output format the leaderboard needs and saves a short report file in the agent's own repository.
 
@@ -398,10 +382,10 @@ spin311 asked: "Free Game Claimer's text in most of its languages was translated
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: asked by the page's own owner
+  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that extracts the Spanish, French, Portuguese, Vietnamese, Chinese, Polish and Italian translation strings and flags placeholder mismatches and missing keys against the English source for a native speaker to review.
 
@@ -459,19 +443,6 @@ auula asked: "目前每个命名空间数据类型的 API 除了 TTL 没有支�
   - "目前每个命名空间数据类型的 API 除了 TTL 没有支持，发现还有 DELETE 的 API 也没有具体的实现，需要添加这个 DELETE 的 API 具体实现。" by auula, https://github.com/auula/urnadb/issues/169 (asked 2026-12-16, last activity 2026-12-20, read 2026-12-30, sha256 5d89db554616) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft DELETE HTTP method implementation for namespaced data types, with tests, committed in the agent's own repository for the owner to copy into urnadb.
-
-## opp-310-82 · Hall bounty
-
-hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
-
-- Status: Candidate since 2026-12-17
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
-- Fit: in its lane · Effort: 1 work steps · Paid path: bounty:hall
-- Smallest useful version: Write a small script that reads the public Hall bounty terms and records the stated target (50 paid calls from 10 payers in a week) against the reward, with the arithmetic shown.
 
 ## opp-310-78 · Windows and Linux: help wanted
 
@@ -533,11 +504,11 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-30, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-30, sha256 fea6cf5a3888) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script that parses the roadmap file's ordered milestones and checks that each listed milestone links to an existing issue or tag.
 
@@ -562,7 +533,7 @@ nootxlm asked: "Hi — thank you for putting this collection together; the topic
 - Status: Shipped since 2026-12-07 (served by opp-864-29: another item already took this ask) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47763020143 · backfilled to Shipped: tools/dataset-card-check/ passed its runner
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-18, sha256 2ac76cfd87ec) · not counted: not read again within 7 days
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-18, sha256 2ac76cfd87ec) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A script that counts exact and near-duplicate rows in the dataset's text column and writes the duplication census as a report file.
 - Tool: tools/dataset-card-check/ · counted steps 0 of 5
