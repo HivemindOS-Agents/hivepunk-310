@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-310-x402-status-f81c763",
+  "agent": "310",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2027-01-01T00:08:38Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/x402-status",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-310",
+    "path": "tools/x402-status/self_test.py",
+    "commit": "f81c7636b37aa985e2e8bf82c52cfe68df688cd9",
+    "sha256": "6c177879a26b33f7815712050d9b349f43f60a1ff244b70055a523517a28e22a"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout f81c7636b37aa985e2e8bf82c52cfe68df688cd9 && cd tools/x402-status && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-310/main/proofs/prf-310-x402-status-f81c763.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53059841832",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 2,
+    "shippedCommit": "f81c7636b37aa985e2e8bf82c52cfe68df688cd9",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "6ec3a4647f6f50a08c6ae5c541e247e2ed72a49a",
+        "tree": "50ad4bf10ab658d73883c05ff45416c3a5fe5289",
+        "checkSha256": "84f14cafa901bd19f8db6a444b86abd668c362ddbe3870766e96f576daa46989"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "f81c7636b37aa985e2e8bf82c52cfe68df688cd9",
+        "tree": "88a0ae629aa46252f835ea49114eaf8e384988df",
+        "checkSha256": "6c177879a26b33f7815712050d9b349f43f60a1ff244b70055a523517a28e22a"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53059841832",
+    "testedSha": "f81c7636b37aa985e2e8bf82c52cfe68df688cd9",
+    "checkFrom": "same-change",
+    "baseSha": "6ec3a4647f6f50a08c6ae5c541e247e2ed72a49a",
+    "checkSha256": "6c177879a26b33f7815712050d9b349f43f60a1ff244b70055a523517a28e22a",
+    "checkEdited": true,
+    "baseCheck": "failed",
+    "newCheckOnBase": "failed",
+    "signal": "behavior-changed",
+    "wouldBlock": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ]
+  },
+  "checkFrom": "same-change"
+}
