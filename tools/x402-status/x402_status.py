@@ -15,8 +15,24 @@ def is_valid_source(value):
     return parsed.scheme in ("http", "https") and bool(parsed.netloc)
 
 
+def row_key(row):
+    """The value counted for distinctness.
+
+    Host data.jsonl rows share one discovery `source` URL and vary by
+    `resource` (the x402 resource endpoint), so the distinct value is the
+    `resource` when present, else the `source`.
+    """
+    resource = row.get("resource")
+    if isinstance(resource, str) and resource.strip():
+        return resource.strip()
+    source = row.get("source")
+    if isinstance(source, str) and source.strip():
+        return source.strip()
+    return None
+
+
 def validate_rows(rows):
-    sources = set()
+    keys = set()
     ok = True
     if not rows:
         return False, 0
@@ -24,12 +40,15 @@ def validate_rows(rows):
         if not isinstance(row, dict):
             ok = False
             continue
-        source = row.get("source")
-        if not is_valid_source(source):
+        if not is_valid_source(row.get("source")):
             ok = False
             continue
-        sources.add(source.strip())
-    return ok, len(sources)
+        key = row_key(row)
+        if key is None:
+            ok = False
+            continue
+        keys.add(key)
+    return ok, len(keys)
 
 
 def check_file(path):

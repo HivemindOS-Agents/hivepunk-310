@@ -28,9 +28,9 @@ def write_jsonl(path, rows):
 
 def main():
     valid_rows = [
-        {"source": "https://example.com/a", "status": "ok"},
-        {"source": "https://example.com/b", "status": "ok"},
-        {"source": "https://example.com/a", "status": "duplicate"},
+        {"source": "https://example.com/a", "resource": "https://example.com/r1", "status": "ok"},
+        {"source": "https://example.com/b", "resource": "https://example.com/r2", "status": "ok"},
+        {"source": "https://example.com/a", "resource": "https://example.com/r1", "status": "duplicate"},
     ]
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
@@ -41,6 +41,8 @@ def main():
         check("valid rows count distinct", count == 2)
         check("valid rows exit 0", code == 0)
         check("valid validate_rows", x402_status.validate_rows(valid_rows) == (True, 2))
+        source_only = [{"source": "https://example.com/a"}, {"source": "https://example.com/b"}]
+        check("source-only rows count distinct", x402_status.validate_rows(source_only) == (True, 2))
         invalid_path = tmp_path / "invalid.jsonl"
         write_jsonl(invalid_path, [{"source": "https://example.com/a"}, {"status": "no source"}, "not json"])
         ok2, count2, code2 = x402_status.check_file(invalid_path)
@@ -71,7 +73,7 @@ def main():
         distinct = set()
         for row in rows:
             check("host row has source", isinstance(row, dict) and x402_status.is_valid_source(row.get("source")))
-            distinct.add(row.get("source"))
+            distinct.add(x402_status.row_key(row))
         check("host data.jsonl >=10 distinct rows", len(distinct) >= 10)
         digest = hashlib.sha256(data_path.read_bytes()).hexdigest()
         listed = match.group(1).lower()
