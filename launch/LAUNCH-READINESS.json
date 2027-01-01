@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2027-01-01T12:24:20.035Z",
+  "checkedAt": "2027-01-01T12:34:19.726Z",
   "health": {
-    "status": "degraded",
-    "at": "2027-01-01T12:24:41.667Z"
+    "status": "repairing",
+    "at": "2027-01-01T12:27:09.851Z"
   },
   "intent": null,
   "launched": false,
@@ -15,7 +15,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status degraded; 5 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 5 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -32,8 +32,9 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "registration.json lists no Base registration with its card's agentId"
+      "status": "PASS",
+      "why": "agentId 1230529 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/310/registration.json"
     },
     {
       "gate": "chain",
@@ -122,7 +123,6 @@
   ],
   "ready": false,
   "mustFailing": [
-    "erc8004_chat",
     "intent"
   ],
   "receiptWarnings": [
@@ -131,5 +131,5 @@
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "d18978ca350d3f7234017ae9588fc2f0936b80f313e549685f30c1dc6cdab51c"
+  "hash": "b5af05d1ca916654aba06bc87be11d4b3ae067693249d7e2debd3f7d1e19c727"
 }
