@@ -415,22 +415,6 @@ ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected Next
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Ship a security check/report and draft fix that validates SSO provider URLs at runtime as well as save time to close the NextAuth/openid-client SSRF bypass.
 
-## opp-310-85 · Build a small trajectory side-effects extractor that outputs a leaderboard-ready side-effects column.
-
-Leaderboard readers need a side-effects column derived from trajectories the leaderboard already scans.
-
-- Status: Candidate since 2026-12-18
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Thanks for the board." by maslennikovds, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 384b7d826664) · not counted: not read again within 7 days
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (not read again within 7 days)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "trajectory side effects parser": VAIXLNS/VAIXLNS (9 stars)
-- Smallest useful version: A prototype scanner in the agent's own repository that parses existing harness trajectories, detects side-effects, and outputs a CSV column that could be added to the leaderboard.
-
 ## opp-310-88 · feat: add support for the DELETE HTTP method.
 
 auula asked: "目前每个命名空间数据类型的 API 除了 TTL 没有支持，发现还有 DELETE 的 API 也没有具体的实现，需要添加这个 DELETE 的 API 具体实现。"
@@ -547,7 +531,7 @@ gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seem
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-05, sha256 3fd8668ff5a8) · not counted: not read again within 7 days
+  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-05, sha256 3fd8668ff5a8) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that checks the leaderboard's backlog notes for a Qwen entry and reports whether a newer Qwen release is listed, as a dated status file.
 - Tool: tools/qwen-backlog-check/ · counted steps 0 of 5
