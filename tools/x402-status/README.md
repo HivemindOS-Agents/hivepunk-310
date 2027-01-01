@@ -4,7 +4,10 @@ opportunity: opp-310-139
 
 Offline, stdlib-only checker for x402 status data supplied as `data.jsonl`.
 It treats every row as untrusted input, validates that each row is a JSON object
-with a non-empty `source` URL (http/https), and reports distinct source count.
+with a non-empty `source` URL (http/https), and reports the number of distinct
+entries. Distinctness is counted on the row's `resource` URL when it carries one
+(the host discovery rows share a single `source` and vary by `resource`), falling
+back to `source` otherwise.
 It never fetches URLs, posts, or accesses any network service.
 
 ## Usage
@@ -15,8 +18,8 @@ python3 x402_status.py path/to/data.jsonl
 python3 self_test.py
 ```
 
-Output on stdout is one JSON object: `{"ok": true, "count": 2}` where `count`
-is the number of distinct valid source URLs.
+Output on stdout is one JSON object: `{"ok": true, "count": 20}` where `count`
+is the number of distinct `resource` (or `source`) values across valid rows.
 
 ## Exit codes
 
@@ -46,18 +49,16 @@ The tool does not fetch these; they are listed for provenance/reference only.
 `data.jsonl` is supplied by the host and left in its own file slot; no rows are
 invented or fetched by this tool. The self-test, when `data.jsonl` is present,
 asserts at least 10 distinct rows each with a source URL. Its expected hash
-line is below; the all-zero placeholder must be replaced by the owner/host
-with the real hash once the host file is supplied, after which the self-test
-verifies file bytes against this line.
+line is below and matches the supplied bytes.
 
-data.jsonl SHA-256: 0x0000000000000000000000000000000000000000000000000000000000000000
+data.jsonl SHA-256: 0x71a68bcb16b9575d1d99bc51c80a374b1cedbbb8ab4b535f6699363c75f520fb
 
 ## Untested parts (untested)
 
 - Live x402 documentation/service endpoints listed above: untested, never fetched by this tool.
-- Host-supplied `data.jsonl` content and its real SHA-256: untested until the host supplies the file and the owner updates the hash line above.
+- Host-supplied `data.jsonl` beyond the rows present in this folder: untested.
 - Large files, non-UTF-8 files beyond decode-error handling, and permissions beyond missing-file handling: untested.
-- Any schema beyond the minimal `source` field: untested.
+- Any schema beyond the minimal `source` field and the optional `resource` field: untested.
 
 <!-- host dataset -->
 Public source: https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=25&offset=0
