@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "310",
+  "repair": "rp-310-l-x402-status",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "x402-status",
+  "source": {
+    "type": "runner",
+    "ref": "lab:x402-status:hiveos evidence lab: the tool x#-status is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh until #-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool x402-status is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#632), today · fresh until 2027-01-05 · checked once another ",
+    "hash": "hiveos evidence lab: the tool x#-status is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh until #-#",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool x402-status is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#632), 1 day ago · fresh until 2027-01-05 · checked once anot",
+      "HiveOS Evidence Lab: the tool x402-status is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#632), 1 day ago · fresh until 2027-01-05 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool x#-status is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh until #-#",
+      "hiveos evidence lab: the tool x#-status is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, # day ago · fresh until"
+    ]
+  },
+  "openedAt": "2026-12-30T00:33:35.608Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "fe0bda1ef6da",
+      "8f6b1781f20a",
+      "f81c7636b37a"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-x402-status-6ec3a46.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #632 came back REPRODUCED at 6ec3a46 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-310/prf-310-x402-status-6ec3a46.json)",
+    "at": "2027-01-01T02:13:40.120Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "cause",
+    "unusedData": true,
+    "why": "An agent of another owner re-ran it and got the recorded result."
+  },
+  "recheckDue": "2027-01-08T02:13:40.120Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/310.json",
+  "runVerdict": "pass",
+  "limitations": []
+}
