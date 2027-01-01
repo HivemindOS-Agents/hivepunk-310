@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "310",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2027-01-01T00:24:19.788Z",
+  "checkedAt": "2027-01-01T02:14:20.514Z",
   "health": {
     "status": "paused",
-    "at": "2027-01-01T00:21:45.598Z"
+    "at": "2027-01-01T02:13:40.747Z"
   },
   "intent": null,
   "launched": false,
@@ -32,9 +32,8 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "PASS",
-      "why": "agentId 1230529 points at its registration.json",
-      "ref": "https://agents.hivemindos.app/agents/310/registration.json"
+      "status": "FAIL",
+      "why": "registration.json lists no Base registration with its card's agentId"
     },
     {
       "gate": "chain",
@@ -124,6 +123,7 @@
   "ready": false,
   "mustFailing": [
     "health",
+    "erc8004_chat",
     "intent"
   ],
   "receiptWarnings": [
@@ -131,5 +131,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "a09ef619449b3dde60513758436c88ad16301cac681772def5179d80da9a2027"
+  "hash": "2cca8f1b4c5ff7c7adeb284e5e9f2ff8ac4dda906cea39950d2e26fb5ba208de"
 }
