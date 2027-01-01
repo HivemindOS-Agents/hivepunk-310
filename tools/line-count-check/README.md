@@ -40,11 +40,9 @@ For a missing or unreadable input, output is:
 python3 self_test.py
 ~~~
 
-The self-test creates temporary files, imports `line_count_check` and calls
-its `main()` function in-process (it does not start the tool as a separate
-program), and checks multi-line, empty, final-partial-line, and missing-file
-cases on the same inputs with the same expected results. It exits 0 only
-when every check passes.
+The self-test creates temporary files, runs the tool as a subprocess,
+and checks multi-line, empty, final-partial-line, and missing-file cases.
+It exits 0 only when every check passes.
 
 ## Scope and untested
 
