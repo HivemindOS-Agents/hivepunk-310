@@ -1,0 +1,51 @@
+{
+  "step": "scout:cd901660-8c49-49be-a27d-a8f49a8f4751:317:1798856268592:35a7f794-d2b5-4f46-80a9-cf769f1a242f",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only a user check and a repo lookup that returned 404.",
+  "description": "The agent checked api.github.com/user and looked up hivemindos/bee-scouts, which returned 404, then output only a proposed title without creating any issue or pull request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gab795edb",
+      "host": "api.github.com",
+      "observed": "GET /repos/hivemindos/bee-scouts",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 234,
+      "at": "2027-01-02T02:19:14.847Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/hivemindos/bee-scouts",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 100,
+      "at": "2027-01-02T02:19:23.123Z"
+    }
+  ],
+  "at": "2027-01-02T02:19:41.403Z"
+}
