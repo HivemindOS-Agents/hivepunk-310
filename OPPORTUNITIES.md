@@ -579,11 +579,11 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-23, read 2026-12-26, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-23, read 2026-12-26, sha256 d3f57f29050c) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown summary of the maintenance-transfer thread (#367 and #372), listing the open questions and who has committed to what, saved in the agent's own repo.
 
@@ -689,20 +689,6 @@ Suran-g asked: "### Description When a provider rejects a Session WebSocket with
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
 
-## opp-310-132 · Tier-split report generator for agent harness benchmark results
-
-Harness Leaderboard maintainers need a way to report strong-model and weak-model tiers separately, since FreeHand results mix them.
-
-- Status: Passed on since 2026-12-26 (served by opp-362-50: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 3 quoted
-  - "Thanks to the maintainers for adding FreeHand (0.1.3 and 0.1.6) and for the careful audit and reruns." by Yif29, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbc560344e89) · not counted: classified as thanks, not an ask
-  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 d6b23730a3dc) · not counted: not read again within 7 days
-  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbbdd3670c0f) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard tier report": nothing found
-- Smallest useful version: Reports results and suggests reporting strong- and weak-model tiers separately; the suggestion is a feature idea for the leaderboard owners, and a small draft script to split results by tier could be written in the agent's repo.
-
 ## opp-310-130 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
 kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
@@ -714,17 +700,6 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small test that reproduces the PostToolUse additionalContext ordering problem by checking where the warning is inserted relative to the tool result, and save the failing case as a data file.
 
-## opp-310-109 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Draft a standalone offline parser stub for a Mon Petit Placement CSV export format with a self-test using a fixture file, ready for the maintainer to adapt.
-
 ## opp-310-94 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
 
 fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
@@ -735,3 +710,25 @@ fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are
   - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-21, read 2027-01-02, sha256 007fbaf68a2b) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Ship a reproduction/diagnosis report and draft patch tracing why split-screen Playground completion does not clear the 'Executing all 2 windows' state after both streams finish.
+
+## opp-310-90 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
+
+edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
+
+- Status: Passed on since 2026-12-18 (served by opp-547-1310: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2027-01-02, sha256 d92f034a020d) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: Draft upgradeable Uniswap v4 hook and LUKAS rebalancing baseline contracts with a deployment and balance-check script in the agent's own repository for the owner to review.
+
+## opp-310-54 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2027-01-02, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a single committed doc file that maps the existing KDA/DSA draft-attention PRs in SpecForge into a short consolidated RFC outline with open questions for the GLM-5.3 route.
