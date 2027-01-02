@@ -1,0 +1,118 @@
+{
+  "step": "own-proposal-20270102T154934Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only read-only GitHub API checks and the final output says the step was skipped because bee-scouts already had three new issues, so no proposal was created.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd3fc0d62",
+      "host": "api.github.com",
+      "observed": "GET /repos/QwenLM/Qwen3/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "Later GET /repos/QwenLM/Qwen3/issues returned 200 (t7)"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 196,
+      "at": "2027-01-02T15:49:36.693Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/Qwen3",
+      "status": 200,
+      "error": null,
+      "ms": 336,
+      "at": "2027-01-02T15:49:44.830Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/Qwen3/readme",
+      "status": 200,
+      "error": null,
+      "ms": 165,
+      "at": "2027-01-02T15:49:45.830Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/Qwen3/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 99,
+      "at": "2027-01-02T15:49:46.830Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/Qwen3/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 103,
+      "at": "2027-01-02T15:49:47.830Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/Qwen3/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 141,
+      "at": "2027-01-02T15:49:48.830Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/QwenLM/Qwen3/issues",
+      "status": 200,
+      "error": null,
+      "ms": 538,
+      "at": "2027-01-02T15:49:49.830Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 246,
+      "at": "2027-01-02T15:49:50.830Z"
+    }
+  ],
+  "at": "2027-01-02T15:50:03.333Z",
+  "compared": [],
+  "judgeRunId": "run-judge:310:own-proposal-20270102T154934Z:2027-01-02T15:50:03.333Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
